@@ -31,4 +31,7 @@ function kamera(kam,dt){ const q=x.q||na(0),gor=x.faza==='gor',P=H.P,pog=H.S().p
   const f=x.pr?1:1-Math.exp(-dt*(pog?40:10)),g=x.pr?1:1-Math.exp(-dt*9); x.pr=false; x.k.x+=(kx-x.k.x)*f;x.k.y+=(ky-x.k.y)*f;x.k.z+=(kz-x.k.z)*f; x.gl.x+=(gx-x.gl.x)*g;x.gl.y+=(gy-x.gl.y)*g;x.gl.z+=(gz-x.gl.z)*g; kam.position.set(x.k.x+n,x.k.y+n,x.k.z); kam.lookAt(x.gl); if(!gor)kam.rotateZ(q.nag*(pog?.8:.3));
   const fv=(innerWidth<innerHeight?72:60)+Math.min(14,x.v*.9)*(gor?0:1); if(Math.abs(kam.fov-fv)>.15){kam.fov+=(fv-kam.fov)*Math.min(1,dt*4);kam.updateProjectionMatrix()} }
 let th=0; function hud(dt){ if(!x||(th-=dt)>0)return; th=.08; const d=x.faza==='dol',v=x.v,ne=d&&(v>pri(varno,x.s+v*.28)),e=el('sanh'); e.classList.toggle('nevarno',ne); el('sanv').textContent=x.faza==='gor'?'':Math.round(v*2.85)+' km/h'; el('sant').textContent=x.faza==='gor'?'Sedežnica Straža':ne?'Zavri!':H.cas(x.t*1000); el('sanb').style.width=(x.faza==='gor'?x.u:x.s/L)*100+'%'; }
-return {povezi(h){H=h},zacni,konec,korak,postavi,kamera,hud,MED,NAJ,brez:voznik(false),L,fizika,voznik,get aktivno(){return !!x},get x(){return x}}; })();
+/* za druge igralce: višina proge ali sedežnice in kopija sani oziroma sedeža */
+const visina=(x,z,gor)=>{ if(gor){const a=Z[0],b=Z[ZL],D=(b.x-a.x)**2+(b.z-a.z)**2,u=1-Math.max(0,Math.min(1,((x-a.x)*(b.x-a.x)+(z-a.z)*(b.z-a.z))/D));return naZ(u).y+.2} let m=1e9,y=0;for(const p of PR){const d=(p.x-x)**2+(p.z-z)**2;if(d<m){m=d;y=p.y}} return y+.1; };
+const sedalo=gor=>{mreze();const m=(gor?sedez:sani).clone();m.visible=true;m.position.set(0,0,0);m.rotation.set(0,0,0);return m};
+return {povezi(h){H=h},visina,sedalo,zacni,konec,korak,postavi,kamera,hud,MED,NAJ,brez:voznik(false),L,fizika,voznik,get aktivno(){return !!x},get x(){return x}}; })();

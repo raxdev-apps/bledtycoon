@@ -1,7 +1,7 @@
 /* BLED TYCOON – skupni svet: letni čas, ura, vreme in festival so izračunani iz pravega časa, zato so za vse igralce enaki.
-   Preizkus drugega letnega časa: naslov z ?preizkus=led | zima | poletje | festival. Vsi s tako povezavo so v isti ločeni seji, časi ne gredo na lestvico. */
-const Skupno=(()=>{ const SOBE={led:'TESTLED',zima:'TESTZIMA',poletje:'TESTLETO',festival:'TESTFEST'}, q=new URLSearchParams(location.search).get('preizkus'), nacin=SOBE[q]?q:'';
-const IMENA={led:'zima z ledom',zima:'zima',poletje:'poletje',festival:'festival'};
+   Preizkus drugega letnega časa: naslov z ?preizkus=led | zima | poletje | festival | casino (igralca postavi kar na pravi kraj). Vsi s tako povezavo so v isti ločeni seji, časi ne gredo na lestvico. */
+const Skupno=(()=>{ const SOBE={led:'TESTLED',zima:'TESTZIMA',poletje:'TESTLETO',festival:'TESTFEST',casino:'TESTCASI'}, q=new URLSearchParams(location.search).get('preizkus'), nacin=SOBE[q]?q:'';
+const IMENA={led:'zima z ledom',zima:'zima',poletje:'poletje',festival:'festival',casino:'casino'};
 /* koledar po slovenskem času, ne glede na nastavitev telefona */
 const oblika=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Ljubljana',year:'numeric',month:'2-digit',day:'2-digit'});
 const kljuc=(d=new Date())=>oblika.format(d), datum=()=>{const [l,m,n]=kljuc().split('-').map(Number);return new Date(l,m-1,n,12)};
