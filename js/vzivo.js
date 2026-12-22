@@ -1,5 +1,5 @@
-/* BLED TYCOON – igra v živo: drugi kolesarji v isti seji. Strežnik: mapa streznik/ (Cloudflare). Brez naslova strežnika se nič ne pokaže. */
-const Vzivo=(()=>{ const T=THREE, STREZNIK='', ZAMIK=520, VS=['pes','kolo','skiro','ekolo']; let H=null,ws=null,soba='',n=0,cas=0,posl=0,zad='',cak=0,pon=null,zelen=false,videzZ='';
+/* BLED TYCOON – igra v živo: drugi kolesarji v isti seji. Strežnik: mapa streznik/ (Cloudflare). Brez naslova strežnika je skrito. */
+const Vzivo=(()=>{ const T=THREE, STREZNIK='wss://bledtycoon-seje.raxdev.workers.dev', ZAMIK=520, VS=['pes','kolo','skiro','ekolo']; let H=null,ws=null,soba='',n=0,cas=0,posl=0,zad='',cak=0,pon=null,zelen=false,videzZ='';
 const naslov=()=>{ try{return localStorage.getItem('bledtycoon.streznik')||STREZNIK}catch{return STREZNIK} }, navoljo=()=>!!naslov(), D=new Map(), znana=new Map();
 const vabilo=(()=>{ const k=(new URLSearchParams(location.search).get('soba')||'').toUpperCase(); return /^[A-Z0-9]{4,8}$/.test(k)?k:''; })();
 let zelena=vabilo;
