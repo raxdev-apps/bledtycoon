@@ -7,7 +7,7 @@ const teden=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'E
 const cas=ms=>{const s=ms/1000;return (s/60|0)+':'+(s%60).toFixed(1).padStart(4,'0').replace('.',',')};
 async function klic(f,p){ const z=prijavljen()&&zeton(),r=await fetch(URL_+f,{method:'POST',headers:{apikey:KLJ,'Content-Type':'application/json',...(z?{Authorization:'Bearer '+z}:{})},body:JSON.stringify(p)}); if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status); return r.status===204?null:r.json(); }
 /* najboljši časi po vozilih ostanejo v shranjeni igri; v javno lestvico gredo šele, ko je igralec prijavljen in si izbere vzdevek */
-function nov(v,s){ const S=H.S(),ms=Math.round(s*1000); S.casi??={}; const c=S.casi[v]??={ms},k=teden(); c.ms=Math.min(c.ms,ms); if(c.tk!==k||ms<c.tms){c.tk=k;c.tms=ms} poslji(); }
+function nov(v,s){ if(Skupno.nacin)return; const S=H.S(),ms=Math.round(s*1000); S.casi??={}; const c=S.casi[v]??={ms},k=teden(); c.ms=Math.min(c.ms,ms); if(c.tk!==k||ms<c.tms){c.tk=k;c.tms=ms} poslji(); }
 async function poslji(){ const S=H?.S(); if(posilja||!S?.casi||!S.vzdevek||!prijavljen())return; posilja=true; const u=RXCloud.user().id;
   for(const [v,c] of Object.entries(S.casi)){ const w=c.tk===teden()?c.tms:null,o=[u,S.vzdevek,c.ms,w].join('|'); if(c.p===o)continue; try{await klic('rx_score_submit',{p_app:APP,p_board:deska(v),p_ms:c.ms,p_week_ms:w,p_name:S.vzdevek});c.p=o;H.shrani()}catch(e){ console.warn('lestvica',e.message); } }
   posilja=false; if(odprta)narisi(); }

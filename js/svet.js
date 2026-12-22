@@ -107,6 +107,7 @@ const pristanek=t=>{ const q=xz(t),v=vozlisce(q.x,q.z); return {x:v.x,z:v.z,g:v}
 for(const l of [...CILJI,...FOTO])Object.assign(l,pristanek(l.t));
 for(const l of LOKALI){ Object.assign(l,pristanek(l.t)); const q=xz(l.t); let m=1e9; if(l.hisa){ l.b=stavbe.find(b=>b.pos===l.hisa); const g=xz(l.vhod); l.r=rob(l.b,g.x,g.z); continue; } mSt.okoli(q.x,q.z,45,b=>{ if(b.A<40||b.cl===6)return; const r=rob(b,l.x,l.z),d=Math.abs(rob(b,q.x,q.z).d)+Math.max(0,r.d)*.3; if(d<m){m=d;l.b=b;l.r=r} }); }
 for(const l of POSLI){ const q=xz(l.t); let naj=null; for(let r=0;r<110&&!naj;r+=2.5)for(let k=0;k<Math.max(1,r*1.6);k++){ const a=k/Math.max(1,r*1.6)*6.283,x=q.x+Math.cos(a)*r,z=q.z+Math.sin(a)*r,c=naCesti(x,z,20,0,0,false); if(!c||c.rob<2.7||c.rob>6||c.q.c.cl===9)continue; if(doObale(x,z).d<3.2||obStavbi(x,z,4.2)||!prosto(x,z,7))continue; naj={px:x,pz:z,rot:Math.atan2(c.q.x-x,c.q.z-z),x:c.q.x,z:c.q.z}; break; } Object.assign(l,naj,{g:vozlisce(naj.x,naj.z),y:tla(naj.px,naj.pz)}); zaseda.push({x:l.px,z:l.pz,r:5}); }
+for(const [,t] of DRSAJ){const o=obObali(t,2.4);zaseda.push({x:o.x,z:o.z,r:4.5})}
 for(const l of RAZGLEDNICE)Object.assign(l,pristanek(l.t));
 const krog=KROG.map(t=>({...pristanek(t)}));
 

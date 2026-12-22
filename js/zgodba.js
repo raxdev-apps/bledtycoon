@@ -64,7 +64,15 @@ const POGLAVJA = [
       {t:'Najdi vseh 16 razglednic',n:16,f:S=>S.kartice.length,c:'kartica'},
       {t:'Osvoji zlato na krogu',n:3,f:S=>S.medalja||0,c:'krog'},
       {t:'Doseži nivo 25',n:25,f:S=>S.nivo}],
-    konec:[['toncka','Bled je ostal Bled. In vse se je začelo s starim kolesom.'],['bor','Zlato, res. Od danes te na moji pletni vozim zastonj.'],['luna','In kaj zdaj, tajkun? Straža pozimi še nima lastnika.']] }
+    konec:[['toncka','Bled je ostal Bled. In vse se je začelo s starim kolesom.'],['bor','Zlato, res. Od danes te na moji pletni vozim zastonj.'],['luna','In kaj zdaj, tajkun? Gros ima v treh hotelih še vedno prijatelje.']] },
+  { ime:'Hoteli v domačih rokah', nagrada:{denar:3000000,xp:3000}, uvod:[
+      ['gros','Posle ob vodi si dobil. Hoteli pa so druga liga. Tam o vsem odločajo delničarji.'],
+      ['luna','Delničarji poslušajo goste. Prinesi gostom dobro večerjo in govorili bodo o tebi, ne o njem.']],
+    cilji:[
+      {t:'Dostavi 6 pošiljk v hotele',n:6,f:S=>Object.values(S.hd||{}).reduce((a,b)=>a+b,0),c:'hotel'},
+      {t:'Prevzemi prvi hotel',n:1,f:S=>Object.values(S.hoteli||{}).filter(h=>h.p>2).length,c:'hotel'},
+      {t:'Prevzemi vse tri hotele',n:3,f:S=>Object.values(S.hoteli||{}).filter(h=>h.p>2).length,c:'hotel'}],
+    konec:[['gros','Vse tri. Prav. Priznam poraz in rezerviram sobo s pogledom na otok.'],['toncka','Moj ata je v tem hotelu nosil kovčke. Zdaj je tvoj. Pridi na kremno rezino.']] }
 ];
 /* Dedkove razglednice: zbirateljski predmeti s podatki o Bledu */
 const RAZGLEDNICE = [
@@ -103,7 +111,7 @@ const DAN_BONUS = [ // nedelja = 0
   {ime:'Sejemska sreda',opis:'posli +20 %',posli:1.2},{ime:'Športni četrtek',opis:'energija traja dlje',en:.6},{ime:'Petek ob jezeru',opis:'plačilo dostav +25 %',dost:1.25},{ime:'Vikend gneča',opis:'posli +30 %',posli:1.3}];
 const VIDEZ = {
   majica:[['Sončna','#ffc93c'],['Jezerska','#1f8a80'],['Rdeča','#cf3d26'],['Bela','#f4f1e8'],['Nočna','#27303c'],['Sivka','#8b6fb5'],['Dres prvaka','#101418',{niz:14}]],
-  glava:[['Čelada','celada:#cf3d26'],['Bela čelada','celada:#f3f3ee'],['Kapa','kapa:#1f8a80'],['Brez','brez'],['Zlata čelada','celada:#e2ac2c',{niz:3}],['Pletnarski klobuk','klobuk:#d9b36c',{niz:7}],['Krona tajkuna','krona',{pogl:6}]],
+  glava:[['Čelada','celada:#cf3d26'],['Bela čelada','celada:#f3f3ee'],['Kapa','kapa:#1f8a80'],['Brez','brez'],['Zlata čelada','celada:#e2ac2c',{niz:3}],['Pletnarski klobuk','klobuk:#d9b36c',{niz:7}],['Krona tajkuna','krona',{pogl:6}],['Festivalski klobuk','klobuk:#cf3d26',{fest:3}]],
   koza:[['1','#f0c9a8'],['2','#e0ac86'],['3','#c08457'],['4','#8d5a3a'],['5','#5e3b28']],
   lasje:[['Rjavi','#4a3222'],['Črni','#1d1a1a'],['Svetli','#d2a75a'],['Rdeči','#a4472a'],['Sivi','#b9bec2']],
   kolo:[['Rdeče','#b8432c'],['Zeleno','#1f6f5c'],['Modro','#2a5f96'],['Belo','#ecebe4'],['Zlato kolo','#e2ac2c',{niz:21}]]
@@ -120,6 +128,8 @@ const POMOC = [
   ['zastava','Krog okoli jezera','Začne se na promenadi. Peljati moraš skozi vse kontrolne točke. Tekmuješ proti duhu svojega najboljšega časa. Prijavljeni igralci se uvrstijo na skupno lestvico, ločeno za kolo, e-skiro in e-kolo.'],
   ['gora','Sankanje na Straži','Od 2. nivoja se na dnu Straže zapelješ s sedežnico na vrh in s sankami v dolino. Drži Zavora pred ovinki: če si prehiter, se sproži varnostna zavora in izgubiš čas. Ob dežju je zaprto, lastnik sankališča se vozi zastonj.'],
   ['smuci','Zima','Pozimi je Bled pod snegom. Na Straži smučaš: s sedežnico na vrh, nato med zastavicami v dolino. Naprej je odriv, nazaj zavora, Smuk te pospeši. Jezero zmrzne redko, približno dva tedna na leto. Ob obali pokaže zastava, ali je led varen: zelena od 10 cm naprej, rdeča pomeni prepoved. V resnici stopi na led samo, ko ga uradno odprejo. Letni čas lahko izbereš v nastavitvah.'],
+  ['hotel','Hoteli','Trije hoteli imajo delničarje. Kupiš tri pakete po 17 %. Pred vsakim paketom moraš gostom hotela opraviti dve dostavi. Že prvi paket prinaša delež dobička, pri 51 % je hotel tvoj in ga lahko prenoviš.'],
+  ['luc','Festival','Zadnji konec tedna v mesecu, od petka do nedelje, je na Bledu festival. Zvečer na jezeru gorijo lučke, okoli 21. ure po uri v igri je ognjemet. Ob obali je dvanajst svetilk: prižgeš jih tako, da prideš do njih. Posli takrat zaslužijo 50 % več, dostave 20 % več.'],
   ['lik','Igra v živo','Ko je vklopljena, na cestah srečaš druge igralce iz iste seje, največ 100 naenkrat. Vijolične pike na karti so drugi kolesarji. V meniju Več povabiš prijatelja s povezavo ali igro v živo izklopiš.'],
   ['koledar','Dnevne naloge','Vsak dan te čakajo tri nove naloge in poseben bonus dneva. Če kakšen dan izpustiš, se tvoj niz ne podre, samo počaka.']
 ];

@@ -2,7 +2,7 @@
 const Vzivo=(()=>{ const T=THREE, STREZNIK='wss://bledtycoon-seje.raxdev.workers.dev', ZAMIK=520, VS=['pes','kolo','skiro','ekolo']; let H=null,ws=null,soba='',n=0,cas=0,posl=0,zad='',cak=0,pon=null,zelen=false,videzZ='';
 const naslov=()=>{ try{return localStorage.getItem('bledtycoon.streznik')||STREZNIK}catch{return STREZNIK} }, navoljo=()=>!!naslov(), D=new Map(), znana=new Map();
 const vabilo=(()=>{ const k=(new URLSearchParams(location.search).get('soba')||'').toUpperCase(); return /^[A-Z0-9]{4,8}$/.test(k)?k:''; })();
-let zelena=vabilo;
+let zelena=vabilo||Skupno.soba;
 function povezi(){ clearTimeout(pon); if(ws||!zelen||!navoljo()||document.hidden)return; let w; try{w=new WebSocket(naslov()+'/ws'+(zelena?'?soba='+zelena:''))}catch{return} ws=w; w.binaryType='arraybuffer';
   w.onopen=()=>{cak=0;zad='';videzZ='';predstavi()}; w.onmessage=e=>{ if(ws!==w)return; typeof e.data==='string'?vest(JSON.parse(e.data)):lege(e.data) };
   w.onclose=()=>{ if(ws!==w)return; ws=null;n=0;soba='';pocisti(); if(zelen){cak=Math.min(60,cak?cak*2:2);pon=setTimeout(povezi,cak*1000*(.7+Math.random()*.6))} H.sprememba(); }; w.onerror=()=>{}; }
@@ -28,7 +28,7 @@ function posodobi(dt){ if(!zelen)return; poslji(dt); if(!D.size)return; const t=
     d.e.style.display=vid&&d.r<75&&d.r>1.5&&!H.okno()&&H.na2D(d.e,d.x,(d.y||0)+2.3,d.z)?'':'none'; }); }
 /* meni */
 const koda=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>A[x%A.length]).join('')};
-const povezava=()=>'https://raxdev-apps.github.io/bledtycoon/?soba='+soba;
+const povezava=()=>'https://raxdev-apps.github.io/bledtycoon/?soba='+soba+(Skupno.nacin?'&preizkus='+Skupno.nacin:'');
 function meni(){ if(!navoljo())return ''; return `<h3>Igra v živo</h3><p class="o">${!zelen?'Izklopljeno. Igraš sam.':soba?`Seja ${soba}: ${n===1?'trenutno si sam':n+' '+(n%100===2?'igralca':n%100===3||n%100===4?'igralci':'igralcev')}. Drugi vidijo tvoj vzdevek in videz.`:'Povezujem …'}</p><div class="gm"><button data-vz-z="1" class="${zelen?'g':''}">Drugi igralci: ${zelen?'da':'ne'}</button>${zelen&&soba?`<button data-vz-p="1">Povabi prijatelja</button><button data-vz-s="1">${zelena?'V javno sejo':'Nova zasebna seja'}</button>`:''}</div>`; }
 function klik(b){ const d=b.dataset; if(d.vzZ){H.nastavi(!zelen);vklop(!zelen);H.meni();return true} if(d.vzS){zelena=zelena?'':koda();prekini();povezi();H.meni();return true}
   if(d.vzP){ const u=povezava(),ok=()=>{b.textContent='Povezava je kopirana'}; if(navigator.share)navigator.share({title:'Bled Tycoon',text:'Pridi na Bled, kolesariva skupaj!',url:u}).catch(()=>{}); else navigator.clipboard?.writeText(u).then(ok,()=>{b.textContent=u}); return true} return false; }

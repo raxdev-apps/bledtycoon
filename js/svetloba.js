@@ -29,8 +29,9 @@ S.zgradi=(scene,opc)=>{
     R.toneMappingExposure=S.osv; nebo.position.set(kam.position.x,0,kam.position.z); luc.target.position.set(Math.round(fok.x*2)/2,fok.y||0,Math.round(fok.z*2)/2); luc.position.copy(luc.target.position).addScaledVector(U.sun.value,280); U.uC.value.set(kam.position.x,kam.position.z);
     if(S.zima){hemi.groundColor.lerp(tmp.set(0x9fb0c6),.75);luc.intensity*=.86;S.osv*=.93} snezi.visible=S.zima&&S.dez>.03; if(snezi.visible){ snezi.material.opacity=Math.min(1,S.dez*1.2)*(.4+dan*.6); const cx=kam.position.x,cy=kam.position.y,cz=kam.position.z; for(let k=0;k<ns;k++){ fs[k*3+1]-=dt*(1.7+k%5*.22);fs[k*3]+=dt*Math.sin(t*.8+k)*.5; if(fs[k*3+1]<0)fs[k*3+1]+=20; ps[k*3]=cx+((fs[k*3]-cx)%36+36)%36-18;ps[k*3+1]=cy-8+fs[k*3+1];ps[k*3+2]=cz+((fs[k*3+2]-cz)%36+36)%36-18 } sg.attributes.position.needsUpdate=true; }
     dez.visible=!S.zima&&S.dez>.03; if(dez.visible){ dez.material.opacity=S.dez*.42*(.35+dan*.65);const cx=kam.position.x,cy=kam.position.y,cz=kam.position.z; for(let k=0;k<n;k++){ f[k*3+1]-=dt*26; if(f[k*3+1]<0)f[k*3+1]+=24; const X=cx+((f[k*3]-cx)%44+44)%44-22,Q=cz+((f[k*3+2]-cz)%44+44)%44-22,Y=cy-9+f[k*3+1]; p.set([X,Y,Q,X+.06,Y+.75,Q+.03],k*6); } dg.attributes.position.needsUpdate=true; } };
-  const izberi=()=>{const v=Math.random();return S.vreme==='jasno'?(v<.55?'oblačno':'dež'):v<.62?'jasno':S.vreme==='dež'?'oblačno':'dež'}; S.nasl=izberi();
-  S.tik=dt=>{ if((S.cakaj-=dt)<0){ S.vreme=S.nasl;S.nasl=izberi(); S.cakaj=S.vreme==='jasno'?260+Math.random()*260:S.vreme==='dež'?90+Math.random()*70:120+Math.random()*120; } };
+  S.nasl='oblačno';
+  /* vreme je za vse igralce enako; S.rocno ga med preizkusom pusti pri miru */
+  S.tik=()=>{ if(S.rocno)return; const w=Skupno.vreme(); S.vreme=w.zdaj;S.nasl=w.nasl;S.cakaj=w.cakaj; };
   return S; };
 /* sneg po vrstah površin: kje obleži, pove naklon */
 const SB=`vec3 sb=%s*(.93+.12*vn(vWP.xz*.23)+.05*vn(vWP.xz*3.1));`.replace('%s','vec3(.74,.80,.89)'), SNEG={
