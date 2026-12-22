@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f5a55"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="slike/ikona-192.png"><link rel="apple-touch-icon" href="slike/ikona-192.png">
 <meta property="og:title" content="Bled Tycoon"><meta property="og:description" content="Dostavljaj po pravem Bledu, kupuj posle ob jezeru in reši promenado. Brezplačna 3D igra v brskalniku."><meta property="og:type" content="website"><meta property="og:url" content="https://raxdev-apps.github.io/bledtycoon/"><meta property="og:image" content="https://raxdev-apps.github.io/bledtycoon/slike/naslovna.jpg">
+<link rel="preload" as="image" href="slike/naslovna-pokoncna.webp?v=1.0" media="(orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="slike/naslovna-lezeca.webp?v=1.0" media="(orientation:landscape)" fetchpriority="high">
 <style>@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(pisave/lilita-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(pisave/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(pisave/lilita-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(pisave/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{color-scheme:light;--ink:#12302f;--j:#0f5a55;--jt:#0b4541;--krema:#ffc93c;--rd:#cf3d26;--si:#566b69;--cr:#dfe8e6;--po:#eef4f2;--st:max(10px,env(safe-area-inset-top));--sb:max(12px,env(safe-area-inset-bottom));--sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right));--se:0 2px 0 #0b3f3f40,0 8px 22px #0b3f3f2e}
@@ -21,13 +22,11 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .crta{height:7px;border-radius:9px;background:var(--cr);overflow:hidden}.crta b{display:block;height:100%;border-radius:9px;background:var(--j);transition:width .3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><!-- RAXDEV Cloud: ena Google prijava in shranjevanje v oblak; mora biti pred kodo igre -->
-<script src="/assets/rx-cloud/rx-cloud.js"></script>
-<script>if(window.RXCloud)RXCloud.init({app:'bledtycoon',compact:true,size:42,slot:'[data-rx-slot]',theme:'light',every:60,keys:['bledtycoon.v1'],
-  isEmpty:function(s){try{var d=JSON.parse(s['bledtycoon.v1']);return !d.dostav&&!d.xp}catch(e){return true}},
-  describe:function(s){try{var d=JSON.parse(s['bledtycoon.v1']);return 'Nivo '+d.nivo+' · '+Math.round(d.denar).toLocaleString('sl-SI')+' €'}catch(e){return ''}}});</script>
-</head><body>
+</style></head><body>
 <canvas id="c"></canvas>
+<style>#ozadje{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s;background:url(slike/naslovna-lezeca.webp?v=1.0) center/cover,url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYAA4APxF0sFCsJqSisAgBgCIJaACdMoAC+zXRqv6zO6WoAAD+kJCYi6liakixk8isZRkRvHYTwJAjEeQo0+/PRL7Y1pkgFRddR11Y1B6Q2sgAAAA=) center/cover}@media(orientation:portrait){#ozadje{background:url(slike/naslovna-pokoncna.webp?v=1.0) center/cover,url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASoYADQAPxF6tVOsJ7CkKBgMAhAiCUAY1gFI3WKAZK3XfW0GQ8mjYETPgpMj0AD+63JSO3ZYM2NNHexxA42y+tA7B9cqRgghSQu4ibXI8dAm8Y4OYLNqI3vdOOTy3dVrmB2Ewivt/WqngkBg7I79WYxw0ddfo29lxtkOEqqFxNzcF69k0AAAAA==) center/cover}}
+#nal{position:fixed;left:50%;bottom:calc(var(--sb) + 28px);transform:translateX(-50%);width:min(340px,calc(100vw - 48px));z-index:41;background:#fff;border-radius:16px;padding:12px 16px 14px;box-shadow:var(--se);display:grid;gap:8px;text-align:center}</style>
+<div id="ozadje"></div>
 <div id="blisk" hidden style="position:fixed;inset:0;background:#fff;z-index:9;pointer-events:none"></div>
 
 <style>
@@ -38,9 +37,9 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 @media(max-height:480px){#uvod h1{font-size:58px;margin-bottom:8px}#uvod h1 br{display:none}#uvod p{margin-bottom:10px;font-size:15px}#uvod .vir{margin-top:8px}}
 </style>
 <div id="uvod">
-  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffc93c"/><path d="M0 44h64v20H0z" fill="#0f5a55"/><path d="M12 44c4-8 12-11 20-11s16 3 20 11z" fill="#5f9a3a"/><path d="M29 36V20l4-11 4 11v16z" fill="#fff"/><path d="M28.500 20 33 6l4.500 14zM37 36v-7l9-4 7 5v6z" fill="#cf3d26"/><path d="M39 32h12v6H39z" fill="#fff"/><path d="M8 51h20M36 55h18M20 59h16" stroke="#7fd0c0" stroke-width="2.500" stroke-linecap="round"/></svg><div><b>Bled Tycoon</b><small>by RAXDEV, testna verzija 0.9</small></div><span data-rx-slot style="margin-left:auto"></span></div>
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffc93c"/><path d="M0 44h64v20H0z" fill="#0f5a55"/><path d="M12 44c4-8 12-11 20-11s16 3 20 11z" fill="#5f9a3a"/><path d="M29 36V20l4-11 4 11v16z" fill="#fff"/><path d="M28.500 20 33 6l4.500 14zM37 36v-7l9-4 7 5v6z" fill="#cf3d26"/><path d="M39 32h12v6H39z" fill="#fff"/><path d="M8 51h20M36 55h18M20 59h16" stroke="#7fd0c0" stroke-width="2.500" stroke-linecap="round"/></svg><div><b>Bled Tycoon</b><small>by RAXDEV, testna verzija 1.0</small></div><span data-rx-slot style="margin-left:auto"></span></div>
   <div><h1>Bled <br>Tycoon</h1><p id="povz">Babičino staro kolo, 50 € in obala, ki jo hoče kupiti nekdo drug. Zgradi svoj Bled, preden ga proda kdo tuj.</p>
-  <div class="v"><button class="g" id="igraj" disabled>Nalagam Bled …</button><button id="test" disabled>Testiraj telefon</button><button id="znova" hidden>Začni znova</button></div>
+  <div class="v"><button class="g" id="igraj">Začni igro</button><button id="test" disabled>Testiraj telefon</button><button id="znova" hidden>Začni znova</button></div>
   <p class="vir">Zemljevid: © avtorji <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, relief: ARSO (LiDAR). Osebe v zgodbi so izmišljene.</p></div>
 </div>
 
@@ -53,7 +52,7 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 #pasovi{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}#pasovi span{display:grid;grid-template-columns:18px 1fr;gap:5px;align-items:center}#pasovi .ik{width:18px;height:18px;color:var(--j)}#pasovi .m .ik{color:var(--rd)}#pasovi .m b{background:var(--rd)}
 #cilj{left:50%;top:var(--st);transform:translateX(-50%);width:min(420px,calc(100vw - 430px));padding:10px 14px;background:var(--j);color:#fff;pointer-events:auto;text-align:left;display:grid;grid-template-columns:34px 1fr auto;gap:0 10px;align-items:center;min-height:0;border-radius:16px;position:absolute;box-shadow:var(--se)}
 #cilj .ik{width:30px;height:30px;color:var(--krema)}#cilj small{display:block;font-size:13px;font-weight:600;opacity:.88;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cilj b{font-weight:800;line-height:1.2;display:block}#cilj .z{font-size:21px;color:var(--krema);white-space:nowrap}
-#mapa{right:var(--sr);top:var(--st);width:150px;height:122px;padding:0;overflow:hidden;background:#8fb04c;border-radius:16px;position:absolute;box-shadow:var(--se);border:3px solid #fff}#mapa canvas{width:100%;height:100%;display:block}#mapa span{position:absolute;right:4px;bottom:4px;background:#fffffff0;border-radius:8px;padding:3px}#mapa .ik{width:18px;height:18px}#urca{position:absolute;left:4px;bottom:4px;background:#fffffff0;border-radius:8px;padding:2px 6px;font-size:13px;display:flex;gap:4px;align-items:center}
+#mapa{right:var(--sr);top:var(--st);width:150px;height:122px;padding:0;overflow:hidden;background:#8fb04c;border-radius:16px;position:absolute;box-shadow:var(--se);border:3px solid #fff}#mapa canvas{width:100%;height:100%;display:block}#mapa span{position:absolute;right:4px;bottom:4px;background:#fffffff0;border-radius:8px;padding:3px}#mapa .ik{width:18px;height:18px}#ziv{position:absolute;left:4px;top:4px;background:#8b4fd0;color:#fff;border-radius:8px;padding:1px 7px;font-size:13px}.nap.ig{background:#8b4fd0e6;color:#fff;font-weight:700}#urca{position:absolute;left:4px;bottom:4px;background:#fffffff0;border-radius:8px;padding:2px 6px;font-size:13px;display:flex;gap:4px;align-items:center}
 #dok{position:absolute;right:var(--sr);top:calc(var(--st) + 132px);display:grid;gap:8px;justify-items:end}
 #dok button{width:52px;height:52px;padding:0;display:grid;place-items:center;background:#fff;border-radius:16px;position:relative;box-shadow:var(--se)}#dok button:hover::after,#dok button:focus-visible::after{content:attr(aria-label);position:absolute;right:60px;top:9px;background:var(--ink);color:#fff;padding:6px 12px;border-radius:9px;font-size:14px;white-space:nowrap}#dok .g{background:var(--krema)}#dok em{position:absolute;right:-5px;top:-6px;font-style:normal;background:var(--rd);color:#fff;border-radius:99px;min-width:22px;padding:1px 6px;font-size:13px}
 @media(hover:none){#dok button::after{display:none!important}}
@@ -77,7 +76,7 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
   <div id="nap"></div>
   <button class="kos" id="jaz" aria-label="Moj profil"><span class="n" id="niv">1</span><span class="z" id="eur">50 €</span><small id="poc"></small><span id="pasovi"></span></button>
   <button id="cilj" aria-label="Naloge"></button>
-  <button id="mapa" aria-label="Odpri veliko karto"><canvas id="mm"></canvas><b id="urca"></b><span id="lupa"></span></button>
+  <button id="mapa" aria-label="Odpri veliko karto"><canvas id="mm"></canvas><b id="urca"></b><b id="ziv" hidden></b><span id="lupa"></span></button>
   <div id="dok"></div>
   <div class="kos" id="aktivna" hidden></div>
   <div id="hitrost"><div class="z" id="kmh">0</div><small id="ulica">km/h</small></div>
@@ -133,17 +132,35 @@ body:has(#pzt:not([hidden])) #namig{display:none!important}
 <div id="pzt" hidden role="status"><div><h2 id="pzi"></h2><small id="pzs"></small><button id="pzx">Prekini</button><span class="crta"><b id="pzb" style="width:0"></b></span></div></div>
 <div id="pogovor" hidden role="dialog" aria-label="Pogovor"><div><div class="por" id="ppor"></div><div class="be"><div><h2 id="pime"></h2><small id="pvl"></small></div><p id="pbe"></p><div class="gm"><button id="ppre">Preskoči</button><button class="g" id="pnap">Naprej</button></div></div></div></div>
 
-<script src="lib/three.min.js"></script>
-<script src="js/ikone.js?v=0.9"></script>
-<script src="js/zgodba.js?v=0.9"></script>
-<script src="js/karta.js?v=0.9"></script>
-<script src="js/karta-osm.js?v=0.9"></script>
-<script src="js/relief.js?v=0.9"></script>
-<script src="js/svetloba.js?v=0.9"></script>
-<script src="js/narava.js?v=0.9"></script>
-<script src="js/procelja.js?v=0.9"></script>
-<script src="js/promet.js?v=0.9"></script><script src="js/svet.js?v=0.9"></script>
-<script src="js/lik.js?v=0.9"></script>
-<script src="js/radio.js?v=0.9"></script><script src="js/zvoki.js?v=0.9"></script>
-<script src="js/preizkus.js?v=0.9"></script><script src="js/lestvica.js?v=0.9"></script><script src="js/igra.js?v=0.9"></script>
+<div id="nal" hidden role="status"><b id="nalt">Pripravljam Bled …</b><span class="crta"><b id="nalb" style="width:4%"></b></span></div>
+<script>
+/* Najprej slika in gumb, nato igra: datoteke se prenašajo takoj, izvajati se začnejo po prvem izrisu strani. */
+{ window.RXI=()=>{if(window.RXCloud)RXCloud.init({app:'bledtycoon',compact:true,size:42,slot:'[data-rx-slot]',theme:'light',every:60,keys:['bledtycoon.v1'],
+    isEmpty:s=>{try{const d=JSON.parse(s['bledtycoon.v1']);return !d.dostav&&!d.xp}catch{return true}},
+    describe:s=>{try{const d=JSON.parse(s['bledtycoon.v1']);return 'Nivo '+d.nivo+' · '+Math.round(d.denar).toLocaleString('sl-SI')+' €'}catch{return ''}}})};
+  const D=['/assets/rx-cloud/rx-cloud.js','js/rx.js?v=1.0','lib/three.min.js',
+  'js/ikone.js?v=1.0',
+  'js/zgodba.js?v=1.0',
+  'js/karta.js?v=1.0',
+  'js/karta-osm.js?v=1.0',
+  'js/relief.js?v=1.0',
+  'js/svetloba.js?v=1.0',
+  'js/narava.js?v=1.0',
+  'js/procelja.js?v=1.0',
+  'js/promet.js?v=1.0',
+  'js/svet.js?v=1.0',
+  'js/lik.js?v=1.0',
+  'js/radio.js?v=1.0',
+  'js/zvoki.js?v=1.0',
+  'js/preizkus.js?v=1.0',
+  'js/lestvica.js?v=1.0',
+  'js/vzivo.js?v=1.0',
+  'js/igra.js?v=1.0'];
+  const $=i=>document.getElementById(i),b=$('igraj'); try{if(localStorage.getItem('bledtycoon.v1'))b.textContent='Nadaljuj'}catch{}
+  b.onclick=()=>{window.HOCE=true;$('uvod').hidden=true;$('nal').hidden=false};
+  let n=0; const ni=()=>{ $('nal').hidden=true;$('uvod').hidden=false;b.textContent='Poskusi znova';b.onclick=()=>location.reload();$('povz').textContent='Povezava je prekinjena. Preveri internet in poskusi znova.' };
+  for(const u of D){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;document.head.append(l)}
+  requestAnimationFrame(()=>setTimeout(()=>{ for(const u of D){const e=document.createElement('script');e.src=u;e.async=false;if(!/assets|rx\.js/.test(u))e.onerror=ni;e.onload=()=>{n++;$('nalb').style.width=4+n/D.length*36+'%'};if(u===D[D.length-1])e.addEventListener('load',()=>{if(!window.BT){ni();b.hidden=$('test').hidden=true;$('povz').textContent='Ta naprava ali brskalnik ne podpira 3D grafike (WebGL). Poskusi v brskalniku Chrome ali na drugem telefonu.'}});document.body.append(e)} },0)); }
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>

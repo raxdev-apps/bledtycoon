@@ -118,5 +118,6 @@ const POMOC = [
   ['karta','Karta','Tapni malo karto za veliko. Premikaš jo s potegom, približaš s prsti ali kolescem. Tapni katerokoli točko in izberi »Nastavi cilj«.'],
   ['pismo','Razglednice','16 dedkovih razglednic je skritih po pravih kotičkih Bleda. Vsaka prinese izkušnje in košček zgodbe.'],
   ['zastava','Krog okoli jezera','Začne se na promenadi. Peljati moraš skozi vse kontrolne točke. Tekmuješ proti duhu svojega najboljšega časa. Prijavljeni igralci se uvrstijo na skupno lestvico, ločeno za kolo, e-skiro in e-kolo.'],
+  ['lik','Igra v živo','Ko je vklopljena, na cestah srečaš druge igralce iz iste seje, največ 100 naenkrat. Vijolične pike na karti so drugi kolesarji. V meniju Več povabiš prijatelja s povezavo ali igro v živo izklopiš.'],
   ['koledar','Dnevne naloge','Vsak dan te čakajo tri nove naloge in poseben bonus dneva. Če kakšen dan izpustiš, se tvoj niz ne podre, samo počaka.']
 ];

@@ -51,7 +51,7 @@ const vzorec=(A,x,z)=>{ const u=Math.max(0,Math.min(W-1.001,(x-X0)/C)),v=Math.ma
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){ if(i%K===0&&j%K===0)continue; const a=Math.min(i-i%K,Math.floor((W-1)/K)*K-K),b=Math.min(j-j%K,Math.floor((H-1)/K)*K-K),f=(i-a)/K,g=(j-b)/K; const q=[dd[b*W+a],dd[b*W+a+K],dd[(b+K)*W+a],dd[(b+K)*W+a+K]]; dd[j*W+i]=Math.min(...q.map(Math.abs))<62?daleč(X0+i*C,Z0+j*C).d:mix(mix(q[0],q[1],f),mix(q[2],q[3],f),g); } }
 const hribi=KARTA.hribi.map(h=>({...h,...xz(h.t)}));
 // izmerjen relief (LiDAR): v = višina nad gladino jezera v enotah igre
-const REL=(()=>{ const t=atob(RELIEF.b),n=RELIEF.w*RELIEF.h,a=new Float32Array(n); let v=0; for(let k=0;k<n;k++){ if(k%RELIEF.w===0)v=0; let q=t.charCodeAt(k*2)|t.charCodeAt(k*2+1)<<8; if(q>32767)q-=65536; v+=q; a[k]=(420+v/10-475.93)*S; } return a; })();
+const REL=(()=>{ const t=atob(RELIEF.b),w=RELIEF.w,n=w*RELIEF.h,a=new Float32Array(n),d=new Int32Array(n); let p=0,e=0; for(let k=0;k<n;k++){ if(k%w===0)e=0; let q=0,s=0,c; do{c=t.charCodeAt(p++);q|=(c&127)<<s;s+=7}while(c>127); e+=q&1?-(q+1>>1):q>>1; d[k]=e+(k>=w?d[k-w]:0); a[k]=(420+d[k]/10-475.93)*S; } return a; })();
 const izmera=(x,z)=>{ const u=Math.max(0,Math.min(RELIEF.w-1.001,(x/S-RELIEF.x0)/RELIEF.k)),v=Math.max(0,Math.min(RELIEF.h-1.001,(z/S-RELIEF.z0)/RELIEF.k)),i=u|0,j=v|0,f=u-i,g=v-j,k=j*RELIEF.w+i; return mix(mix(REL[k],REL[k+1],f),mix(REL[k+RELIEF.w],REL[k+RELIEF.w+1],f),g); };
 const osnova=(x,z,d)=>mix(YC,izmera(x,z),ss(3,13,d));
 /* Ceste imajo svojo gladko višino (y); teren se prilagodi njim, ne obratno. */
@@ -124,7 +124,9 @@ function prizma(w,h,d){ // sleme vzdolž x
   const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(f.flat().flatMap(i=>v[i]),3)); g.computeVertexNormals(); return g; }
 
 
-function zgradi(scene, opc){
+async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane odzivna
+  let tK=performance.now(); const korak=p=>{ opc.napredek?.(p); return new Promise(f=>setTimeout(()=>{tK=performance.now();f()},0)); }, dolgo=()=>performance.now()-tK>30;
+  await korak(.02);
   const mat=Svetloba.zrno(new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0}),'kamen'), Sv=Svetloba.zgradi(scene,opc), U=Svetloba.U, SUM=Svetloba.SUM, NEBO=Svetloba.NEBO, luc=Sv.luc, nebo=Sv.nebo, sonce=U.sun.value;
   /* velike mreže razrežemo na kose, da se riše samo tisto, kar je v pogledu */
   const dodajKose=(g,m,cel=330)=>{ const P=g.attributes.position.array,ix=g.index?g.index.array:null,nt=(ix?ix.length:P.length/3)/3,ko=new Map(); for(let t=0;t<nt;t++){const a=ix?ix[t*3]:t*3,k=Math.floor(P[a*3]/cel)*4096+Math.floor(P[a*3+2]/cel);let q=ko.get(k);if(!q)ko.set(k,q=[]);q.push(t)} const o=[]; for(const [,ts] of ko){ const nov=new Map(),vr=[],ni=[]; for(const t of ts)for(let j=0;j<3;j++){const v=ix?ix[t*3+j]:t*3+j;let w=nov.get(v);if(w===undefined){w=vr.length;vr.push(v);nov.set(v,w)}ni.push(w)} const h=new T.BufferGeometry(); for(const n in g.attributes){const A=g.attributes[n],s=A.itemSize,D=new A.array.constructor(vr.length*s);vr.forEach((v,i)=>{for(let j=0;j<s;j++)D[i*s+j]=A.array[v*s+j]});h.setAttribute(n,new T.BufferAttribute(D,s))} h.setIndex(ni);h.computeBoundingSphere(); const e=new T.Mesh(h,m);e.receiveShadow=true;scene.add(e);o.push(e); } return o; };
@@ -138,6 +140,7 @@ function zgradi(scene, opc){
   const vM=(x,z)=>x>m0.x&&x<m1.x&&z>m0.z&&z<m1.z, vGozdu=(x,z)=>vM(x,z)?maska(x,z):fbm(x*.008+3,z*.008)>(vzorec(gz,x,z)>40?.3:.56);
   { for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){ const k=j*W+i; if(dd[k]<12)continue; const st=Math.hypot(vis[k+1]-vis[k-1],vis[k+W]-vis[k-W])/(2*C); if(!vM(X0+i*C,Z0+j*C)&&vGozdu(X0+i*C,Z0+j*C)){ gt0.fillStyle='#4f6e2c88';gt0.beginPath();gt0.arc(i*C*kt,j*C*kt,C*kt,0,7);gt0.fill(); } } }
 
+  await korak(0.1);
   /* teren */
   { const p=new Float32Array(W*H*3),uv=new Float32Array(W*H*2); for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i;p[k*3]=X0+i*C;p[k*3+1]=vis[k];p[k*3+2]=Z0+j*C;uv[k*2]=i/(W-1);uv[k*2+1]=1-j/(H-1)}
     const ix=[]; for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const k=j*W+i;if(Math.max(dd[k],dd[k+1],dd[k+W],dd[k+W+1])<-12)continue;ix.push(k,k+W,k+1,k+1,k+W,k+W+1)}
@@ -147,6 +150,7 @@ function zgradi(scene, opc){
     dodajKose(g,m,opc.fino?400:330);
     for(const [w,h,x,z] of [[9000,3600,0,Z0-1800],[9000,3600,0,Z1+1800],[3600,Z1-Z0,X0-1800,(Z0+Z1)/2],[3600,Z1-Z0,X1+1800,(Z0+Z1)/2]]){ const o=dodajMesh(new T.PlaneGeometry(w,h).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x74903c,roughness:1}),false); o.position.set(x,8,z); } }
   function tekstura(n,f){ const c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d'),d=g.createImageData(n,n); for(let y=0;y<n;y++)for(let x=0;x<n;x++){ const v=f(x,y),k=(y*n+x)*4; d.data[k]=d.data[k+1]=d.data[k+2]=v; d.data[k+3]=255; } g.putImageData(d,0,0); const t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.colorSpace=T.SRGBColorSpace; t.anisotropy=4; return t; }
+  await korak(0.2);
   /* gore v ozadju: Karavanke (S), Julijci (Z), Jelovica (J) */
   { const A=opc.fino?760:420,R=opc.fino?40:24,p=[],c=[],ix=[],col=new T.Color(),b=new T.Color(),gr=(x,y)=>{let a=0,k=1,v=.5;for(let o=0;o<5;o++){a+=v*Math.pow(1-Math.abs(2*vn(x*k,y*k+o*7.3)-1),2);k*=2.07;v*=.5}return a};
     for(let r=0;r<R;r++)for(let i=0;i<=A;i++){ const ii=i===A?0:i,t=ii/A*6.2832,si=Math.sin(t),co=Math.cos(t),S1=ss(.1,.8,si)*600,J=ss(.3,.95,-co)*580,L=ss(.25,.8,-si)*300,v=Math.max(S1,J,L,60),pl=L>=Math.max(S1,J),f=r/(R-1),pr=Math.sin(f*Math.PI/2);
@@ -156,6 +160,7 @@ function zgradi(scene, opc){
     const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(p,3)); g.setAttribute('color',new T.Float32BufferAttribute(c,3)); g.setIndex(ix); g.computeVertexNormals(); { const n=g.attributes.normal; for(let r=0;r<R;r++){const a=r*(A+1),b=a+A;n.setXYZ(b,n.getX(a),n.getY(a),n.getZ(a))} }
     dodajMesh(g,Svetloba.zrno(new T.MeshLambertMaterial({vertexColors:true,fog:false,side:T.DoubleSide}),'gora'),false); }
 
+  await korak(0.26);
   /* obrežje: kamnit rob in travnat pas */
   { const pas=[[-.5,-1.4,0x8f8c82],[0,YC-.02,0x8f8c82],[0,YC,0xc2bdae],[.7,YC,0xc2bdae],[.7,YC-.02,0x6f8f3b],[3,YC-.02,0x6f8f3b],[5.5,0,0x6f8f3b],[8,0,0x6f8f3b],[10.2,0,0x6f8f3b],[11.6,-1,0x6f8f3b]],M=pas.length,p=[],c=[],ix=[],col=new T.Color();
     for(let i=0;i<=N;i++){ const o=obala[i%N]; pas.forEach(([d,y,b],m)=>{if(m>5){const X=o.x+o.nx*d,Q=o.z+o.nz*d;y=(m===9?vzorec(vis,X,Q)-.8:pasY(X,Q,d))}p.push(o.x+o.nx*d,y,o.z+o.nz*d);col.set(b);const k=m>3?.92+.12*vn(i*.3,m):.94+.1*hsh(i,m);c.push(col.r*k,col.g*k,col.b*k)}); }
@@ -163,6 +168,7 @@ function zgradi(scene, opc){
     const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(p,3)); g.setAttribute('color',new T.Float32BufferAttribute(c,3)); g.setIndex(ix); g.computeVertexNormals(); const nn=g.attributes.normal; for(let i=0;i<nn.count;i++)if(i%M>1&&i%M<6)nn.setXYZ(i,0,1,0);
     dodajKose(g,Svetloba.zrno(new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide}),'cesta')); }
 
+  await korak(0.3);
   /* ceste in poti, položene na teren */
   { const BC=[0x595c60,0x5c5f63,0x606367,0x6d6c69,0x74736f,0xcdc1a9,0xbfb6a2,0xa98f68,0xa3906c,0xc4bcab,0x6a6156],p=[],c=[],ix=[],q=[],col=new T.Color();
     const NO=[];let nX=0,nZ=0;const tock=(x,y,z,k)=>{p.push(x,y,z);NO.push(nX,1,nZ);c.push(col.r*k,col.g*k,col.b*k)}, rk=new Map(); for(const r of ceste)if(r.cl<10)for(const e of[r.v[0],r.v.at(-1)]){const k=Math.round(e.x*5)+','+Math.round(e.z*5);rk.set(k,Math.max(rk.get(k)||0,1))}
@@ -174,9 +180,10 @@ function zgradi(scene, opc){
     const l=new T.BufferGeometry(); l.setAttribute('position',new T.Float32BufferAttribute(q,3)); dodajMesh(l,new T.MeshBasicMaterial({color:0xe4e2da,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-16}),false).layers.set(1); }
 
   const Z0b=[],nocni=[];
+  await korak(0.36);
   /* stavbe po tlorisih: pročelja po nadstropjih, vrata, balkoni, napušči, strešniki */
   { const {PL,Zid}=Procelja,mst=Procelja.material(),msG=Procelja.material(true),ZD=[0xf4eedf,0xf0dcae,0xfaf8f2,0xecd3b4,0xe6e8de,0xf0caa2,0xdfe6ea,0xf5e7c6,0xe9c9b0,0xdfe3cf],SR=[0x9a4f38,0x7b4a38,0x6a6866,0xa85a3c,0x74473a,0x86503f],LES=[0xb98d62,0x9a6d45,0xc7a077,0x80593a],kosi={};
-    for(const b of stavbe){ if(['261628608','261628609','254642728'].includes(b.pos))continue; const B=kosi[b.grad||b.naOtoku?'grad'+(b.naOtoku?1:0):Math.floor(b.o.x/420)+'_'+Math.floor(b.o.z/420)]??=new Zid(),q1=hsh(b.i,3),q2=hsh(b.i,9),q3=hsh(b.i,17),se=q1*37+b.i%13;
+    for(const b of stavbe){ if(dolgo())await korak(.36+.2*b.i/stavbe.length); if(['261628608','261628609','254642728'].includes(b.pos))continue; const B=kosi[b.grad||b.naOtoku?'grad'+(b.naOtoku?1:0):Math.floor(b.o.x/420)+'_'+Math.floor(b.o.z/420)]??=new Zid(),q1=hsh(b.i,3),q2=hsh(b.i,9),q3=hsh(b.i,17),se=q1*37+b.i%13;
       const p=b.p,n=p.length,o=b.o,y0=b.y-3.5,y1=b.y+b.h,hisa=b.cl===0&&!b.grad,lopa=b.cl===2||b.cl===7; const zc=b.barva||(b.grad?0xe6dac0:lopa?(q1<.6?LES[q2*4|0]:0xe0d8c8):ZD[q1*10|0]),sc=b.strB||(b.grad?0x8f4c36:SR[q2*6|0]),les=lopa&&q1<.6;
       const et=Math.max(1,Math.round((b.h-.35)/2.35)),vh=b.h/et,zap=b.A/o.A,ravna=b.cl===6||(!b.grad&&(b.A>520||b.cl===3&&b.et>4)),okL=b.grad?PL.moderno:b.cl===3?(q3<.7?PL.hotel:PL.moderno):b.cl===1?PL.moderno:q3<.42?PL.polkna:q3<.7?PL.roze:PL.moderno;
       let prv=-1,mb=1e9; if(!lopa&&b.cl!==6)p.forEach((a,i)=>{const q=p[(i+1)%n],l=Math.hypot(q.x-a.x,q.z-a.z);if(l<3.4)return;const mx=(a.x+q.x)/2,mz=(a.z+q.z)/2,c=naCesti(mx,mz,30),d=(c?c.d:30)-Math.min(l,9)*.5;if(d<mb){mb=d;prv=i}});
@@ -202,6 +209,7 @@ function zgradi(scene, opc){
       const B=kosi.grad0??=new Zid(); for(const a of OSM.zid){ const p=tocke(a); for(let i=0;i<p.length-1;i++){ const q=p[i],r=p[i+1],l=Math.hypot(r.x-q.x,r.z-q.z); if(l<.5)continue; const yt=Math.max(tla(q.x,q.z),tla(r.x,r.z))+4,yb=Math.min(tla(q.x,q.z),tla(r.x,r.z))-7,ex=(r.x-q.x)/l,ez=(r.z-q.z)/l,D=.55,T0=(t,d,y)=>[q.x+ex*t-ez*d,y,q.z+ez*t+ex*d],blok=(t0,t1,y0,y1,u)=>{ for(const s of[1,-1])B.stir(T0(s>0?t0:t1,s*D,y0),T0(s>0?t1:t0,s*D,y0),T0(s>0?t1:t0,s*D,y1),T0(s>0?t0:t1,s*D,y1),0xf2e6cc,PL.kamen,0,u,y0/2.6,u+(t1-t0)/2.6,y1/2.6); B.stir(T0(t0,D,y1),T0(t1,D,y1),T0(t1,-D,y1),T0(t0,-D,y1),0xd8ccb2,PL.ravna,0,0,0,(t1-t0)/3,.3); for(const t of[t0,t1])B.stir(T0(t,-D,y0),T0(t,D,y0),T0(t,D,y1),T0(t,-D,y1),0xe6dac0,PL.kamen,0,0,y0/2.6,.4,y1/2.6); }; blok(-.4,l+.4,yb,yt,i*1.3); for(let s=.1;s<l-.7;s+=1.75)blok(s,s+.95,yt,yt+.95,s); } } }
     for(const k in kosi)dodajMesh(kosi[k].geo(),k.startsWith('grad')?msG:mst); }
 
+  await korak(0.56);
   /* ---------- znamenitosti ---------- */
   const Z=new Zlog(), svetila=[]; for(const [x,y,z,r] of Z0b){Z.na(x,y,z,r);Z.box(2.6,1.3,1.8,0,0,0,0xa9adae).box(2.2,.1,1.4,0,1.3,0,0x6d7274)}
   U.grd.value.set(GRAD.x,vzorec(vis,GRAD.x,GRAD.z),GRAD.z);
@@ -229,6 +237,7 @@ function zgradi(scene, opc){
     dodajMesh(O.geo(),Svetloba.zrno(new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.DoubleSide}),'zid'));
     // 99 stopnic po pravi legi, z zidcema ob strani
     const sp=xz([46.36161,14.09014]),zg=xz([46.36186,14.09010]),L=Math.hypot(zg.x-sp.x,zg.z-sp.z),ry=Math.atan2(sp.x-zg.x,sp.z-zg.z),NS=opc.fino?50:34; let yp=.25; for(let k=0;k<NS;k++){const f=(k+.5)/NS,x=mix(sp.x,zg.x,f),z=mix(sp.z,zg.z,f);let y=yp;for(const s of[-2.4,0,2.4])for(const u of[-.6,.6])y=Math.max(y,otokT(x+Math.cos(ry)*s-Math.sin(ry)*u,z-Math.sin(ry)*s-Math.cos(ry)*u)+.08);yp=y;Z.na(x,y,z,ry);Z.box(4.4,1.6,L/NS+.04,0,-1.5,0,k%2?0xd9d3c4:0xcdc6b6);for(const s of[-2.4,2.4])Z.box(.42,2.2,L/NS+.04,s,-1.55,0,0xb9b2a2)} }
+  await korak(0.6);
   { // cerkev sv. Martina: novogotska, s koničastimi okni, oporniki in uro
     const b=najdi('254642728'),o=b.o; Z.na(o.x,b.y,o.z,o.rot); const w=o.w*.72,d=o.d*.66,ZI=0xf0ebdf,VE=0xd8cdb6,ST=0x6b4a3c; const kon=(w0,h,x,y,z,os)=>{ const g=new T.ConeGeometry(w0*.5*Math.SQRT2,w0*1.1,4).rotateY(Math.PI/4); g.scale(os?.12/w0:1,1,os?1:.12/w0); const e=g.clone(); Z.box(os?.14:w0,h,os?w0:.14,x,y,z,STEKLO).dodaj(e,STEKLO,new T.Matrix4().makeTranslation(x,y+h+w0*.55,z)); };
     Z.box(w,12,d,o.w*.1,-3,0,ZI).streha(w+1,8,d+1.6,o.w*.1,9,0,ST).box(w+.2,.3,d+.3,o.w*.1,8.6,0,VE).valj(d*.4,d*.4,11,o.w*.1+w/2,-3,0,ZI,8).valj(.1,d*.46,6,o.w*.1+w/2,8,0,ST,8).box(o.w*.2,9,o.d*.95,o.w*.12,-3,0,ZI).streha(o.d*.95+.8,6,o.w*.2+.8,o.w*.12,6,0,ST,Math.PI/2);
@@ -257,6 +266,7 @@ function zgradi(scene, opc){
     Z.na(mx,y,mz,ry); for(const x of[-W*.32,W*.32])Z.box(.5,.08,.3,x,H+1,.55,0x222222).box(.06,.3,.06,x,H+.85,.3,0x222222); // svetilki nad napisom
     for(const x of[-W*.36,W*.02]){ Z.box(1.7,.09,.75,x,.76,2.5,0xb07a45).box(.1,.76,.6,x-.6,0,2.5,0x26292c).box(.1,.76,.6,x+.6,0,2.5,0x26292c); for(const q of[1.85,3.15])Z.box(1.7,.08,.3,x,.45,q,0xb07a45).box(.08,.45,.25,x-.6,0,q,0x26292c).box(.08,.45,.25,x+.6,0,q,0x26292c); } Z.box(.75,1.05,.08,W*.42,.02,2.1,0x17181a).box(.6,.12,.1,W*.42,.8,2.1,0xe23b34).box(.55,.05,.1,W*.42,.6,2.1,0xd8d8d4).box(.55,.05,.1,W*.42,.45,2.1,0xd8d8d4);
     zaseda.push({x:mx+r.nx*3,z:mz+r.nz*3,r:7}); }
+  await korak(0.63);
   // kamp: šotori in avtodomi v pravem območju
   { const k=OSM.raba.find(r=>r[0]==='kamp'); if(k){ const p=tocke(k[1]),bar=[0xe8604c,0xf2a71b,0x2f7fb8,0x3f8f6b,0xf3f0e6,0x8e5aa8]; let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; for(const q of p){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z)} let n=0; for(let i=0;i<900&&n<90;i++){ const x=mix(x0,x1,rnd()),z=mix(z0,z1,rnd()),c=naCesti(x,z,14); if(!vMnog(p,x,z)||(c&&c.rob<2.6)||obStavbi(x,z,3)||doObale(x,z).d<8||!prosto(x,z,2.6)||vzorec(gz,x,z)>16)continue; n++;zaseda.push({x,z,r:2.4}); Z.na(x,tla(x,z)-.1,z,rnd()*6.28); if(n%4)Z.streha(3.4,2,2.9,0,0,0,bar[n%6]); else Z.box(5,2.2,2.1,0,.45,0,0xf4f4f0).box(1.3,1.2,2,3,.45,0,0xf4f4f0).box(5.05,.3,2.15,0,1.2,0,0x2f7fb8); } } }
   // klopi iz OSM in svetilke ob promenadah
@@ -264,11 +274,12 @@ function zgradi(scene, opc){
   for(const r of ceste)if((r.cl===5||r.cl===6||r.cl<4)&&r.L>20)for(let i=4;i<r.v.length;i+=r.cl<4?11:8){ const q=r.v[i],d=doObale(q.x,q.z).d; if(r.cl>4&&(d<0||d>45))continue; if(r.cl<4&&(r.v.length<14||r.cl===2&&i%2))continue; const s=r.cl<4&&i%22<11?-1:1,x=q.x+q.tz*s*(r.w/2+.7),z=q.z-q.tx*s*(r.w/2+.7); if(doObale(x,z).d<.8||obStavbi(x,z,1))continue; const c=naCesti(x,z,10); if(c&&c.rob<.35)continue; const ys=tla(x,z); svetila.push(x,ys,z); Z.na(x,ys,z,0); Z.valj(.045,.09,3.1,0,0,0,0x222b2b,8).valj(.13,.16,.35,0,0,0,0x222b2b,8).valj(.07,.07,.08,0,2.95,0,0x222b2b,8).valj(.2,.12,.42,0,3.1,0,0xfff3d2,6).sotor(.52,.24,.52,0,3.5,0,0x222b2b).kupola(.05,0,3.78,0,0x222b2b); }
   for(const e of dodajKose(Z.geo(),mat,170))e.castShadow=true;
 
+  await korak(0.68);
   /* narava */
   const trava=(x,z)=>{ if(x<m0.x-60||x>m1.x+60||z<m0.z-60||z>m1.z+60||maska(x,z,1))return false; const d=doObale(x,z).d; if(d<1.1)return false; const c=naCesti(x,z,12); if(c&&c.rob<.28)return false; if(obStavbi(x,z,.35))return false; const s=vzorec(vis,x+1.5,z)-vzorec(vis,x-1.5,z),u=vzorec(vis,x,z+1.5)-vzorec(vis,x,z-1.5); return s*s+u*u<5.2; };
   const Na=Narava(scene,opc.R,opc,{tla,doObale,naCesti,obStavbi,ss,vn,mix,trava,visina:(x,z)=>{const c=naCesti(x,z,14),d=vzorec(dd,x,z);return ss(.4,9,c?c.rob:14)*(d<22?.35:1)*(maska(x,z)?.55:1)}});
   { const cs=[0x5c8a4c,0x4d7a46,0x688f50,0x447040],cl=[0x6b9340,0x7ba046,0x5f8a3a,0x87a850],cb=[0x8fac52,0x829f48],ck=[0x6d9642,0x7a9f48,0x638c42]; const n1=a=>a[rnd()*a.length|0];
-    let n=0; for(let k=0;k<opc.gozd*9&&n<opc.gozd;k++){ const x=X0+30+rnd()*(X1-X0-60),z=Z0+30+rnd()*(Z1-Z0-60),d=vzorec(dd,x,z); if(d<6)continue; const f=vGozdu(x,z); if(!f&&rnd()>.03)continue; if(!vM(x,z)&&rnd()>.6)continue; const c=naCesti(x,z,14); if(c&&c.rob<2.4||obStavbi(x,z,3.4)||!prosto(x,z,2.8)||obCrti(smuci,x,z,11)||obCrti(zic,x,z,8)||Math.hypot(x-GRAD.x,z-GRAD.z)<34||maska(x,z,1))continue; const g=vzorec(gz,x,z),v=rnd()<(f?(g>45?.62:.40):.16)?0:rnd()<.16?3:rnd()<(f?.12:.45)?2:1; const y=tla(x,z),sl=Math.hypot(vzorec(vis,x+3,z)-vzorec(vis,x-3,z),vzorec(vis,x,z+3)-vzorec(vis,x,z-3))/6; if(sl>1.35&&rnd()<.85)continue; Na.dodaj(v,x,y-.3,z,(v?.82:.8)+rnd()*(v?.62:1.0),n1([cs,cl,ck,cb][v]));n++; if(f&&rnd()<.35){const X=x+(rnd()-.5)*7,Q=z+(rnd()-.5)*7,e=naCesti(X,Q,8);if(!(e&&e.rob<1)&&!obStavbi(X,Q,1.5)&&doObale(X,Q).d>3)Na.dodaj(5,X,tla(X,Q)-.1,Q,.8+rnd()*.9,n1(ck))} }
+    let n=0; for(let k=0;k<opc.gozd*9&&n<opc.gozd;k++){ if(!(k&255)&&dolgo())await korak(.68+.16*n/opc.gozd); const x=X0+30+rnd()*(X1-X0-60),z=Z0+30+rnd()*(Z1-Z0-60),d=vzorec(dd,x,z); if(d<6)continue; const f=vGozdu(x,z); if(!f&&rnd()>.03)continue; if(!vM(x,z)&&rnd()>.6)continue; const c=naCesti(x,z,14); if(c&&c.rob<2.4||obStavbi(x,z,3.4)||!prosto(x,z,2.8)||obCrti(smuci,x,z,11)||obCrti(zic,x,z,8)||Math.hypot(x-GRAD.x,z-GRAD.z)<34||maska(x,z,1))continue; const g=vzorec(gz,x,z),v=rnd()<(f?(g>45?.62:.40):.16)?0:rnd()<.16?3:rnd()<(f?.12:.45)?2:1; const y=tla(x,z),sl=Math.hypot(vzorec(vis,x+3,z)-vzorec(vis,x-3,z),vzorec(vis,x,z+3)-vzorec(vis,x,z-3))/6; if(sl>1.35&&rnd()<.85)continue; Na.dodaj(v,x,y-.3,z,(v?.82:.8)+rnd()*(v?.62:1.0),n1([cs,cl,ck,cb][v]));n++; if(f&&rnd()<.35){const X=x+(rnd()-.5)*7,Q=z+(rnd()-.5)*7,e=naCesti(X,Q,8);if(!(e&&e.rob<1)&&!obStavbi(X,Q,1.5)&&doObale(X,Q).d>3)Na.dodaj(5,X,tla(X,Q)-.1,Q,.8+rnd()*.9,n1(ck))} }
     for(const q of tocke(OSM.drevesa)){ const c=naCesti(q.x,q.z,10),d=doObale(q.x,q.z).d; if(d<1||c&&c.rob<.6||obStavbi(q.x,q.z,2)||!prosto(q.x,q.z,3))continue; Na.dodaj(d<9&&rnd()<.4?4:rnd()<.6?2:1,q.x,tla(q.x,q.z)-.15,q.z,.9+rnd()*.35,n1(ck)); }
     for(let i=0;i<N;i+=1){ const o=obala[i]; if(rnd()>.075)continue; const t=3+rnd()*4,x=o.x+o.nx*t,z=o.z+o.nz*t,c=naCesti(x,z,10); if(c&&c.rob<1.1||obStavbi(x,z,4)||!prosto(x,z,4)||maska(x,z,1))continue; Na.dodaj(rnd()<.45?4:rnd()<.5?2:3,x,tla(x,z)-.15,z,.75+rnd()*.35,n1(cl)); }
     for(const b of stavbe){ if(b.naOtoku||b.cl===6||b.cl===2||b.A<60)continue; const m=1+rnd()*3|0; for(let k=0;k<m;k++){ const i=rnd()*b.p.length|0,a=b.p[i],q=b.p[(i+1)%b.p.length],l=Math.hypot(q.x-a.x,q.z-a.z);if(l<2.5)continue;const t=.12+rnd()*.76,x=mix(a.x,q.x,t)+(q.z-a.z)/l*1.1,z=mix(a.z,q.z,t)-(q.x-a.x)/l*1.1,c=naCesti(x,z,8);if(c&&c.rob<.8||doObale(x,z).d<2||!prosto(x,z,1.5)||maska(x,z,1))continue;Na.dodaj(5,x,tla(x,z)-.12,z,.55+rnd()*.5,rnd()<.2?0xd58a9a:n1(ck)); } if(b.cl===0&&rnd()<.4){const a=rnd()*6.283,R=Math.hypot(b.o.w,b.o.d)/2+4,x=b.o.x+Math.cos(a)*R,z=b.o.z+Math.sin(a)*R,c=naCesti(x,z,8);if(!(c&&c.rob<1.5)&&!obStavbi(x,z,3)&&doObale(x,z).d>4&&prosto(x,z,3)&&!maska(x,z,1))Na.dodaj(rnd()<.25?0:rnd()<.5?1:3,x,tla(x,z)-.2,z,.55+rnd()*.4,n1(cl))} }
@@ -276,16 +287,19 @@ function zgradi(scene, opc){
     Na.zakl(); }
   { const T1=[],Lo=[]; for(let i=0;i<N;i++){ const o=obala[i],g=fbm(i*.045,3.3),pr=obStavbi(o.x,o.z,12)||Math.hypot(o.x-xz([46.3677,14.1072]).x,o.z-xz([46.3677,14.1072]).z)<230; if(pr)continue; if(g>.53)for(let k=0;k<4;k++){const t=-.4-rnd()*2.2,u=(rnd()-.5)*4.5;T1.push({x:o.x+o.nx*t+o.tx*u,y:-.3,z:o.z+o.nz*t+o.tz*u})} if(g>.6||g<.33)for(let k=0;k<3;k++){const t=-3-rnd()*5,u=(rnd()-.5)*5;Lo.push({x:o.x+o.nx*t+o.tx*u,z:o.z+o.nz*t+o.tz*u})} } Na.trst(T1);Na.lokvanji(Lo); }
 
+  await korak(0.86);
   /* parkirani avtomobili */ let avtoG,avtoM;
   { const L=[]; for(const o of OSM.raba){ if(o[0]!=='parking'||L.length>(opc.fino?300:170))continue; const p=tocke(o[1]); if(Math.abs(plosc(p))<60)continue; const q=obb(p),n=Math.floor(q.w/2.5),m=Math.max(1,Math.floor(q.d/6.4)); for(let j=0;j<m;j++)for(let i=0;i<n;i++){ if(rnd()<.42)continue; const s=(i+.5)/n*q.w-q.w/2,t=(j+.5)/m*q.d-q.d/2,x=q.x+q.ux*s-q.uz*t,z=q.z+q.uz*s+q.ux*t; if(!vMnog(p,x,z)||obStavbi(x,z,1.6)||doObale(x,z).d<3)continue; const c=naCesti(x,z,8,0,0,false); if(c&&c.rob<1.2)continue; L.push([x,tla(x,z),z,q.rot+Math.PI/2*(rnd()<.5?1:-1)+(rnd()-.5)*.05]); } }
     const pr=(t,w)=>{const s=new T.Shape();t.forEach(([x,y],i)=>s[i?'lineTo':'moveTo'](x,y));const g=new T.ExtrudeGeometry(s,{depth:w,bevelEnabled:true,bevelSize:.07,bevelThickness:.09,bevelSegments:1,steps:1});g.translate(0,0,-w/2);return g}; const z=new Zlog(); z.dodaj(pr([[-1.75,.32],[1.72,.32],[1.78,.62],[1.62,.78],[.95,.86],[-1.55,.9],[-1.8,.74]],1.36),0xffffff); z.dodaj(pr([[-1.42,.88],[.92,.86],[.38,1.32],[-1.02,1.36]],1.16),0x1b2226); z.dodaj(pr([[-1.0,1.33],[.36,1.31],[.3,1.36],[-.92,1.39]],1.12),0xffffff); for(const x of[-1.12,1.12])for(const q of[-.68,.68]){z.dodaj(new T.CylinderGeometry(.31,.31,.2,opc.fino?14:8).rotateX(Math.PI/2),0x15171a,new T.Matrix4().makeTranslation(x,.31,q));z.dodaj(new T.CylinderGeometry(.17,.17,.22,6).rotateX(Math.PI/2),0xb9bec2,new T.Matrix4().makeTranslation(x,.31,q))} for(const q of[-.5,.5])z.box(.08,.13,.3,1.76,.56,q,0xfff9e6).box(.06,.13,.28,-1.84,.62,q,0xa31515); z.box(.05,.12,.42,1.84,.4,0,0xf4f4f0).box(.05,.12,.42,-1.86,.42,0,0xf4f4f0);
     const ag=avtoG=z.geo(),am=avtoM=new T.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.25}),M=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),co=new T.Color(),bv=[0xf2f2ee,0x1d2024,0x8f969b,0xb52a24,0x24508c,0xc9ccce,0x3a4b3f,0xe4e2da,0x5f6a72,0x7c1f24],sk={}; for(const a of L)(sk[Math.floor(a[0]/300)+'_'+Math.floor(a[2]/300)]??=[]).push(a); for(const k in sk){const A=sk[k],o=new T.InstancedMesh(ag,am,A.length);A.forEach(([x,y,Q,r],i)=>{o.setMatrixAt(i,M.compose(new T.Vector3(x,y+.02,Q),q.setFromEuler(e.set(0,r,0)),new T.Vector3(1.02,1.02,1.02)));o.setColorAt(i,co.set(bv[rnd()*10|0]))});o.castShadow=o.receiveShadow=true;o.layers.set(1);o.computeBoundingSphere();scene.add(o)} }
 
+  await korak(0.9);
   /* nočni sij svetilk */
   const sij=(()=>{ const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.18,'rgba(255,255,255,.55)');q.addColorStop(.5,'rgba(255,255,255,.14)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);const t=new T.CanvasTexture(c),n=svetila.length/3; const pg=new T.BufferGeometry(),pp=new Float32Array(n*3);for(let i=0;i<n;i++){pp[i*3]=svetila[i*3];pp[i*3+1]=svetila[i*3+1]+3.3;pp[i*3+2]=svetila[i*3+2]} pg.setAttribute('position',new T.BufferAttribute(pp,3)); const pm=new T.PointsMaterial({map:t,size:2.3,sizeAttenuation:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,color:0xffc27a,opacity:0}),po=new T.Points(pg,pm);po.frustumCulled=false;scene.add(po);
     const lm=new T.MeshBasicMaterial({map:t,transparent:true,blending:T.AdditiveBlending,depthWrite:false,color:0xffa858,opacity:0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-40}),lu=new T.InstancedMesh(new T.PlaneGeometry(13,13).rotateX(-Math.PI/2),lm,n),M=new T.Matrix4(),q3=new T.Quaternion(),up=new T.Vector3(0,1,0),no=new T.Vector3();for(let i=0;i<n;i++){const x=svetila[i*3],z=svetila[i*3+2],e=2.5;no.set(tla(x-e,z)-tla(x+e,z),2*e,tla(x,z-e)-tla(x,z+e)).normalize();lu.setMatrixAt(i,M.compose(new T.Vector3(x,(tla(x-e,z)+tla(x+e,z)+tla(x,z-e)+tla(x,z+e))/4+.16,z),q3.setFromUnitVectors(up,no),new T.Vector3(1,1,1)))} lu.computeBoundingSphere();lu.layers.set(1);scene.add(lu);
     return n0=>{for(const m of nocni)m.emissiveIntensity=.05+n0*.6;pm.opacity=n0*.9;lm.opacity=n0*.4;po.visible=lu.visible=n0>.02}; })();
 
+  await korak(0.93);
   /* voda z odsevom */
   const rt=new T.WebGLRenderTarget(opc.odsev,opc.odsev,{type:T.HalfFloatType}); const rc=new T.PerspectiveCamera(), tm=new T.Matrix4();
   const globina=new Uint8Array(W*H); for(let k=0;k<W*H;k++)globina[k]=Math.max(0,Math.min(255,-dd[k]*3)); const gt=new T.DataTexture(globina,W,H,T.RedFormat); gt.unpackAlignment=1; gt.magFilter=gt.minFilter=T.LinearFilter; gt.needsUpdate=true;
