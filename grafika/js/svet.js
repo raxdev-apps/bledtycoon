@@ -337,14 +337,16 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});
-  const vg=new T.BufferGeometry(); vg.setAttribute('position',new T.Float32BufferAttribute(obala.flatMap(o=>[o.x+o.nx*.3,0,o.z+o.nz*.3]),3)); vg.setIndex(T.ShapeUtils.triangulateShape(obala.map(o=>new T.Vector2(o.x,o.z)),[]).flat()); vm.side=T.DoubleSide; const voda=new T.Mesh(vg,vm); voda.layers.set(1); scene.add(voda);
+  const vg=new T.BufferGeometry(); vg.setAttribute('position',new T.Float32BufferAttribute(obala.flatMap(o=>[o.x+o.nx*.3,0,o.z+o.nz*.3]),3)); vg.setIndex(T.ShapeUtils.triangulateShape(obala.map(o=>new T.Vector2(o.x,o.z)),[]).flat()); vm.side=T.DoubleSide; const voda=new T.Mesh(vg,vm); voda.layers.set(1); voda.renderOrder=4; scene.add(voda);
+  /* odsev se riše samo, kadar je voda res na sliki (poizvedba grafičnemu čipu), na telefonu vsako drugo sličico */
+  const og=opc.R.getContext(),pz={q:null,caka:false,vidna:true,n:0,k:0}; voda.onBeforeRender=()=>{ if(pz.k||pz.caka)return; pz.q??=og.createQuery(); og.beginQuery(og.ANY_SAMPLES_PASSED_CONSERVATIVE,pz.q); pz.k=1; }; voda.onAfterRender=()=>{ if(!pz.k)return; og.endQuery(og.ANY_SAMPLES_PASSED_CONSERVATIVE); pz.k=0;pz.caka=true;pz.st=pz.n; };
   const pl=new T.Plane(),cp=new T.Vector4(),qv=new T.Vector4();
   function odsev(R,cam){ // zrcalna kamera s poševno bližnjo ravnino
-    if(!vm.uniforms.on.value)return; rc.copy(cam,false); rc.layers.set(0);
+    if(!vm.uniforms.on.value)return; {const f=R.info.render.frame;if(f===pz.f)return;pz.n++} if(pz.caka&&og.getQueryParameter(pz.q,og.QUERY_RESULT_AVAILABLE)){pz.vidna=!!og.getQueryParameter(pz.q,og.QUERY_RESULT);pz.caka=false} if(!pz.caka&&pz.n>4&&pz.n-(pz.st??0)>3)pz.vidna=false; if(pz.caka&&pz.n-pz.st>12)pz.vidna=true; if(!pz.vidna||Materiali.dotik&&pz.n%2){pz.f=R.info.render.frame;return} pz.r=(pz.r||0)+1; rc.copy(cam,false); rc.layers.set(0);
     const d=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion); rc.position.set(cam.position.x,-cam.position.y,cam.position.z); rc.up.set(0,-1,0); const u=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion); rc.up.set(u.x,-u.y,u.z).negate(); rc.lookAt(rc.position.x+d.x,rc.position.y-d.y,rc.position.z+d.z); rc.updateMatrixWorld(); rc.projectionMatrix.copy(cam.projectionMatrix);
     tm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(rc.projectionMatrix).multiply(rc.matrixWorldInverse);
     pl.set(new T.Vector3(0,1,0),.05).applyMatrix4(rc.matrixWorldInverse); cp.set(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant); const P=rc.projectionMatrix.elements; qv.set((Math.sign(cp.x)+P[8])/P[0],(Math.sign(cp.y)+P[9])/P[5],-1,(1+P[10])/P[14]); cp.multiplyScalar(2/cp.dot(qv)); P[2]=cp.x;P[6]=cp.y;P[10]=cp.z+1;P[14]=cp.w;
-    const a=R.shadowMap.autoUpdate; R.shadowMap.autoUpdate=false; R.setRenderTarget(rt); R.clear(); R.render(scene,rc); R.setRenderTarget(null); R.shadowMap.autoUpdate=a; }
+    const a=R.shadowMap.autoUpdate; R.shadowMap.autoUpdate=false; Materiali.U.zrc.value=1; R.setRenderTarget(rt); R.clear(); R.render(scene,rc); Materiali.U.zrc.value=0; pz.f=R.info.render.frame; R.setRenderTarget(null); R.shadowMap.autoUpdate=a; }
 
   /* živ svet: pletne, labodi, sprehajalci */
   const ziv=[()=>parkB()];
@@ -399,7 +401,7 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
     const pot2=p=>{g.beginPath();p.forEach((q,i)=>g[i?'lineTo':'moveTo'](q.x,q.z))}; pot2(obala);g.closePath();g.fillStyle='#3aa39b';g.fill(); pot2(otokC.p);g.closePath();g.fillStyle='#7aa24c';g.fill(); g.fillStyle='#a8998a'; for(const b of stavbe){pot2(b.p);g.closePath();g.fill()} for(const r of [...ceste].sort((a,b)=>b.cl-a.cl)){pot2(r.v);g.strokeStyle=r.cl===10?'#6a6156':r.cl>=7?'#ffffffa8':'#fff';g.lineWidth=r.cl===10?2:r.cl<2?9:r.cl<4?6:r.cl<7?4:2.2;g.stroke()} }
 
   const promet=Promet.zgradi(scene,opc,await Vozila.flota());
-  return { Sv,Na,sij,promet,kuza,luc,voda,vm,odsev,ziv,stojnica,mat,matL,karta,m0 };
+  return { pz,Sv,Na,sij,promet,kuza,luc,voda,vm,odsev,ziv,stojnica,mat,matL,karta,m0 };
 }
 const MOTIV={otok:{x:otokC.x,z:otokC.z,ime:'otok'},grad:{x:GRAD.x,z:GRAD.z,ime:'grad'},martin:(()=>{const b=stavbe.find(b=>b.pos==='254642728');return {x:b.o.x,z:b.o.z,ime:'cerkev sv. Martina'}})()};
 return { sanke,sedeznica,MOTIV,SIR,xz,ss,mix,obala,N,YC,S,m0,m1,doObale,naCesti,ceste,graf,pot,vozlisce,tla,stavbe,obStavbi,otokC,GRAD,zgradi,Zlog,obObali,krog };
