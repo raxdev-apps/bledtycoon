@@ -194,7 +194,7 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
   await korak(0.36);
   /* stavbe po tlorisih: pročelja po nadstropjih, vrata, balkoni, napušči, strešniki */
   { const {PL,Zid}=Procelja,mst=Procelja.material(),msG=Procelja.material(true),ZD=[0xf4eedf,0xf0dcae,0xfaf8f2,0xecd3b4,0xe6e8de,0xf0caa2,0xdfe6ea,0xf5e7c6,0xe9c9b0,0xdfe3cf],SR=[0x9a4f38,0x7b4a38,0x6a6866,0xa85a3c,0x74473a,0x86503f],LES=[0xb98d62,0x9a6d45,0xc7a077,0x80593a],kosi={};
-    for(const b of stavbe){ if(dolgo())await korak(.36+.2*b.i/stavbe.length); if(['261628608','261628609','254642728'].includes(b.pos))continue; const B=kosi[b.grad||b.naOtoku?'grad'+(b.naOtoku?1:0):Math.floor(b.o.x/420)+'_'+Math.floor(b.o.z/420)]??=new Zid(),q1=hsh(b.i,3),q2=hsh(b.i,9),q3=hsh(b.i,17),se=q1*37+b.i%13;
+    for(const b of stavbe){ if(dolgo())await korak(.36+.2*b.i/stavbe.length); if(['261628608','261628609','254642728'].includes(b.pos)||Posebne.je(b))continue; const B=kosi[b.grad||b.naOtoku?'grad'+(b.naOtoku?1:0):Math.floor(b.o.x/420)+'_'+Math.floor(b.o.z/420)]??=new Zid(),q1=hsh(b.i,3),q2=hsh(b.i,9),q3=hsh(b.i,17),se=q1*37+b.i%13;
       const p=b.p,n=p.length,o=b.o,y0=b.y-3.5,y1=b.y+b.h,hisa=b.cl===0&&!b.grad,lopa=b.cl===2||b.cl===7; const zc=b.barva||(b.grad?0xe6dac0:lopa?(q1<.6?LES[q2*4|0]:0xe0d8c8):ZD[q1*10|0]),sc=b.strB||(b.grad?0x8f4c36:SR[q2*6|0]),les=lopa&&q1<.6;
       const et=Math.max(1,Math.round((b.h-.35)/2.35)),vh=b.h/et,zap=b.A/o.A,ravna=b.cl===6||(!b.grad&&(b.A>520||b.cl===3&&b.et>4)),okL=b.grad?PL.moderno:b.cl===3?(q3<.7?PL.hotel:PL.moderno):b.cl===1?PL.moderno:q3<.42?PL.polkna:q3<.7?PL.roze:PL.moderno;
       let prv=-1,mb=1e9; if(!lopa&&b.cl!==6)p.forEach((a,i)=>{const q=p[(i+1)%n],l=Math.hypot(q.x-a.x,q.z-a.z);if(l<3.4)return;const mx=(a.x+q.x)/2,mz=(a.z+q.z)/2,c=naCesti(mx,mz,30),d=(c?c.d:30)-Math.min(l,9)*.5;if(d<mb){mb=d;prv=i}});
@@ -291,6 +291,8 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
     z.m.identity(); for(let i=0;i+kor<n;i+=kor){ for(const o of[-.3,.3])pal(i,i+kor,o,0,.07,.07,0xc9d0d2); pal(i,i+kor,0,-.24,.13,.13,0x2f7d6b); if(i%2===0){const p=sanke[i];E.set(-Math.atan(p.n),p.h,p.nag);z.dodaj(new T.BoxGeometry(.66,.05,.09),0x8d969b,M.compose(v.set(p.x,p.y-.07,p.z),q.setFromEuler(E),e1))} if(i%6===0){const p=sanke[i],y=tla(p.x,p.z),h=p.y-.28-y;if(h>.15){z.na(p.x,y-.3,p.z,p.h);z.box(.12,h+.3,.12,0,0,0,0x8d969b);z.m.identity()}} }
     for(const [p,s] of[[sanke[0],-1],[sanke[n-1],1]]){ const y=p.y-.35,g=tla(p.x+Math.sin(p.h)*s*2,p.z+Math.cos(p.h)*s*2); z.na(p.x+Math.sin(p.h)*s*2,y,p.z+Math.cos(p.h)*s*2,p.h); z.box(4.2,.16,4.6,0,-.1,0,0x9a6a3e); for(const a of[-1.9,1.9])for(const c of[-2.1,2.1]){z.box(.16,Math.max(.3,y-g+.8),.16,a,-Math.max(.3,y-g+.8),c,0x6b4a2c).box(.12,2.7,.12,a,0,c,0x6b4a2c)} z.streha(5,1.1,5.2,0,2.7,0,0xcf3d26).box(3.4,.5,.08,0,2.15,2.2*s,0xffc93c); }
     const m=dodajMesh(z.geo(),mat); m.name='sanke'; }
+
+  Posebne.zgradi({mat,nocni,scene,fino:opc.fino,tla,mesh:dodajMesh});
 
   /* narava */
   const trava=(x,z)=>{ if(x<m0.x-60||x>m1.x+60||z<m0.z-60||z>m1.z+60||maska(x,z,1))return false; const d=doObale(x,z).d; if(d<1.1)return false; const c=naCesti(x,z,12); if(c&&c.rob<.28)return false; if(obStavbi(x,z,.35))return false; const s=vzorec(vis,x+1.5,z)-vzorec(vis,x-1.5,z),u=vzorec(vis,x,z+1.5)-vzorec(vis,x,z-1.5); return s*s+u*u<5.2; };

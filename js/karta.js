@@ -34,7 +34,8 @@ const CILJI = [
   { id:'grad', ime:'Blejski grad', v:'Blejskega gradu', t:[46.37010,14.10040], dodatek:14 },
   { id:'martin', ime:'Cerkev sv. Martina', v:'cerkve sv. Martina', t:[46.37040,14.10440] },
   { id:'dvorana', ime:'Festivalna dvorana', v:'Festivalne dvorane', t:[46.37001,14.10799] },
-  { id:'grand', ime:'Grand hotel', v:'Grand hotela', t:[46.36480,14.10740] },
+  { id:'grand', ime:'Grand hotel Terme', v:'Grand hotela Terme', t:[46.36528,14.10705] },
+  { id:'amora', ime:'Vila Amora', v:'Vile Amora', t:[46.36172,14.09918] },
   { id:'sodobni', ime:'Sodobni hotel', v:'Sodobnega hotela', t:[46.36748,14.10930] },
   { id:'vila', ime:'Vila v parku', v:'vile v parku', t:[46.35930,14.09348] },
   { id:'mlino', ime:'Mlino', v:'Mlinega', t:[46.35711,14.09999] },
@@ -58,9 +59,12 @@ const DRSAJ=[['Grajsko kopališče',[46.3690,14.1025]],['Mlino',[46.3601,14.0989
 /* Hoteli: tri pakete po 17 % kupiš posebej, pri 51 % je hotel tvoj. Id je hkrati cilj dostave; c = cena paketa, d = dobiček na minuto pri 100 %. */
 const HOTELI = [
   { id:'vila', ime:'Vila v parku', nivo:10, c:60000, d:1100 },
+  { id:'amora', ime:'Vila Amora', nivo:13, c:150000, d:2400 },
   { id:'sodobni', ime:'Sodobni hotel', nivo:17, c:400000, d:5200 },
-  { id:'grand', ime:'Grand hotel', nivo:24, c:2500000, d:26000, st:[46.36565,14.10745] }
+  { id:'grand', ime:'Grand hotel Terme', nivo:24, c:2500000, d:26000 }
 ];
+/* Blejski casino: vstopi lahko vsak polnoletni, od 20. nivoja ga lahko odkupiš; d = dobiček na minuto */
+const KAZINO={nivo:20,c:1800000,d:6500};
 const PRENOVE=[['Sobe',.6,'+30 %'],['Wellness',1,'+30 %'],['Restavracija',1.6,'+30 %']];
 const PLETNE=[[46.35990,14.09880],[46.36520,14.10680],[46.36800,14.10760],[46.36230,14.08230]];
 const KMALU = [
