@@ -119,6 +119,7 @@ const POMOC = [
   ['pismo','Razglednice','16 dedkovih razglednic je skritih po pravih kotičkih Bleda. Vsaka prinese izkušnje in košček zgodbe.'],
   ['zastava','Krog okoli jezera','Začne se na promenadi. Peljati moraš skozi vse kontrolne točke. Tekmuješ proti duhu svojega najboljšega časa. Prijavljeni igralci se uvrstijo na skupno lestvico, ločeno za kolo, e-skiro in e-kolo.'],
   ['gora','Sankanje na Straži','Od 2. nivoja se na dnu Straže zapelješ s sedežnico na vrh in s sankami v dolino. Drži Zavora pred ovinki: če si prehiter, se sproži varnostna zavora in izgubiš čas. Ob dežju je zaprto, lastnik sankališča se vozi zastonj.'],
+  ['smuci','Zima','Pozimi je Bled pod snegom. Na Straži smučaš: s sedežnico na vrh, nato med zastavicami v dolino. Naprej je odriv, nazaj zavora, Smuk te pospeši. Jezero zmrzne redko, približno dva tedna na leto. Ob obali pokaže zastava, ali je led varen: zelena od 10 cm naprej, rdeča pomeni prepoved. V resnici stopi na led samo, ko ga uradno odprejo. Letni čas lahko izbereš v nastavitvah.'],
   ['lik','Igra v živo','Ko je vklopljena, na cestah srečaš druge igralce iz iste seje, največ 100 naenkrat. Vijolične pike na karti so drugi kolesarji. V meniju Več povabiš prijatelja s povezavo ali igro v živo izklopiš.'],
   ['koledar','Dnevne naloge','Vsak dan te čakajo tri nove naloge in poseben bonus dneva. Če kakšen dan izpustiš, se tvoj niz ne podre, samo počaka.']
 ];

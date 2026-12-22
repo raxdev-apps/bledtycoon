@@ -54,7 +54,7 @@ const POSLI = [ // nivo = kdaj se odklene
 ];
 const PLETNE=[[46.35990,14.09880],[46.36520,14.10680],[46.36800,14.10760],[46.36230,14.08230]];
 const KMALU = [
-  { ime:'Smučišče Straža', t:[46.35996,14.10474], y:128 }, { ime:'Blejski otok', t:[46.36234,14.09000], y:58 },
+  { ime:'Smučišče Straža', t:[46.35996,14.10474], y:128, opis:'Poleti sankanje, pozimi smučanje' }, { ime:'Blejski otok', t:[46.36234,14.09000], y:58 },
   { ime:'Grand hotel', t:[46.36565,14.10745], y:34 }, { ime:'Sodobni hotel', t:[46.36748,14.10930], y:38 }
 ];
 /* Krog okoli jezera: kontrolne točke po vrsti (start = cilj). */

@@ -14,13 +14,13 @@ function mreze(){ if(sani)return; const M=H.mat(),zz=()=>new Svet.Zlog(); { cons
   { const z=zz(); z.box(.05,2.6,.05,0,0,-.3,0x3a4144).box(1.3,.1,.5,0,.2,0,0xc8371f).box(1.3,.7,.08,0,.2,-.27,0xc8371f).box(1.3,.05,.05,0,.72,.34,0x3a4144); sedez=new T.Mesh(z.geo(),M); }
   for(const m of[sani,sedez]){m.castShadow=true;m.visible=false;m.rotation.order='YXZ';m.layers.set(1);H.scena.add(m)} }
 const el=i=>document.getElementById(i);
-function zacni(){ if(x)return; mreze(); const P=H.P; x={faza:'gor',u:0,s:0,v:0,t:0,kazen:0,nap:0,nazaj:{x:P.x,z:P.z,h:P.h},tres:0,k:new T.Vector3(),gl:new T.Vector3(),pr:true}; document.body.classList.add('sanjam'); el('sanh').hidden=false; gumb('Preskoči'); P.v=0; H.obv('S sedežnico na Stražo'); }
+function zacni(naVrhu){ if(x)return; mreze(); const P=H.P; x={faza:'gor',u:0,s:0,v:0,t:0,kazen:0,nap:0,nazaj:{x:P.x,z:P.z,h:P.h},tres:0,naVrhu,k:new T.Vector3(),gl:new T.Vector3(),pr:true}; document.body.classList.add('sanjam'); el('sanh').hidden=false; gumb('Preskoči'); P.v=0; H.obv('S sedežnico na Stražo'); }
 const gumb=t=>{ el('spr').innerHTML=ikona(t==='Šprint'?'strela':t==='Zavora'?'minus':'strela')+t };
 function vrh(){ x.faza='start';x.od=3;x.s=0;x.v=0;x.pr=true;gumb('Zavora');H.obv('Drži Zavora pred ovinki'); }
 function konec(prekinjeno){ if(!x)return; const P=H.P,o=x; x=null; sani.visible=sedez.visible=false; document.body.classList.remove('sanjam'); el('sanh').hidden=true; gumb('Šprint'); P.x=o.nazaj.x;P.z=o.nazaj.z;P.h=o.nazaj.h;P.v=0;P.nk=0;P.nag=0;P.y=Svet.tla(P.x,P.z); H.vrni(); if(!prekinjeno)H.cilj(o.t,o.t<=MED[2]?3:o.t<=MED[1]?2:o.t<=MED[0]?1:0,o.nap); }
 let drzal=false;
 function korak(dt,zav){ const P=H.P; if(!x)return; const klik=zav&&!drzal; drzal=zav;
-  if(x.faza==='gor'){ x.u+=dt/15; const q=naZ(x.u),r=naZ(x.u+.02),h=Math.atan2(r.x-q.x,r.z-q.z); Object.assign(P,{x:q.x,y:q.y+.2,z:q.z,h,v:3,nag:0,nk:0,kr:0,d:99}); x.q=q; if(x.u>=.985||(klik&&x.u>.02))vrh(); return; }
+  if(x.faza==='gor'){ x.u+=dt/15; const q=naZ(x.u),r=naZ(x.u+.02),h=Math.atan2(r.x-q.x,r.z-q.z); Object.assign(P,{x:q.x,y:q.y+.2,z:q.z,h,v:3,nag:0,nk:0,kr:0,d:99}); x.q=q; if(x.u>=.985||(klik&&x.u>.02)){const f=x.naVrhu;if(f){const n=x.nazaj;konec(true);Object.assign(P,n);f()}else vrh()} return; }
   if(x.faza==='start'){ const pr=x.od; x.od-=dt; if(Math.ceil(pr)!==Math.ceil(x.od)&&x.od>0){H.obv(String(Math.ceil(x.od)),'plus');H.zvok('klik')} if(x.od<=0){x.faza='dol';x.v=1;H.obv('Gremo!','plus');H.zvok('sms')} }
   else if(x.faza==='dol'){ if(fizika(x,dt,zav)){x.tres=1;H.zvok('klik');H.obv('Prehitro v ovinek! Varnostna zavora.')} if(x.s>=L-.6)return konec(); }
   const q=na(x.s); x.q=q; Object.assign(P,{x:q.x,y:q.y,z:q.z,h:q.h,v:x.v,nk:q.n,nag:q.nag,kr:0,d:99}); }
