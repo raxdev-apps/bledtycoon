@@ -1,12 +1,13 @@
 /* BLED TYCOON – preizkus telefona: igra se sama pelje po petih odsekih, izmeri sličice in pripravi poročilo. Podatki nikamor ne gredo sami. */
-const Preizkus=(()=>{ const VER='2.6', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
+const Preizkus=(()=>{ const VER='2.7', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
 const ODS=[ // od, do = [širina, dolžina]; ura in vreme
   {ime:'Promenada, dan',od:[46.3677,14.10735],do:[46.3676,14.0920],ura:11,v:'jasno'},
   {ime:'Mesto in promet',od:[46.37103,14.10666],do:[46.36961,14.1170],ura:15,v:'jasno'},
   {ime:'Zaka, dež',od:[46.3669,14.0848],do:[46.36184,14.08156],ura:13,v:'dež'},
   {ime:'Mlino, sončni zahod',od:[46.35995,14.0989],do:[46.3648,14.1074],ura:19.2,v:'jasno'},
   {ime:'Promenada, noč',od:[46.3652,14.1068],do:[46.3693,14.1027],ura:22.5,v:'jasno'},
-  {ime:'Jutro z meglico',od:[46.35995,14.0989],do:[46.3648,14.1074],ura:5.8,v:'jasno'}];
+  {ime:'Jutro z meglico',od:[46.35995,14.0989],do:[46.3648,14.1074],ura:5.8,v:'jasno'},
+  {ime:'Mesto, ponovno (ogretost)',od:[46.37103,14.10666],do:[46.36961,14.1170],ura:15,v:'jasno'}];
 const OGR=1.5,TRAJ=12,OG2=1,TR2=5,SKUPAJ=ODS.length*(OGR+TRAJ)+3*(OG2+TR2);
 const VPR=[['trava','Trava med vožnjo',['V redu','Me moti']],['promet','Promet na cestah',['Premalo','Ravno prav','Preveč']],['zvok','Glasnost zvokov',['Pretiho','Ravno prav','Preglasno']],['obcutek','Vožnja na splošno',['Gladko','Včasih zatakne','Zelo zatika']]];
 let H=null,tece=false,faza=0,t=0,vz=[],js=[],rez=[],konec=null,odg={},cel=0,zadnje='',baterija=null,zaklep=null,cilj=null,zadPas=0,zadMs=0,povod='';
