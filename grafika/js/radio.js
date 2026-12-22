@@ -1,0 +1,27 @@
+/* BLED TYCOON – radio. Lastne postaje se skladajo sproti (brez posnetkov), postaje v živo so povezave na njihove strani. */
+const POSTAJE=[
+  {id:'pletna',ime:'Radio Pletna',opis:'polke in valčki s harmoniko',ik:'coln',b:'#1f8a80'},
+  {id:'kremna',ime:'Kremna FM',opis:'mehki ritmi za sončno promenado',ik:'torta',b:'#d9962b'},
+  {id:'noc',ime:'Noč na jezeru',opis:'sintetizatorji za hitro vožnjo',ik:'zvezda',b:'#4b4fa8'}];
+const V_ZIVO=[['Radio Aktual','https://radioaktual.svet24.si/'],['Radio Veseljak','https://onlineradiobox.com/si/veseljak/'],['Val 202','https://val202.rtvslo.si/']];
+const Radio=(()=>{ let ac,gl,tek=null,ura=null,t0=0,k=0,moc=.5,sum,takt=null; const hz=n=>440*Math.pow(2,(n-69)/12);
+  const nar=()=>{ if(!ac){ ac=new(window.AudioContext||webkitAudioContext)(); gl=ac.createGain(); const c=ac.createDynamicsCompressor(); gl.connect(c).connect(ac.destination); sum=ac.createBuffer(1,ac.sampleRate,ac.sampleRate); const d=sum.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1; } gl.gain.value=moc*.55; ac.resume(); };
+  const ton=(n,t,d,v,vrsta='triangle',f=3000,raz=0,na=.01)=>{ const o=ac.createOscillator(),g=ac.createGain(),l=ac.createBiquadFilter(); o.type=vrsta;o.frequency.value=hz(n);o.detune.value=raz;l.type='lowpass';l.frequency.value=f; g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+na);g.gain.setValueAtTime(v*.8,Math.max(t+na,t+d*.6));g.gain.linearRampToValueAtTime(0,t+d); o.connect(l).connect(g).connect(gl);o.start(t);o.stop(t+d+.02); };
+  const udar=(t,f,v,d=.05,vr='highpass')=>{ const s=ac.createBufferSource(),g=ac.createGain(),l=ac.createBiquadFilter(); s.buffer=sum;l.type=vr;l.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(l).connect(g).connect(gl);s.start(t,Math.random()*.8,d+.02); };
+  const boben=(t,v=.5)=>{ const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(gl);o.start(t);o.stop(t+.26); };
+  const harm=(n,t,d,v)=>{ ton(n,t,d,v,'sawtooth',2400,-7,.03);ton(n,t,d,v,'square',1700,8,.03);ton(n+12,t,d,v*.35,'sawtooth',3200,3,.03); };
+  const R=(a)=>a[Math.random()*a.length|0], DUR=[0,4,7], LEST=[0,2,4,5,7,9,11]; let pes={};
+  const nota=(ton0,st)=>ton0+12*Math.floor(st/7)+LEST[((st%7)+7)%7];
+  function skladba(id){ // nova skladba: tonaliteta, harmonija in motivi
+    if(id==='pletna'){ const v=Math.random()<.5; pes={v,n:v?3:2,bpm:v?172:232,ton:R([60,62,65,67]),h:[0,0,4,4,4,4,0,0,0,0,3,3,4,4,0,0],m:[0,1].map(()=>Array.from({length:4},()=>Array.from({length:v?3:4},()=>R([0,1,2,2,3,-1])))),dolz:64}; }
+    if(id==='kremna') pes={n:16,bpm:76*4,ton:R([57,60,62]),h:R([[0,5,3,4],[3,4,2,5],[0,3,5,4]]),m:Array.from({length:2},()=>Array.from({length:16},()=>Math.random()<.3?R([0,2,4,4,6,7,9]):null)),dolz:32};
+    if(id==='noc') pes={n:16,bpm:104*4,ton:R([57,55,53]),h:R([[5,3,0,4],[5,0,3,4]]),m:[0,1].map(()=>Array.from({length:16},()=>Math.random()<.35?R([0,2,4,7,9]):null)),dolz:48}; pes.k=0; }
+  function korak(t){ const p=pes,d=60/p.bpm,b=p.k%p.n,ta=Math.floor(p.k/p.n);
+    if(tek==='pletna'){ const s=p.h[ta%16],kor=nota(p.ton,s),del=Math.floor(ta/16)%4; if(b===0)ton(kor-24+(ta%2?7:0)-(ta%2&&kor>66?12:0),t,d*.8,.3,'triangle',700); else{for(const q of[0,2,4])ton(nota(p.ton-12,s+q)+12,t,d*.35,.045,'sawtooth',2200);udar(t,5000,.05)} if(b===0)udar(t,120,.25,.08,'lowpass');
+      const mot=p.m[del===2?1:0][ta%4]; if(p.v){const q=mot[b];const zad=ta%16===15; if(!(zad&&b))harm(nota(p.ton+12,s+q*2-(ta%16===14?1:0)),t,zad?d*2.6:d*.92,.05)} else for(const h of[0,1]){const q=mot[b*2+h];if(ta%16===15&&(b||h))continue;harm(nota(p.ton+12,s+q*2+(h?1:0)-(h&&q>1?2:0)),t+h*d/2,d*.45,.05)} }
+    if(tek==='kremna'){ const s=p.h[ta%4],z=b%2?d*.18:0; if(b===0||b===10)boben(t,.42); if(b===4||b===12)udar(t,1800,.12,.13,'bandpass'); if(b%2===0)udar(t+z,7000,.035); if(b===0||b===7)for(const q of[0,2,4,6])ton(nota(p.ton,s+q),t+Math.random()*.02,d*(b?6:7),.05,'sine',1800,0,.03),ton(nota(p.ton,s+q)+12,t,d*3,.012,'sine'); if(b===0)ton(nota(p.ton-24,s),t,d*6,.22,'sine'); if(b===8)ton(nota(p.ton-24,s),t,d*4,.16,'sine'); const q=p.m[Math.floor(ta/2)%2][b]; if(q!==null&&ta>3&&ta%8<6)ton(nota(p.ton+12,q),t+z,d*2.4,.055,'triangle',1500,0,.02); }
+    if(tek==='noc'){ const s=p.h[ta%4]; if(b%4===0)boben(t,.5); if(b===4||b===12)udar(t,1500,.2,.16,'bandpass'); if(b%4===2)udar(t,8000,.06); if(b%2===0)ton(nota(p.ton-24,s)+(b%8===6?12:0),t,d*1.7,.14,'sawtooth',620); if(b===0)for(const q of[0,2,4])ton(nota(p.ton,s+q),t,d*15.5,.028,'sawtooth',1100,R([-8,8]),.25); if(ta>3)ton(nota(p.ton+12,s+[0,2,4,7,4,2,4,2][b%8]),t,d*.8,.03,'square',2200); const q=p.m[Math.floor(ta/4)%2][b]; if(q!==null&&ta>7&&ta%16<12)ton(nota(p.ton+12,q),t,d*3,.05,'sawtooth',2600,5,.03); }
+    p.k++; if(p.k>=p.dolz*p.n&&p.k%p.n===0){skladba(tek);return d*2} return d; }
+  const zanka=()=>{ if(!tek)return; if(t0<ac.currentTime-.3)t0=ac.currentTime+.05; while(t0<ac.currentTime+.35)t0+=korak(t0); };
+  return { get tek(){return tek}, get moc(){return moc}, glasnost(v){moc=v;if(gl)gl.gain.value=v*.55}, predvajaj(id){ nar(); clearInterval(ura); tek=id; if(id){ skladba(id); t0=ac.currentTime+.08; ura=setInterval(zanka,120); } }, ustavi(){ tek=null;clearInterval(ura);if(gl){gl.gain.cancelScheduledValues(0);gl.gain.setTargetAtTime(0,ac.currentTime,.05)} }, tiho(b){ if(ac)b?ac.suspend():ac.resume(); } };
+})();
