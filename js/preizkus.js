@@ -1,5 +1,5 @@
 /* BLED TYCOON – preizkus telefona: igra se sama pelje po petih odsekih, izmeri sličice in pripravi poročilo. Podatki nikamor ne gredo sami. */
-const Preizkus=(()=>{ const VER='1.5', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
+const Preizkus=(()=>{ const VER='2.0', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
 const ODS=[ // od, do = [širina, dolžina]; ura in vreme
   {ime:'Promenada, dan',od:[46.3677,14.10735],do:[46.3676,14.0920],ura:11,v:'jasno'},
   {ime:'Mesto in promet',od:[46.37103,14.10666],do:[46.36961,14.1170],ura:15,v:'jasno'},
@@ -34,7 +34,7 @@ function ocena(){ const v=rez.filter((r,i)=>i<ODS.length); if(!v.length)return n
   const k=f>=45&&z<=3&&z5<.01?0:f>=28&&z<=12&&z5<.06?1:2; return {f,z,sl,k,ime:['Teče gladko','Občasno zatakne','Zatika'][k]}; }
 function naprava(){ const o=[]; let g='neznana'; try{const c=BT.R.getContext(),x=c.getExtension('WEBGL_debug_renderer_info');g=c.getParameter(x?x.UNMASKED_RENDERER_WEBGL:c.RENDERER)}catch{} const v=new T_(); return [`Brskalnik: ${navigator.userAgent}`,`Grafični čip: ${g}`,`Zaslon: ${innerWidth}x${innerHeight}, gostota ${R1(devicePixelRatio||1)}, slika igre ${v.x}x${v.y}`,`Jedra: ${navigator.hardwareConcurrency||'?'}, pomnilnik: ${navigator.deviceMemory?navigator.deviceMemory+' GB ali več':'?'}, baterija: ${baterija||'?'}`,`Pomnilnik strani: ${performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':'?'}, nalaganje igre: ${R1(nalozeno/1000)} s`]; }
 function T_(){ const c=$('c'); this.x=c.width;this.y=c.height; }
-function porocilo(){ const o=ocena(),d=new Date(); return ['BLED TYCOON, PREIZKUS '+VER,d.toLocaleString('sl-SI')+(konec?', '+konec:''),o?`Ocena: ${o.ime}, povprečje ${R1(o.f)} sličic/s, najslabši odsek: ${o.sl.ime}`:'Ocena: ni dovolj podatkov',`Kakovost pred preizkusom: ${povod+1}, nastavitev: ${BT.S().graf}`,'',...naprava(),'','Odsek | kakovost | sličic/s | najslabši 1 % | sredina ms | 95 % ms | najdaljša ms | nad 50 ms | nad 100 ms | računanje ms (95 %) | trikotniki | klici | teksture',
+function porocilo(){ const o=ocena(),d=new Date(); return ['BLED TYCOON, PREIZKUS '+VER,d.toLocaleString('sl-SI')+(konec?', '+konec:''),o?`Ocena: ${o.ime}, povprečje ${R1(o.f)} sličic/s, najslabši odsek: ${o.sl.ime}`:'Ocena: ni dovolj podatkov',`Kakovost pred preizkusom: ${povod+1}, nastavitev: ${Materiali.kak}`,'',...naprava(),'','Odsek | kakovost | sličic/s | najslabši 1 % | sredina ms | 95 % ms | najdaljša ms | nad 50 ms | nad 100 ms | računanje ms (95 %) | trikotniki | klici | teksture',
   ...rez.map(r=>[r.ime,r.raven+1,R1(r.fps),R1(r.sp),R1(r.sred),R1(r.p95),Math.round(r.max),r.z50+' od '+r.n,r.z100,`${R1(r.js)} (${R1(r.js95)})`,r.tri,r.kl,r.tex].join(' | ')),'',
   `Igranje v tej seji: ${Math.round(seja.s)} s, ${R1(seja.s?seja.n/seja.s:0)} sličic/s, nad 50 ms: ${seja.z50}, nad 100 ms: ${seja.z100}, kakovost: ${seja.raven.map(x=>x+1).join('>')||'-'}`,...seja.zad.map(x=>'  zastoj '+x),
   'Odgovori: '+VPR.map(([k,n])=>`${n}: ${odg[k]||'brez odgovora'}`).join('; '),'Napake: '+(napake.join(' / ')||'brez')].join('\n'); }
