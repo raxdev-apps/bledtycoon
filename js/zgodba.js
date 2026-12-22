@@ -69,7 +69,7 @@ const POGLAVJA = [
 /* Dedkove razglednice: zbirateljski predmeti s podatki o Bledu */
 const RAZGLEDNICE = [
   {id:'zvonik',ime:'Zvonček želja',ik:'zvon',t:[46.36530,14.10690],b:'V cerkvi na otoku visi zvonček želja iz leta 1534. Kdor ga pozvoni, si lahko nekaj zaželi.'},
-  {id:'grad',ime:'Blejski grad',ik:'grad',t:[46.37010,14.10040],b:'Grad je v listinah prvič omenjen leta 1011. Stoji na robu navpične skale nad jezerom.'},
+  {id:'grad',ime:'Blejski grad',ik:'grad',t:[46.37010,14.10040],b:'Grad je v listinah omenjen že na začetku 11. stoletja. Stoji na robu navpične skale nad jezerom.'},
   {id:'martin',ime:'Sveti Martin',ik:'cerkev',t:[46.37040,14.10440],b:'Današnja novogotska župnijska cerkev je bila dokončana leta 1905.'},
   {id:'kremna',ime:'Kremna rezina',ik:'torta',t:[46.36758,14.10861],b:'Blejsko kremno rezino v današnji obliki pečejo od leta 1953.'},
   {id:'sah',ime:'Šahovski Bled',ik:'krona',t:[46.37001,14.10799],b:'Leta 1931 je na velikem turnirju na Bledu zmagal Aleksander Aljehin. Leta 2002 je bila tukaj šahovska olimpijada.'},
@@ -82,7 +82,7 @@ const RAZGLEDNICE = [
   {id:'straza',ime:'Straža',ik:'gora',t:[46.36010,14.10460],b:'Hrib sredi Bleda. Pozimi se po njem smuča, poleti pelje navzdol sankališče.'},
   {id:'jezero',ime:'Mere jezera',ik:'val',t:[46.36200,14.08190],b:'Jezero je dolgo do 2120 metrov in široko do 1380 metrov. Gladina je na 475 metrih.'},
   {id:'rikli',ime:'Arnold Rikli',ik:'sonce',t:[46.36935,14.10170],b:'Švicar Arnold Rikli je sredi 19. stoletja na Bledu začel zdraviti s soncem, zrakom in vodo ter kraj proslavil kot zdravilišče.'},
-  {id:'zvonik52',ime:'Zvonik na otoku',ik:'cerkev',t:[46.36900,14.10700],b:'Zvonik na otoku je visok 52 metrov. Do cerkve z južne strani vodi 99 stopnic.'},
+  {id:'zvonik52',ime:'Zvonik na otoku',ik:'cerkev',t:[46.36900,14.10700],b:'Zvonik na otoku je visok več kot 50 metrov. Do cerkve z južne strani vodi 99 stopnic.'},
   {id:'nastanek',ime:'Kako je nastalo jezero',ik:'led',t:[46.36790,14.09200],b:'Jezero je ledeniško-tektonskega nastanka. Napajajo ga izviri in potok Mišca, odteka pa Jezernica.'}
 ];
 /* Dnevne naloge: vrednosti se merijo od začetka dneva */
@@ -117,6 +117,6 @@ const POMOC = [
   ['trgovina','Posli','Pripelji se do parcele in jo kupi. Turisti polnijo blagajno, ki jo pobereš sam. Delavec obdrži 20 %, zato pa zaslužek teče tudi, ko igre nimaš odprte: do 8 ur, s četrtino moči.'],
   ['karta','Karta','Tapni malo karto za veliko. Premikaš jo s potegom, približaš s prsti ali kolescem. Tapni katerokoli točko in izberi »Nastavi cilj«.'],
   ['pismo','Razglednice','16 dedkovih razglednic je skritih po pravih kotičkih Bleda. Vsaka prinese izkušnje in košček zgodbe.'],
-  ['zastava','Krog okoli jezera','Začne se na promenadi. Peljati moraš skozi vse kontrolne točke. Tekmuješ proti duhu svojega najboljšega časa.'],
+  ['zastava','Krog okoli jezera','Začne se na promenadi. Peljati moraš skozi vse kontrolne točke. Tekmuješ proti duhu svojega najboljšega časa. Prijavljeni igralci se uvrstijo na skupno lestvico, ločeno za kolo, e-skiro in e-kolo.'],
   ['koledar','Dnevne naloge','Vsak dan te čakajo tri nove naloge in poseben bonus dneva. Če kakšen dan izpustiš, se tvoj niz ne podre, samo počaka.']
 ];

@@ -21,7 +21,12 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .crta{height:7px;border-radius:9px;background:var(--cr);overflow:hidden}.crta b{display:block;height:100%;border-radius:9px;background:var(--j);transition:width .3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><!-- RAXDEV Cloud: ena Google prijava in shranjevanje v oblak; mora biti pred kodo igre -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script>if(window.RXCloud)RXCloud.init({app:'bledtycoon',compact:true,size:42,slot:'[data-rx-slot]',theme:'light',every:60,keys:['bledtycoon.v1'],
+  isEmpty:function(s){try{var d=JSON.parse(s['bledtycoon.v1']);return !d.dostav&&!d.xp}catch(e){return true}},
+  describe:function(s){try{var d=JSON.parse(s['bledtycoon.v1']);return 'Nivo '+d.nivo+' · '+Math.round(d.denar).toLocaleString('sl-SI')+' €'}catch(e){return ''}}});</script>
+</head><body>
 <canvas id="c"></canvas>
 <div id="blisk" hidden style="position:fixed;inset:0;background:#fff;z-index:9;pointer-events:none"></div>
 
@@ -33,9 +38,9 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 @media(max-height:480px){#uvod h1{font-size:58px;margin-bottom:8px}#uvod h1 br{display:none}#uvod p{margin-bottom:10px;font-size:15px}#uvod .vir{margin-top:8px}}
 </style>
 <div id="uvod">
-  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffc93c"/><path d="M0 44h64v20H0z" fill="#0f5a55"/><path d="M12 44c4-8 12-11 20-11s16 3 20 11z" fill="#5f9a3a"/><path d="M29 36V20l4-11 4 11v16z" fill="#fff"/><path d="M28.500 20 33 6l4.500 14zM37 36v-7l9-4 7 5v6z" fill="#cf3d26"/><path d="M39 32h12v6H39z" fill="#fff"/><path d="M8 51h20M36 55h18M20 59h16" stroke="#7fd0c0" stroke-width="2.500" stroke-linecap="round"/></svg><div><b>Bled Tycoon</b><small>by RAXDEV, testna verzija 0.7</small></div></div>
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffc93c"/><path d="M0 44h64v20H0z" fill="#0f5a55"/><path d="M12 44c4-8 12-11 20-11s16 3 20 11z" fill="#5f9a3a"/><path d="M29 36V20l4-11 4 11v16z" fill="#fff"/><path d="M28.500 20 33 6l4.500 14zM37 36v-7l9-4 7 5v6z" fill="#cf3d26"/><path d="M39 32h12v6H39z" fill="#fff"/><path d="M8 51h20M36 55h18M20 59h16" stroke="#7fd0c0" stroke-width="2.500" stroke-linecap="round"/></svg><div><b>Bled Tycoon</b><small>by RAXDEV, testna verzija 0.9</small></div><span data-rx-slot style="margin-left:auto"></span></div>
   <div><h1>Bled <br>Tycoon</h1><p id="povz">Babičino staro kolo, 50 € in obala, ki jo hoče kupiti nekdo drug. Zgradi svoj Bled, preden ga proda kdo tuj.</p>
-  <div class="v"><button class="g" id="igraj" disabled>Nalagam Bled …</button><button id="znova" hidden>Začni znova</button></div>
+  <div class="v"><button class="g" id="igraj" disabled>Nalagam Bled …</button><button id="test" disabled>Testiraj telefon</button><button id="znova" hidden>Začni znova</button></div>
   <p class="vir">Zemljevid: © avtorji <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, relief: ARSO (LiDAR). Osebe v zgodbi so izmišljene.</p></div>
 </div>
 
@@ -61,6 +66,7 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 #toast{position:absolute;left:50%;top:calc(var(--st) + 84px);transform:translateX(-50%);display:grid;gap:6px;justify-items:center;width:max-content;max-width:calc(100vw - 24px)}
 #toast div{background:#12302fee;color:#fff;padding:8px 16px;border-radius:99px;animation:pr .25s;text-align:center}#toast .plus{background:var(--krema);color:var(--ink);font:400 21px/1.3 "Lilita One",sans-serif}@keyframes pr{from{transform:translateY(-10px);opacity:0}}
 #namig{left:50%;bottom:calc(var(--sb) + 66px);transform:translateX(-50%);width:min(400px,calc(100vw - 24px));padding:12px 8px 12px 14px;display:grid;grid-template-columns:28px 1fr 44px;gap:10px;align-items:center;pointer-events:auto;font-size:15px;line-height:1.35;border:3px solid var(--krema)}#namig .ik{color:var(--j)}#namig button{padding:0;background:none}
+#rxs{position:absolute;right:calc(var(--sr) + 5px);top:calc(var(--st) + 434px);pointer-events:auto}@media(max-width:860px){#rxs{top:calc(var(--st) + 410px)}}@media(max-width:860px) and (min-height:481px) and (max-height:760px){#dok{gap:6px}#dok button{width:48px;height:48px}#rxs{top:calc(var(--st) + 376px);right:calc(var(--sr) + 3px)}}@media(max-height:480px){#rxs{top:calc(var(--st) + 92px);right:calc(var(--sr) + 66px)}}
 .nap{position:absolute;left:0;top:0;padding:4px 10px;border-radius:9px;background:#fff;font-size:13px;line-height:1.2;white-space:nowrap;will-change:transform;text-align:center}.nap small{display:block;font-size:13px;color:var(--si)}.nap.k{background:#12302fd9;color:#fff}.nap.k small{color:var(--krema)}.nap.c{background:var(--krema)}
 #joy{position:absolute;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 6px);width:132px;height:132px;border-radius:50%;background:#ffffff3d;border:3px solid #ffffffa6;pointer-events:auto;touch-action:none}#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #0b3f3f55}
 #spr{position:absolute;right:calc(var(--sr) + 6px);bottom:calc(var(--sb) + 14px);width:92px;height:92px;border-radius:50%;background:var(--rd);color:#fff;box-shadow:0 4px 0 #7d2012;touch-action:none;padding:0;display:grid;place-content:center;justify-items:center;font-size:14px}#spr:active{transform:translateY(3px)}
@@ -77,7 +83,7 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
   <div id="hitrost"><div class="z" id="kmh">0</div><small id="ulica">km/h</small></div>
   <div id="joy" hidden><i></i></div><button id="spr" hidden></button>
   <div class="kos" id="akc" hidden></div><div class="kos" id="namig" hidden role="status"></div>
-  <div id="toast" role="status"></div>
+  <div id="toast" role="status"></div><span id="rxs" data-rx-slot></span>
 </div>
 
 <style>
@@ -97,7 +103,7 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 textarea{width:100%;height:70px;font:14px monospace;border:2px solid #b9cbc8;border-radius:10px;padding:8px;user-select:text;-webkit-user-select:text;touch-action:auto;color:var(--ink);background:#fff}
 details{border-bottom:1px solid var(--cr)}summary{display:flex;gap:12px;align-items:center;padding:12px 0;cursor:pointer;font-weight:800;list-style:none}summary::-webkit-details-marker{display:none}summary .ik{color:var(--j)}details p{padding:0 0 14px 36px;font-size:15px;line-height:1.5}
 input[type=range]{width:100%;height:44px;accent-color:var(--j)}
-#mali{place-items:center;padding:14px;z-index:30}#mali>div{height:auto;max-height:100%;width:min(430px,100%);border-radius:24px;padding:22px;text-align:center;overflow:auto;display:block}#mali .vel{width:76px;height:76px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;background:var(--b,var(--krema));color:var(--c,var(--ink))}#mali .vel .ik{width:44px;height:44px}#mali h2{font-size:28px;margin-bottom:6px}#mali p{line-height:1.45;margin-bottom:12px}#mali button{width:100%;margin-top:8px;min-height:50px}#mali .z{font-size:38px;color:var(--j)}
+#mali{place-items:center;padding:14px;z-index:45}#mali>div{height:auto;max-height:100%;width:min(430px,100%);border-radius:24px;padding:22px;text-align:center;overflow:auto;display:block}#mali .vel{width:76px;height:76px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;background:var(--b,var(--krema));color:var(--c,var(--ink))}#mali .vel .ik{width:44px;height:44px}#mali h2{font-size:28px;margin-bottom:6px}#mali p{line-height:1.45;margin-bottom:12px}#mali button{width:100%;margin-top:8px;min-height:50px}#mali .z{font-size:38px;color:var(--j)}
 .izb{display:grid;gap:8px;text-align:left}.izb button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;margin:0!important;line-height:1.25}.izb .ik{width:32px;height:32px}.izb small{display:block;font-weight:600;font-size:13px;color:var(--si)}.izb .g small{color:var(--ink)}
 #vid{place-items:end center;background:none;pointer-events:none}#vid>div{height:min(46%,400px);pointer-events:auto;width:min(620px,100%)}@media(min-width:760px){#vid{place-items:center end;padding-right:16px}#vid>div{width:min(380px,48vw);border-radius:24px;height:min(640px,calc(100% - 40px))}}
 </style>
@@ -118,19 +124,26 @@ input[type=range]{width:100%;height:44px;accent-color:var(--j)}
 @media(max-width:560px){#pogovor>div{grid-template-columns:92px 1fr}#pogovor p{font-size:16px;min-height:5.8em}#pogovor .be{padding:12px 14px}#pogovor .por{align-self:start}#pogovor .por svg{min-height:0;height:auto}}
 </style>
 <div id="karta" hidden role="dialog" aria-label="Karta Bleda"><canvas id="vk"></canvas><div class="zg"><div id="filt"></div><button class="kr" data-zapri aria-label="Zapri karto"></button></div><div id="kart" hidden></div><div class="zm"><button class="kr" data-z="1.5" aria-label="Približaj"></button><button class="kr" data-z="0.667" aria-label="Oddalji"></button><button class="kr" data-z="0" aria-label="Pokaži mene"></button></div><a class="vir" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+<style>
+body:has(#pzt:not([hidden])) #namig{display:none!important}
+#pzt{position:fixed;inset:0;z-index:35;display:grid;align-items:end;justify-items:center;padding:0 12px calc(var(--sb) + 8px);touch-action:none}#pzt>div{width:min(440px,100%);background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--se);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}#pzt h2{font-size:21px}#pzt small{font-size:14px;color:var(--si)}#pzt button{grid-row:1/3;grid-column:2}#pzt .crta{grid-column:1/3;margin-top:6px}
+#mali .lez{margin:0 0 8px;flex-wrap:nowrap}#mali .lez button{flex:1;margin:0;min-height:44px;padding:6px 4px;font-size:14px;justify-content:center}.lez button[aria-pressed=true]{background:var(--j);color:#fff}.lel{max-height:34vh;overflow:auto;touch-action:pan-y;margin:4px 0 12px;text-align:left}.lel div{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:8px 10px;border-radius:10px}.lel div:nth-child(odd){background:var(--po)}.lel .jaz{background:var(--krema)!important}.lel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lel p{text-align:center;padding:12px 0}.lef{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:4px}.lef input{font:inherit;min-height:50px;border:2px solid #b9cbc8;border-radius:12px;padding:0 12px;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text;touch-action:auto}#mali .lef button{width:auto;margin:0}
+.pzv{text-align:left;display:grid;gap:6px;margin-bottom:6px}.pzv b{font-size:15px}.pzv div{display:flex;gap:6px;flex-wrap:wrap}#mali .pzv button{width:auto;flex:1;margin:0;min-height:44px;padding:6px 8px;font-size:14px}.pzv button[aria-pressed=true]{background:var(--j);color:#fff}#pzp{margin-top:8px;font-size:12px}
+</style>
+<div id="pzt" hidden role="status"><div><h2 id="pzi"></h2><small id="pzs"></small><button id="pzx">Prekini</button><span class="crta"><b id="pzb" style="width:0"></b></span></div></div>
 <div id="pogovor" hidden role="dialog" aria-label="Pogovor"><div><div class="por" id="ppor"></div><div class="be"><div><h2 id="pime"></h2><small id="pvl"></small></div><p id="pbe"></p><div class="gm"><button id="ppre">Preskoči</button><button class="g" id="pnap">Naprej</button></div></div></div></div>
 
 <script src="lib/three.min.js"></script>
-<script src="js/ikone.js?v=0.7"></script>
-<script src="js/zgodba.js?v=0.7"></script>
-<script src="js/karta.js?v=0.7"></script>
-<script src="js/karta-osm.js?v=0.7"></script>
-<script src="js/relief.js?v=0.7"></script>
-<script src="js/svetloba.js?v=0.7"></script>
-<script src="js/narava.js?v=0.7"></script>
-<script src="js/procelja.js?v=0.7"></script>
-<script src="js/promet.js?v=0.7"></script><script src="js/svet.js?v=0.7"></script>
-<script src="js/lik.js?v=0.7"></script>
-<script src="js/radio.js?v=0.7"></script><script src="js/zvoki.js?v=0.7"></script>
-<script src="js/igra.js?v=0.7"></script>
+<script src="js/ikone.js?v=0.9"></script>
+<script src="js/zgodba.js?v=0.9"></script>
+<script src="js/karta.js?v=0.9"></script>
+<script src="js/karta-osm.js?v=0.9"></script>
+<script src="js/relief.js?v=0.9"></script>
+<script src="js/svetloba.js?v=0.9"></script>
+<script src="js/narava.js?v=0.9"></script>
+<script src="js/procelja.js?v=0.9"></script>
+<script src="js/promet.js?v=0.9"></script><script src="js/svet.js?v=0.9"></script>
+<script src="js/lik.js?v=0.9"></script>
+<script src="js/radio.js?v=0.9"></script><script src="js/zvoki.js?v=0.9"></script>
+<script src="js/preizkus.js?v=0.9"></script><script src="js/lestvica.js?v=0.9"></script><script src="js/igra.js?v=0.9"></script>
 </body></html>
