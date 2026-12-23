@@ -1,4 +1,4 @@
-/* BLED TYCOON – službe: natakar na terasi Grand hotela Terme in kuhar v Mega Burgerju.
+/* BLED TYCOON – službe: natakar na terasi Grand hotela Terme in kuhar v BurgerBledu.
    Vsak igralec ima svoje goste in svojo izmeno; na strežnik gre samo oznaka, kaj počne, zato število igralcev ne vpliva na igro. */
 const Sluzbe=(()=>{ const T=THREE; let H=null,x=null,k=null,mreze={},oznake=[],pl=null;
 const DK={x0:4.5,x1:19.8,z0:9,z1:13.7,y:.24}, PULT={x:5.5,z:11.35}, MIZE=[[8.4,10.1],[12.7,10.1],[17,10.1],[8.4,12.75],[12.7,12.75],[17,12.75]], IZM={natakar:100,kuhar:90}, STR=['Vajenec','Pomočnik',null,'Mojster','Legenda'], PRAG=[0,15,50,120,250];

@@ -11,7 +11,7 @@ const POGLAVJA = [
   { ime:'Babičino kolo', nagrada:{denar:30,xp:60}, uvod:[
       ['toncka','Končno si doma! Bled te je pogrešal. In jaz tudi.'],
       ['toncka','Štirideset let sem ob jezeru prodajala sladoled. Zdaj je parcela prazna, na promenadi pa se nekaj plete.'],
-      ['toncka','Vzemi moje staro kolo in 50 evrov. Več nimam. V Mega Burgerju na Cesti svobode iščejo nekoga za dostave. Vprašaj za Luno.']],
+      ['toncka','Vzemi moje staro kolo in 50 evrov. Več nimam. V BurgerBledu na Cesti svobode iščejo nekoga za dostave. Vprašaj za Luno.']],
     cilji:[
       {t:'Sprejmi prvo naročilo na telefonu',n:1,f:S=>S.sprejel||S.dostav?1:0,c:'telefon'},
       {t:'Dostavi burgerja v kamp Zaka',n:1,f:S=>S.dostav,c:'narocilo'},
@@ -119,7 +119,7 @@ const VIDEZ = {
 const POMOC = [
   ['kolo','Premikanje','Na telefonu vodi levi krog, desni gumb je šprint. Na računalniku uporabi WASD ali puščice in Shift. Pogled obračaš s potegom po zaslonu ali z miško, približaš ga s kolescem ali z dvema prstoma.'],
   ['skiro','Vozila','Gumb za vozilo odpre izbiro: peš, kolo, e-kolo ali e-skiro. Zamenjaš jih lahko kjerkoli, ko se ustaviš. Peš greš po stopnicah in čez travo brez upočasnitve. Električni vozili imata baterijo, ki se polni ob lokalih in počasi tudi med mirovanjem.'],
-  ['paket','Dostave','Na telefonu izberi naročilo, prevzemi hrano in sledi rumeni črti. Hitrejša dostava pomeni višjo napitnino. Zamuda prinese polovico plačila. Začneš pri Mega Burgerju, z višjim nivojem te pokličejo še drugi lokali.'],
+  ['paket','Dostave','Na telefonu izberi naročilo, prevzemi hrano in sledi rumeni črti. Hitrejša dostava pomeni višjo napitnino. Zamuda prinese polovico plačila. Začneš pri BurgerBledu, z višjim nivojem te pokličejo še drugi lokali.'],
   ['kamera','Posebne naloge','Od 2. nivoja dobiš na telefon tudi posebne naloge. Pri ekspresu lovi čas. Krhko pošiljko pelji nežno, brez ostrega zaviranja in trave. Za fotografijo se ustavi na razgledu, obrni pogled proti motivu in pritisni Slikaj. Izgubljenega kužka poiščeš po laježu.'],
   ['sonce','Vreme','Sonce napolni stojnice na prostem, dež pa kavarne, hotel in vlakec. V dežju so dostave plačane 30 % bolje. Napoved je na telefonu pod Posli.'],
   ['trgovina','Posli','Pripelji se do parcele in jo kupi. Turisti polnijo blagajno, ki jo pobereš sam. Delavec obdrži 20 %, zato pa zaslužek teče tudi, ko igre nimaš odprte: do 8 ur, s četrtino moči.'],
@@ -130,7 +130,7 @@ const POMOC = [
   ['smuci','Zima','Pozimi je Bled pod snegom. Na Straži smučaš: s sedežnico na vrh, nato med zastavicami v dolino. Naprej je odriv, nazaj zavora, Smuk te pospeši. Jezero zmrzne redko, približno dva tedna na leto. Ob obali pokaže zastava, ali je led varen: zelena od 10 cm naprej, rdeča pomeni prepoved. V resnici stopi na led samo, ko ga uradno odprejo. Letni čas lahko izbereš v nastavitvah.'],
   ['hotel','Hoteli','Štirje hoteli imajo delničarje. Kupiš tri pakete po 17 %. Pred vsakim paketom moraš gostom hotela opraviti dve dostavi. Že prvi paket prinaša delež dobička, pri 51 % je hotel tvoj in ga lahko prenoviš.'],
   ['krona','Casino','Vhod je v nizu trgovin na Cesti svobode, pod zlatim znakom. V kleti so avtomati, elektronska ruleta, žive mize in bar. Igraš samo z denarjem iz igre: ni ga mogoče kupiti ali izplačati. Dolgoročno vedno zmaga hiša, zato je dnevna izguba omejena na četrtino denarja. Od 20. nivoja lahko casino odkupiš.'],
-  ['pladenj','Službe','Ni ti treba ves čas voziti. Lahko si natakar na terasi Grand hotela Terme, kuhar v Mega Burgerju, pletnar v Mlinem, čuvaj jezera ali turistični vodnik. Službe najdeš na telefonu pod Naročila in na karti. Več ko delaš, višja sta naziv in plačilo.'],
+  ['pladenj','Službe','Ni ti treba ves čas voziti. Lahko si natakar na terasi Grand hotela Terme, kuhar v BurgerBledu, pletnar v Mlinem, čuvaj jezera ali turistični vodnik. Službe najdeš na telefonu pod Naročila in na karti. Več ko delaš, višja sta naziv in plačilo.'],
   ['denar','Hitrejši zaslužek','Ob poti do cilja pobiraš kovance. Vsaka pravočasna dostava zapored doda 10 % k plačilu, največ 100 %. Niz se konča, če zamudiš ali pet minut ničesar ne dostaviš.'],
   ['darilo','Darila','Po Bledu je vsak dan skritih dvanajst novih daril. Pobereš jih tako, da se pripelješ do njih. Kdor najde vsa, dobi zakladniški klobuk.'],
   ['luc','Festival','Zadnji konec tedna v mesecu, od petka do nedelje, je na Bledu festival. Zvečer na jezeru gorijo lučke, okoli 21. ure po uri v igri je ognjemet. Ob obali je dvanajst svetilk: prižgeš jih tako, da prideš do njih. Posli takrat zaslužijo 50 % več, dostave 20 % več.'],

@@ -17,7 +17,7 @@ const KARTA = {
 
 /* Lokali: generična imena, dokler ni dogovora s pravimi ponudniki (Faza 1 poslovnega modela). */
 const LOKALI = [
-  { id:'burger', ime:'Mega Burger Bled', naslov:'Cesta svobode 4a', nivo:1, t:[46.37103,14.10666], hisa:'254564065', vhod:[46.37106,14.10662], barva:0xc8371f,
+  { id:'burger', ime:'BurgerBled', naslov:'Cesta svobode 4a', nivo:1, t:[46.37103,14.10666], hisa:'254564065', vhod:[46.37106,14.10662], barva:0xc8371f,
     meni:[{ime:'Burger s sirom',cena:8,sit:60,en:20,boost:'hitrost',s:75,opis:'hitrejši 75 s'},{ime:'Limonada',cena:3,sit:8,en:45,opis:'energija'}] },
   { id:'slascicarna', ime:'Slaščičarna Kremna', nivo:3, t:[46.36758,14.10861], barva:0xe0a21c,
     meni:[{ime:'Kremna rezina',cena:5,sit:30,en:100,opis:'polna energija'},{ime:'Kava za na pot',cena:3,sit:0,en:60,opis:'energija'}] },
