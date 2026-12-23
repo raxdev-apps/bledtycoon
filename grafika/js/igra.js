@@ -497,7 +497,7 @@ async function zagon(vroce){ velikost();
   /* po vstopu: fini materiali in listi, službe, znaki, ljudje; okolica in vozila so že v vrsti */
   { const O=Naloge.oder,pre=async f=>{const a=scena.add;scena.add=function(...L){O.add_(L);return scena};try{f()}finally{scena.add=a}};
     O.add_=L=>{for(const o of L){o.traverse(q=>{if(Naloge.risljiv(q)){Naloge.caka.push([q,q.layers.mask]);q.layers.mask=0}});T.Object3D.prototype.add.call(scena,o)}};
-    Naloge.dodaj(3,()=>Ljudje.zgradi(O,Naloge.dih)); Naloge.dodaj(6,()=>pre(()=>Znaki.zgradi(scena)),()=>pre(()=>Fijaker.zgradi(scena,sv.matL,[[887,-335],[-565,-325]])));
+    Naloge.dodaj(3,()=>Ljudje.zgradi(O,Naloge.dih)); Naloge.dodaj(6,()=>Zivo.zgradi({scena:O,K:()=>K},Naloge.dih),()=>pre(()=>Znaki.zgradi(scena)),()=>pre(()=>Fijaker.zgradi(scena,sv.matL,[[887,-335],[-565,-325]])));
     /* materiali tečejo ob strani, da počasen prenos ne ustavi drugega */ Materiali.mirno=true; const mt=Materiali.nalozi(R).then(()=>Materiali.listi?.()); Naloge.dodaj(9,locuj,()=>mt); }
   Naloge.pozeni();
   Materiali.zagnano(); if(Materiali.padlo)cakaj(()=>obv('Zadnjič se igra ni naložila, zato teče v nižji kakovosti. Spremeniš jo pod Več.'));

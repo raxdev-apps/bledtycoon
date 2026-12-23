@@ -1,5 +1,5 @@
 /* BLED TYCOON – preizkus telefona: igra se sama pelje po petih odsekih, izmeri sličice in pripravi poročilo. Podatki nikamor ne gredo sami. */
-const Preizkus=(()=>{ const VER='4.6', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
+const Preizkus=(()=>{ const VER='4.7', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
 const ODS=[ // od, do = [širina, dolžina]; ura in vreme
   {ime:'Promenada, dan',od:[46.3677,14.10735],do:[46.3676,14.0920],ura:11,v:'jasno'},
   {ime:'Mesto in promet',od:[46.37103,14.10666],do:[46.36961,14.1170],ura:15,v:'jasno'},
@@ -22,7 +22,7 @@ function postavi(q){ const a=Svet.xz(q.od),v=Svet.vozlisce(a.x,a.z),c=Svet.xz(q.
 function vozi(){ const S=BT.S(),P=BT.P,V=BT.V; S.en=S.sit=S.bat=100; const n=BT.kam_naprej(cilj); let d=Math.atan2(n.x-P.x,n.z-P.z)-P.h; d=Math.atan2(Math.sin(d),Math.cos(d)); V.x=Math.abs(d)<.1?0:-Math.max(-1,Math.min(1,d*1.7)); V.y=Math.hypot(cilj.x-P.x,cilj.z-P.z)<16||(Math.abs(d)>.7&&P.v>4)?-1:1; }
 /* iskanje zatikanja: ista vožnja, vsakič brez enega dela igre; sličice pokažejo, kaj telefon najbolj obremeni */
 let ozko=false,rj=[],zj=[],gp=[],skrito=[],sezona0=null; const OZ=[['osnova'],['brez vmesnika'],['brez trave'],['brez dreves in grmov'],['brez ljudi in vozil'],['brez senc'],['osnova 2'],['brez odseva'],['ločljivost 45 %'],['ločljivost 100 %'],['brez učinkov slike'],['svet miruje, samo risanje'],['osnova 3'],['brez risanja'],['zima']];
-const LJUD=/^(vozilo|parkirani|sprehajalec|fijaker|pletna)/, skrij=f=>H.scena.traverse(o=>{if((o.isMesh||o.isPoints)&&o.layers.mask&&f(o)){skrito.push([o,o.layers.mask]);o.layers.mask=0}}), imeP=o=>{for(let p=o;p;p=p.parent)if(p.name)return p.name;return ''};
+const LJUD=/^(vozilo|parkirani|sprehajalec|fijaker|pletna|ptica|raca|pes|coln|terasa)/, skrij=f=>H.scena.traverse(o=>{if((o.isMesh||o.isPoints)&&o.layers.mask&&f(o)){skrito.push([o,o.layers.mask]);o.layers.mask=0}}), imeP=o=>{for(let p=o;p;p=p.parent)if(p.name)return p.name;return ''};
 function ozPocisti(){ const m=H.meri; for(const [o,k] of skrito)o.layers.mask=k; skrito=[]; for(const k of['senca','odsev','izris','ucinki','mir'])m[k]=false; $('hud').style.display=''; if($('nap'))$('nap').style.display=''; if(sezona0!==null){const s=sezona0;sezona0=null;H.letni(s)} }
 function ozNastavi(k){ ozPocisti(); const m=H.meri,n=OZ[k][0],tr=new Set(H.trave()); m.on=true; if(Svetloba.uS)Svetloba.uS.value=n==='ločljivost 45 %'?.45:n==='ločljivost 100 %'?1:.72; if(n==='brez vmesnika'){$('hud').style.display='none';if($('nap'))$('nap').style.display='none'} if(n==='brez trave')skrij(o=>tr.has(o)); if(n==='brez dreves in grmov')skrij(o=>o.isInstancedMesh&&!tr.has(o)&&!imeP(o)); if(n==='brez ljudi in vozil')skrij(o=>LJUD.test(imeP(o))); if(n==='brez senc')m.senca=true; if(n==='brez odseva')m.odsev=true; if(n==='brez učinkov slike')m.ucinki=true; if(n==='brez risanja')m.izris=true; if(n==='zima'){sezona0=Skupno.sezona||'';H.letni('zima')} postavi(ODS[0]); if(n==='svet miruje, samo risanje')setTimeout(()=>{if(tece&&ozko&&faza===k)m.mir=true},700); }
 /* čas grafičnega čipa, če ga brskalnik razkrije */
