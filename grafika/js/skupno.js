@@ -16,4 +16,6 @@ const pon=(l,m)=>{const d=new Date(l,m+1,0,12);d.setDate(d.getDate()-d.getDay())
 function festival(){ const d=datum(); let n=pon(d.getFullYear(),d.getMonth()); if(d>n)n=pon(d.getFullYear(),d.getMonth()+1); const z=plus(n,-2),i=Math.round((d-z)/864e5); return {zdaj:nacin==='festival'||i>=0&&i<3,dan:nacin==='festival'?1:i+1,k:nacin==='festival'?'test':kljuc(),od:z,do:n}; }
 /* ognjemet: vsak večer festivala od 20.48, traja 50 sekund; vrne sekunde od začetka ali -1 */
 const ognjemet=()=>{const s=faza()-DS-10.6;return s>=0&&s<50?s:-1};
-return {nacin,ime:IMENA[nacin]||'',soba:SOBE[nacin]||'',kljuc,datum,ura,dan,vreme,festival,ognjemet,h}; })();
+/* gumb za letni čas je samo v predogledu; po uporabi časi ne gredo na lestvico */
+const predogled=/\/grafika(\/|$)/.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+return {predogled,sezona:'',rocno:false,nacin,ime:IMENA[nacin]||'',soba:SOBE[nacin]||'',kljuc,datum,ura,dan,vreme,festival,ognjemet,h}; })();
