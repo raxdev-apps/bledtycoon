@@ -1,6 +1,6 @@
 /* BLED TYCOON – pravi materiali iz Poly Haven (licenca CC0). Barvne plasti b*.webp so normirane (povprečje .36), zato ostanejo barve Bleda, struktura pa je s fotografij.
    n*.webp: relief v R in G, hrapavost v B. Naložijo se v ozadju; do takrat so površine risane. */
-const Materiali=(()=>{ const T=THREE, ST=14, prazna=()=>{const t=new T.DataArrayTexture(new Uint8Array([160,160,160,255]),1,1,1);t.needsUpdate=true;return t}, U={mA:{value:null},mN:{value:null},mOn:{value:0},zrc:{value:0}},dotik=matchMedia('(pointer:coarse)').matches; let stanje='';
+const Materiali=(()=>{ const T=THREE, ST=21, prazna=()=>{const t=new T.DataArrayTexture(new Uint8Array([160,160,160,255]),1,1,1);t.needsUpdate=true;return t}, U={mA:{value:null},mN:{value:null},mOn:{value:0},zrc:{value:0}},dotik=matchMedia('(pointer:coarse)').matches; let stanje='';
 /* kakovost je nastavitev naprave: polna je za vse, nižjo igra samo predlaga */
 const KL='bledtycoon.kakovost',beri=k=>{try{return localStorage.getItem(k)}catch{return null}},pisi=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}; let kak=['polna','srednja','varčna'].includes(beri(KL))?beri(KL):'polna', padlo=false;
 /* če se je naprava med prejšnjim nalaganjem sesula, začni eno stopnjo nižje */ if(beri('bledtycoon.zagon')&&kak!=='varčna'){kak=kak==='polna'?'srednja':'varčna';pisi(KL,kak);padlo=true} pisi('bledtycoon.zagon','1'); addEventListener('pagehide',()=>pisi('bledtycoon.zagon',null)); document.addEventListener('visibilitychange',()=>{if(document.hidden)pisi('bledtycoon.zagon',null)});
