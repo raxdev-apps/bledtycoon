@@ -13,7 +13,7 @@ const fbm = (x,y) => vn(x,y)*.55+vn(x*2.1,y*2.1)*.28+vn(x*4.3,y*4.3)*.17;
 const vMnog = (p,x,z) => { let c=false; for(let i=0,j=p.length-1;i<p.length;j=i++){ const a=p[i],b=p[j]; if((a.z>z)!==(b.z>z)&&x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x)c=!c; } return c; };
 const plosc = p => { let a=0; p.forEach((q,i)=>{const r=p[(i+1)%p.length];a+=q.x*r.z-r.x*q.z}); return a/2; };
 class Mreza{ constructor(c){this.c=c;this.m=new Map()} k(i,j){return i*4096+j} dodaj(x,z,o){const k=this.k(Math.floor(x/this.c),Math.floor(z/this.c));const a=this.m.get(k);a?a.push(o):this.m.set(k,[o])}
-  okoli(x,z,r,f){ for(let i=Math.floor((x-r)/this.c);i<=Math.floor((x+r)/this.c);i++)for(let j=Math.floor((z-r)/this.c);j<=Math.floor((z+r)/this.c);j++){const a=this.m.get(this.k(i,j));if(a)for(const o of a)f(o)} } }
+  okoli(x,z,r,f){ const c=this.c,m=this.m,i1=Math.floor((x+r)/c),j0=Math.floor((z-r)/c),j1=Math.floor((z+r)/c); for(let i=Math.floor((x-r)/c);i<=i1;i++)for(let j=j0;j<=j1;j++){const a=m.get(i*4096+j);if(a)for(let k=0,n=a.length;k<n;k++)f(a[k])} } }
 
 /* ---------- obala ---------- */
 const obala=(()=>{ const p=tocke(OSM.jezero); if(plosc(p)<0)p.reverse(); const r=[]; let ost=0; p.forEach((a,i)=>{ const b=p[(i+1)%p.length],l=Math.hypot(b.x-a.x,b.z-a.z); for(let s=ost;s<l;s+=4.5){r.push({x:mix(a.x,b.x,s/l),z:mix(a.z,b.z,s/l)});ost=s+4.5} ost=Math.max(0,ost-l); });
@@ -139,7 +139,7 @@ function prizma(w,h,d){ // sleme vzdolž x
 
 
 async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane odzivna
-  let tK=performance.now(); const korak=p=>{ opc.napredek?.(p); return new Promise(f=>setTimeout(()=>{tK=performance.now();f()},0)); }, dolgo=()=>performance.now()-tK>30;
+  let tK=performance.now(); const korak=p=>{ opc.napredek?.(p); opc.sproti?.(); return new Promise(f=>setTimeout(()=>{tK=performance.now();f()},0)); }, dolgo=()=>performance.now()-tK>30;
   await korak(.02);
   const mat=Svetloba.zrno(new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0}),'kamen'), matL=Svetloba.zrno(new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0}),'kamen',true), Sv=Svetloba.zgradi(scene,opc), U=Svetloba.U, SUM=Svetloba.SUM, NEBO=Svetloba.NEBO, luc=Sv.luc, nebo=Sv.nebo, sonce=U.sun.value;
   /* velike mreže razrežemo na kose, da se riše samo tisto, kar je v pogledu */

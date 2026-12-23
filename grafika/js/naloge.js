@@ -8,6 +8,8 @@ const risljiv=o=>o.isMesh||o.isPoints||o.isLine;
 /* namesto scene: doda in skrije, dokler ni pripravljeno */
 const oder={add(...L){ for(const o of L){o.traverse(q=>{if(risljiv(q)){caka.push([q,q.layers.mask]);q.layers.mask=0}});sc.add(o)} return oder }, get prava(){return sc}};
 const izbor=L=>({traverse(f){for(const o of L)f(o)},traverseVisible(){}});
+/* samo odda v prevajanje, ne čaka */
+function poslji(L){ const t=R.getRenderTarget(); R.setRenderTarget(cilj()); try{R.compile(izbor(L),kam,sc)}catch(e){console.warn('senčilnik',e.message)}finally{R.setRenderTarget(t)} }
 async function prevedi(L){ let p; const t=R.getRenderTarget(); R.setRenderTarget(cilj()); try{p=R.compileAsync(izbor(L),kam,sc).catch(()=>{})}finally{R.setRenderTarget(t)} await Promise.race([p,new Promise(f=>setTimeout(f,8000))]); }
 /* prikaže čakajoče: skupina na material, nato po nekaj mrež na sličico */
 async function pokazi(){ const S=new Map(); for(const q of caka.splice(0)){const k=[].concat(q[0].material)[0].uuid+(q[0].isInstancedMesh?'I':'');(S.get(k)??S.set(k,[]).get(k)).push(q)}
@@ -17,4 +19,4 @@ const velikost=o=>{let b=0;const A=o.geometry.attributes;for(const k in A)b+=A[k
 async function nalozi(o){ if(o.frustumCulled){o.frustumCulled=false;await okvir();await okvir();o.frustumCulled=true}else await okvir(); }
 async function pozeni(){ if(tece)return;tece=true; for(;;){ if(caka.length){await pokazi();continue} const q=N.shift(); if(!q)break; await okvir(); tK=performance.now(); try{await q[1]()}catch(e){console.error('naloga',e)} } tece=false;konec=true;casK??=performance.now(); for(const f of cak.splice(0))f(); }
 const cak=[]; let casK=null;
-return {povezi(h){({R,scena:sc,kam,cilj,luft}=h)},/* p: manjša številka gre prej na vrsto */ dodaj(p,...f){for(const q of f)N.push([p,q]);N.sort((a,b)=>a[0]-b[0]);konec=false},caka,oder,dih,okvir,prevedi,pozeni,nalozi,velikost,risljiv,get konec(){return konec},get cas(){return casK},vse:()=>konec?Promise.resolve():new Promise(f=>cak.push(f))}; })();
+return {povezi(h){({R,scena:sc,kam,cilj,luft}=h)},/* p: manjša številka gre prej na vrsto */ dodaj(p,...f){for(const q of f)N.push([p,q]);N.sort((a,b)=>a[0]-b[0]);konec=false},caka,oder,dih,okvir,prevedi,poslji,pozeni,nalozi,velikost,risljiv,get konec(){return konec},get cas(){return casK},vse:()=>konec?Promise.resolve():new Promise(f=>cak.push(f))}; })();

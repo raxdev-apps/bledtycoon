@@ -478,12 +478,14 @@ async function ogrej(){ const pr=R.render; igra=ogrevam=true; R.render=()=>{}; t
   await Naloge.prevedi(nuj); pas(.93); const gl=R.getContext(); sv.odsev(R,kam); R.shadowMap.autoUpdate=true; igra=ogrevam=true; try{slika(.016)}finally{igra=ogrevam=false}
   /* počaka, da je prva sličica res narisana */ const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();for(let k=0;k<200;k++){await new Promise(q=>setTimeout(q,10));const s=gl.clientWaitSync(f,0,0);if(s===gl.ALREADY_SIGNALED||s===gl.CONDITION_SATISFIED)break}gl.deleteSync(f);
   /* mreže za hrbtom gredo na čip po ena, najbližje najprej */ dalec.sort((a,b)=>{const d=o=>{const c=o.geometry.boundingSphere?.center;return c?Math.hypot(c.x-P.x,c.z-P.z):0};return d(a)-d(b)}); Naloge.dodaj(1,async()=>{for(const o of dalec.splice(0,12))await Naloge.nalozi(o)}); Naloge.dodaj(7,async()=>{for(const o of dalec)await Naloge.nalozi(o)}); }
+/* senčilnike novih stvari pošlje v prevajanje takoj, medtem ko se svet še gradi; ob vstopu so že pripravljeni */
+let sprN=0; const sprM=new Set(); function sproti(vsi){ const C=scena.children,L=[]; for(;sprN<C.length;sprN++)C[sprN].traverse(o=>{if(!Naloge.risljiv(o)||!o.layers.mask||!o.visible)return;const k=[].concat(o.material)[0].uuid+(o.isInstancedMesh?o.instanceColor?'c':'i':'');if(sprM.has(k))return;sprM.add(k);L.push(o)}); if(L.length)Naloge.poslji(L); }
 async function zagon(vroce){ velikost();
   let j=vroce||null; if(!j)try{j=JSON.parse(localStorage.getItem(KLJUC))}catch{} if(j?.v!==1)j=null; vStanje(j||{});
   const b=$('igraj'); b.textContent=j?'Nadaljuj':'Začni igro'; if(j)$('povz').textContent=pog()?`Poglavje ${S.pogl+1}: ${pog().ime}. Nivo ${S.nivo}, ${eur(S.denar)}.`:`Nivo ${S.nivo}, ${eur(S.denar)}. Bled je tvoj.`; $('znova').hidden=!j; b.onclick=klikIgraj; $('znova').onclick=e=>{ const q=e.target; if(q.dataset.p){vStanje({});klikIgraj()}else{q.dataset.p=1;q.textContent='Res izbrišem napredek?'} };
   if(window.HOCE&&!vroce)klikIgraj();
   Naloge.povezi({R,scena,kam,cilj:()=>raven===0?(obdelaj??=Svetloba.obdelava(R),Svetloba.cilj()):null,luft:()=>!igra});
-  try{ sv=await Svet.zgradi(scena,{...(Materiali.kak==='polna'?{senca:2048,gozd:30000,odsev:Materiali.dotik?768:1024,tla:4096,fino:true}:{senca:1024,gozd:17000,odsev:512,tla:2048,fino:false}),R,napredek:p=>pas(.3+p*.48)}); }catch(e){ napakaZagona(e); throw e; }
+  try{ sv=await Svet.zgradi(scena,{...(Materiali.kak==='polna'?{senca:2048,gozd:30000,odsev:Materiali.dotik?768:1024,tla:Materiali.dotik?3072:4096,fino:true}:{senca:1024,gozd:17000,odsev:512,tla:2048,fino:false}),R,napredek:p=>pas(.3+p*.48),sproti}); }catch(e){ napakaZagona(e); throw e; }
   naredOznake(); potiKarte();
   for(const l of LOKALI)napis(l.ime+'<small>Lokal</small>',l.lx,l.ly,l.lz,'',120);
   for(const l of POSLI){napis(`${l.ime}<small>Naprodaj za ${eur(l.cena)}</small>`,l.px,l.y+4.4,l.pz,'',85,()=>!S.posli[l.id]&&l.nivo<=S.nivo);napis(`${l.ime}<small>Odklene se na nivoju ${l.nivo}</small>`,l.px,l.y+4.4,l.pz,'k',60,()=>!S.posli[l.id]&&l.nivo>S.nivo)}
