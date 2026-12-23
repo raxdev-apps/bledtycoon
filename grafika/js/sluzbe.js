@@ -6,7 +6,7 @@ const JEDI={kava:['kava','Kava'],torta:['torta','Kremna rezina'],sladoled:['slad
 const sv=(a,b)=>Posebne.sv('terme',a,b), IME={natakar:'Natakar',kuhar:'Kuhar'}, DOD={}, VSE=['natakar','kuhar'], pragi=v=>DOD[v]?.prag||PRAG;
 const lok=(X,Z)=>{const m=Posebne.MES.terme,c=Math.cos(m.r),s=Math.sin(m.r),a=X-m.x,b=Z-m.z;return [a*c-b*s,a*s+b*c]};
 const podest=(X,Z)=>{const m=Posebne.MES.terme;if(Math.abs(X-m.x)>24||Math.abs(Z-m.z)>24)return null;const [a,b]=lok(X,Z);return a>DK.x0&&a<DK.x1&&b>DK.z0&&b<DK.z1+.5?m.y+DK.y:null};
-const st=v=>{const S=H.S();S.sluz??={};return S.sluz[v]??={n:0,g:0,naj:0}}, stopnja=v=>{const g=st(v).g;let i=0;while(i<4&&g>=pragi(v)[i+1])i++;return i}, naziv=v=>STR[stopnja(v)]||IME[v], fakt=v=>(1+.09*(H.S().nivo-1))*(1+.1*stopnja(v))*Razvoj.nap()*(tam(v).length?DVOJE:1);
+const st=v=>{const S=H.S();S.sluz??={};return S.sluz[v]??={n:0,g:0,naj:0}}, stopnja=v=>{const g=st(v).g;let i=0;while(i<4&&g>=pragi(v)[i+1])i++;return i}, naziv=v=>STR[stopnja(v)]||IME[v], fakt=v=>(1+.09*(H.S().nivo-1))*(1+.1*stopnja(v))*Razvoj.nap()*Ljudje.fakt(v)*(tam(v).length?DVOJE:1);
 /* delo v dvoje: kdo iz seje zdaj opravlja isto službo (podatek že pride z lego igralcev, strežnik nima dodatnega dela) */
 const DVOJE=1.25, tam=v=>Vzivo.drugi.filter(d=>d.L.at(-1).igra&&d.posel===IME[v]).map(d=>d.ime); let parC=0;
 function par(dt){ const o=x||k; if(!o||(parC-=dt)>0)return; parC=1; const L=tam(o.v); if(L.length){ if(!o.par)H.obv(`${L[0]} dela s tabo: plačilo +25 %`,'plus'); o.par=L[0];o.parS=(o.parS||0)+1; if(o.parS>=10)o.parIme=L[0]; } else o.par=null; }

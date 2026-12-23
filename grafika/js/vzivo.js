@@ -41,4 +41,4 @@ function klik(b){ const d=b.dataset; if(d.vzV){const i=document.getElementById('
   if(d.vzP){ const u=povezava(),ok=()=>{b.textContent='Povezava je kopirana'}; if(navigator.share)navigator.share({title:'Bled Tycoon',text:'Pridi na Bled, kolesariva skupaj!',url:u}).catch(()=>{}); else navigator.clipboard?.writeText(u).then(ok,()=>{b.textContent=u}); return true} return false; }
 function vklop(v){ zelen=v; v?povezi():prekini(); }
 let skrit=null; document.addEventListener('visibilitychange',()=>{ clearTimeout(skrit); if(document.hidden)skrit=setTimeout(prekini,25000); else if(zelen){cak=0;povezi()} });
-return {esc,povezi(h){H=h},najdi:id=>D.get(id),vklop,posodobi,meni,klik,navoljo,get n(){return n},get soba(){return soba},get drugi(){return [...D.values()].filter(d=>d.L.length&&d.L[d.L.length-1].kaz===Casino.aktivno)}}; })();
+return {esc,speci,povezi(h){H=h},najdi:id=>D.get(id),vklop,posodobi,meni,klik,navoljo,get n(){return n},get soba(){return soba},get drugi(){return [...D.values()].filter(d=>d.L.length&&d.L[d.L.length-1].kaz===Casino.aktivno)}}; })();
