@@ -3,8 +3,43 @@ const LIKI = {
   toncka:{ime:'Babica Tončka',vloga:'nekdanja sladoledarka',koza:'#e8b994',lasje:'#dfe3e6',slog:'figa',majica:'#8e4a6b',ozadje:'#f6d9a8',ocala:1},
   bor:{ime:'Bor',vloga:'pletnar',koza:'#d99a72',lasje:'#6b4a2e',slog:'klobuk',majica:'#f4f4ef',ozadje:'#8fcfc4',brada:1},
   luna:{ime:'Luna',vloga:'kuharica, mojstrica burgerjev',koza:'#c98a63',lasje:'#2b2220',slog:'cop',majica:'#cf3d26',ozadje:'#ffd36b'},
-  gros:{ime:'Viktor Gros',vloga:'direktor Gros Resorts',koza:'#ecc3a4',lasje:'#3a3d42',slog:'gladko',majica:'#20262e',ozadje:'#c9ced6',kravata:1}
+  gros:{ime:'Viktor Gros',vloga:'direktor Gros Resorts',koza:'#ecc3a4',lasje:'#3a3d42',slog:'gladko',majica:'#20262e',ozadje:'#c9ced6',kravata:1},
+  ana:{ime:'Ana',vloga:'vodja strežbe',koza:'#f0c9a8',lasje:'#7b3f26',slog:'figa',majica:'#27303c',ozadje:'#f3d3c4'},
+  marjeta:{ime:'Marjeta',vloga:'čuvajka jezera',koza:'#c99068',lasje:'#c4c6c6',slog:'cop',majica:'#ff7a1a',ozadje:'#bfe3c4',ocala:1}
 };
+/* Moja pot: poklicna zgodba teče ob glavni; vsako službo predstavi nekdo, ki jo opravlja. v = služba, kamor vodi gumb */
+const sl=(S,v)=>S.sluz?.[v]||{}, KARIERA = [
+  { ime:'Pladenj in nasmeh', v:'natakar', nagrada:{denar:120,xp:80}, uvod:[
+      ['ana','Ti si tisti s starim kolesom? Ana, vodja strežbe na terasi Grand hotela Terme.'],
+      ['ana','Danes mi manjka natakar, gostov pa kot listja. Pridi na eno izmeno. Plačam takoj, napitnine so tvoje.']],
+    cilji:[{t:'Postrezi 12 gostov na terasi',n:12,f:S=>sl(S,'natakar').g||0},{t:'Opravi izmeno z dvema zvezdicama',n:2,f:S=>sl(S,'natakar').zv||0}],
+    konec:[['ana','Niti ene razlite kave. Kadar potrebuješ delo, veš, kje me najdeš.'],['ana','Luna iz BurgerBleda je spraševala po tebi. Njej povej, da sem te prva odkrila jaz.']] },
+  { ime:'Vroča plošča', v:'kuhar', nagrada:{denar:200,xp:110}, uvod:[
+      ['luna','Ana te hvali na vsa usta. Znaš poleg pladnja držati tudi lopatko?'],
+      ['luna','V kuhinji ni časa za premišljevanje. Glej naročilo, zlagaj po vrsti in ne pusti, da gost odide lačen.']],
+    cilji:[{t:'Pripravi 15 burgerjev',n:15,f:S=>sl(S,'kuhar').g||0},{t:'Opravi izmeno z dvema zvezdicama',n:2,f:S=>sl(S,'kuhar').zv||0}],
+    konec:[['luna','To je bila prava gneča in ti si še cel. Zdaj veš, kaj voziš po Bledu v tisti torbi.']] },
+  { ime:'Kar ostane za turisti', v:'cuvaj', nagrada:{denar:260,xp:130}, uvod:[
+      ['marjeta','Marjeta, čuvajka jezera. Vsi hočejo fotografijo z otokom, plastenke pa ne vidi nihče.'],
+      ['marjeta','Vzemi vrečo in pojdi z mano po promenadi. Ni najlepše delo, je pa najpomembnejše.']],
+    cilji:[{t:'Poberi 24 kosov odpadkov',n:24,f:S=>sl(S,'cuvaj').g||0},{t:'Opravi izmeno z dvema zvezdicama',n:2,f:S=>sl(S,'cuvaj').zv||0}],
+    konec:[['marjeta','Poglej to obalo. Zdaj jo boš vedno gledal drugače. Tudi Gros je danes obstal in molčal.']] },
+  { ime:'Zgodbe za tujce', v:'vodnik', nagrada:{denar:360,xp:170}, uvod:[
+      ['toncka','Avtobus izletnikov stoji na promenadi, vodnik pa je zbolel. Jaz imam slabe noge, ti pa dobro glavo.'],
+      ['toncka','Hodi počasi, da ti kdo ne zaostane, in odgovarjaj po resnici. Izmišljene zgodbe pustiva drugim.']],
+    cilji:[{t:'Vodi 8 turistov',n:8,f:S=>sl(S,'vodnik').g||0},{t:'Pravilno odgovori na 4 vprašanja',n:4,f:S=>S.sluz?.znanje||0}],
+    konec:[['toncka','Ena gospa mi je rekla, da imam pametnega vnuka. Nisem je popravljala, saj ima prav.']] },
+  { ime:'Dve vesli', v:'pletnar', nagrada:{denar:500,xp:220}, uvod:[
+      ['bor','Dovolj dolgo te gledam z vode. Pletne ne zaupam vsakemu, tebi pa bi jo.'],
+      ['bor','Stojiš na krmi, veslaš z obema rokama in poslušaš ritem. Kdor hiti brez ritma, se utrudi in stoji na mestu.']],
+    cilji:[{t:'Prepelji 16 gostov na otok in nazaj',n:16,f:S=>sl(S,'pletnar').g||0}],
+    konec:[['bor','Moj oče bi rekel, da veslaš kot domačin. Višje pohvale v naši hiši ni.']] },
+  { ime:'Mojster Bleda', v:'', nagrada:{denar:2500,xp:600}, uvod:[
+      ['ana','S Tončko, Luno, Marjeto in Borom smo se pogovarjali. O tebi, seveda.'],
+      ['luna','Vse si poskusil. Zdaj izberi, v čem boš res dober. Bled potrebuje mojstre, ne le pridnih rok.']],
+    cilji:[{t:'V treh službah postani vsaj pomočnik',n:3,f:S=>Sluzbe.VSE.filter(v=>Sluzbe.stopnja(v)>0).length},{t:'V eni službi dvakrat napreduj',n:2,f:S=>Math.max(...Sluzbe.VSE.map(v=>Sluzbe.stopnja(v)))},{t:'Eno veščino razvij do 5',n:5,f:S=>Math.max(...['kond','spret','prij','znan'].map(k=>Razvoj.nivo(k)))}],
+    konec:[['ana','Od danes imaš mojstrsko majico. V garderobi te čaka, nosi jo s ponosom.'],['toncka','Vidiš meglo nad Stolom? Takšna je bila tudi tisto leto, ko je jezero zamrznilo do otoka. Ko pride prvi sneg, ti povem vse.']] }
+];
 /* Cilj: t besedilo, n količina, f(S) napredek, c kam vodi navigacija */
 const stPoslov=S=>Object.keys(S.posli).length;
 const POGLAVJA = [
@@ -110,7 +145,7 @@ const DAN_BONUS = [ // nedelja = 0
   {ime:'Nedeljski izlet',opis:'napitnine +50 %',nap:1.5},{ime:'Zagon tedna',opis:'izkušnje +50 %',xp:1.5},{ime:'Lačni torek',opis:'plačilo dostav +25 %',dost:1.25},
   {ime:'Sejemska sreda',opis:'posli +20 %',posli:1.2},{ime:'Športni četrtek',opis:'energija traja dlje',en:.6},{ime:'Petek ob jezeru',opis:'plačilo dostav +25 %',dost:1.25},{ime:'Vikend gneča',opis:'posli +30 %',posli:1.3}];
 const VIDEZ = {
-  majica:[['Sončna','#ffc93c'],['Jezerska','#1f8a80'],['Rdeča','#cf3d26'],['Bela','#f4f1e8'],['Nočna','#27303c'],['Sivka','#8b6fb5'],['Dres prvaka','#101418',{niz:14}]],
+  majica:[['Sončna','#ffc93c'],['Jezerska','#1f8a80'],['Rdeča','#cf3d26'],['Bela','#f4f1e8'],['Nočna','#27303c'],['Sivka','#8b6fb5'],['Dres prvaka','#101418',{niz:14}],['Mojstrska','#0f5a55',{kar:6}]],
   glava:[['Čelada','celada:#cf3d26'],['Bela čelada','celada:#f3f3ee'],['Kapa','kapa:#1f8a80'],['Brez','brez'],['Zlata čelada','celada:#e2ac2c',{niz:3}],['Modra čelada','celada:#1f7fd0'],['Pletnarski klobuk','klobuk:#d9b36c',{niz:7}],['Krona tajkuna','krona',{pogl:6}],['Festivalski klobuk','klobuk:#cf3d26',{fest:3}],['Zakladniški klobuk','klobuk:#8a4fb0',{dar:1}]],
   koza:[['1','#f0c9a8'],['2','#e0ac86'],['3','#c08457'],['4','#8d5a3a'],['5','#5e3b28']],
   lasje:[['Rjavi','#4a3222'],['Črni','#1d1a1a'],['Svetli','#d2a75a'],['Rdeči','#a4472a'],['Sivi','#b9bec2']],
@@ -130,7 +165,7 @@ const POMOC = [
   ['smuci','Zima','Pozimi je Bled pod snegom. Na Straži smučaš: s sedežnico na vrh, nato med zastavicami v dolino. Naprej je odriv, nazaj zavora, Smuk te pospeši. Jezero zmrzne redko, približno dva tedna na leto. Ob obali pokaže zastava, ali je led varen: zelena od 10 cm naprej, rdeča pomeni prepoved. V resnici stopi na led samo, ko ga uradno odprejo. Letni čas lahko izbereš v nastavitvah.'],
   ['hotel','Hoteli','Štirje hoteli imajo delničarje. Kupiš tri pakete po 17 %. Pred vsakim paketom moraš gostom hotela opraviti dve dostavi. Že prvi paket prinaša delež dobička, pri 51 % je hotel tvoj in ga lahko prenoviš.'],
   ['krona','Casino','Vhod je v nizu trgovin na Cesti svobode, pod zlatim znakom. V kleti so avtomati, elektronska ruleta, žive mize in bar. Igraš samo z denarjem iz igre: ni ga mogoče kupiti ali izplačati. Dolgoročno vedno zmaga hiša, zato je dnevna izguba omejena na četrtino denarja. Od 20. nivoja lahko casino odkupiš.'],
-  ['pladenj','Službe','Ni ti treba ves čas voziti. Lahko si natakar na terasi Grand hotela Terme, kuhar v BurgerBledu, pletnar v Mlinem, čuvaj jezera ali turistični vodnik. Službe najdeš na telefonu pod Naročila in na karti. Več ko delaš, višja sta naziv in plačilo.'],
+  ['pladenj','Službe','Ni ti treba ves čas voziti. Lahko si natakar na terasi Grand hotela Terme, kuhar v BurgerBledu, pletnar v Mlinem, čuvaj jezera ali turistični vodnik. Službe najdeš na telefonu pod Naročila in na karti. Več ko delaš, višja sta naziv in plačilo. Če isto službo hkrati opravlja še kdo iz tvoje seje, vsak dobi 25 % več. Poklicna zgodba je pod Naloge, Moja pot.'],
   ['denar','Hitrejši zaslužek','Ob poti do cilja pobiraš kovance. Vsaka pravočasna dostava zapored doda 10 % k plačilu, največ 100 %. Niz se konča, če zamudiš ali pet minut ničesar ne dostaviš.'],
   ['darilo','Darila','Po Bledu je vsak dan skritih dvanajst novih daril. Pobereš jih tako, da se pripelješ do njih. Kdor najde vsa, dobi zakladniški klobuk.'],
   ['luc','Festival','Zadnji konec tedna v mesecu, od petka do nedelje, je na Bledu festival. Zvečer na jezeru gorijo lučke, okoli 21. ure po uri v igri je ognjemet. Ob obali je dvanajst svetilk: prižgeš jih tako, da prideš do njih. Posli takrat zaslužijo 50 % več, dostave 20 % več.'],
