@@ -70,7 +70,7 @@ for(let j=0;j<H;j++)for(let i=0;i<W;i++){ const x=X0+i*C,z=Z0+j*C,k=j*W+i,d=dd[k
 { const spusti=(x,z,y)=>{ const u=(x-X0)/C,v=(z-Z0)/C,i=u|0,j=v|0; if(i<0||j<0||i>=W-1||j>=H-1)return; const e=vzorec(vis,x,z)-y; if(e<=0)return; const k=j*W+i,f=u-i,g=v-j; let a,b,c,q; if(f+g<=1){q=k;a=1-f-g;b=f;c=g}else{q=k+W+1;a=f+g-1;b=1-g;c=1-f} const n=e/(a*a+b*b+c*c); vis[q]-=n*a;vis[k+1]-=n*b;vis[k+W]-=n*c; };
   for(let p=0;p<6;p++)for(const c of ceste){ const w=c.w/2+.25; for(let i=0;i<c.v.length-1;i++){const a=c.v[i],b=c.v[i+1];for(const t of[0,.5])for(const s of[-1,-.5,0,.5,1])spusti(mix(a.x,b.x,t)+a.tz*w*s,mix(a.z,b.z,t)-a.tx*w*s,mix(a.y,b.y,t)-.1)} } }
 const pasY=(x,z,d)=>obCesti(x,z,osnova(x,z,d),2.6,5)-.07; // obrežni pas
-const tla=(x,z,d)=>{ const c=naPovrsju(x,z); if(c!==null)return c; if(d===undefined)d=doObale(x,z).d; return d>=0&&d<10?Math.max(d<4?YC-.02:-9,pasY(x,z,d),vzorec(vis,x,z)):vzorec(vis,x,z); };
+const tla=(x,z,d)=>{ const pd=window.__podest?.(x,z); if(pd!=null)return pd; const c=naPovrsju(x,z); if(c!==null)return c; if(d===undefined)d=doObale(x,z).d; return d>=0&&d<10?Math.max(d<4?YC-.02:-9,pasY(x,z,d),vzorec(vis,x,z)):vzorec(vis,x,z); };
 
 /* ---------- stavbe ---------- */
 const GRAD=hribi[0];
@@ -296,7 +296,7 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
   Posebne.zgradi({mat,nocni,scene,fino:opc.fino,tla,mesh:dodajMesh});
 
   /* narava */
-  const trava=(x,z)=>{ if(x<m0.x-60||x>m1.x+60||z<m0.z-60||z>m1.z+60||maska(x,z,1))return false; const d=doObale(x,z).d; if(d<1.1)return false; const c=naCesti(x,z,12); if(c&&c.rob<.28)return false; if(obStavbi(x,z,.35))return false; const s=vzorec(vis,x+1.5,z)-vzorec(vis,x-1.5,z),u=vzorec(vis,x,z+1.5)-vzorec(vis,x,z-1.5); return s*s+u*u<5.2; };
+  const trava=(x,z)=>{ if(x<m0.x-60||x>m1.x+60||z<m0.z-60||z>m1.z+60||maska(x,z,1)||window.__podest?.(x,z)!=null)return false; const d=doObale(x,z).d; if(d<1.1)return false; const c=naCesti(x,z,12); if(c&&c.rob<.28)return false; if(obStavbi(x,z,.35))return false; const s=vzorec(vis,x+1.5,z)-vzorec(vis,x-1.5,z),u=vzorec(vis,x,z+1.5)-vzorec(vis,x,z-1.5); return s*s+u*u<5.2; };
   const Na=Narava(scene,opc.R,opc,{tla,doObale,naCesti,obStavbi,ss,vn,mix,trava,visina:(x,z)=>{const c=naCesti(x,z,14),d=vzorec(dd,x,z);return ss(.4,9,c?c.rob:14)*(d<22?.35:1)*(maska(x,z)?.55:1)}});
   { const cs=[0x5c8a4c,0x4d7a46,0x688f50,0x447040],cl=[0x6b9340,0x7ba046,0x5f8a3a,0x87a850],cb=[0x8fac52,0x829f48],ck=[0x6d9642,0x7a9f48,0x638c42]; const n1=a=>a[rnd()*a.length|0];
     let n=0; for(let k=0;k<opc.gozd*9&&n<opc.gozd;k++){ if(!(k&255)&&dolgo())await korak(.68+.16*n/opc.gozd); const x=X0+30+rnd()*(X1-X0-60),z=Z0+30+rnd()*(Z1-Z0-60),d=vzorec(dd,x,z); if(d<6)continue; const f=vGozdu(x,z); if(!f&&rnd()>.03)continue; if(!vM(x,z)&&rnd()>.6)continue; const c=naCesti(x,z,14); if(c&&c.rob<2.4||obStavbi(x,z,3.4)||!prosto(x,z,2.8)||obCrti(smuci,x,z,11)||obCrti(zic,x,z,8)||obSankah(x,z,3.6)||Math.hypot(x-GRAD.x,z-GRAD.z)<34||maska(x,z,1))continue; const g=vzorec(gz,x,z),v=rnd()<(f?(g>45?.62:.40):.16)?0:rnd()<.16?3:rnd()<(f?.12:.45)?2:1; const y=tla(x,z),sl=Math.hypot(vzorec(vis,x+3,z)-vzorec(vis,x-3,z),vzorec(vis,x,z+3)-vzorec(vis,x,z-3))/6; if(sl>1.35&&rnd()<.85)continue; Na.dodaj(v,x,y-.3,z,(v?.82:.8)+rnd()*(v?.62:1.0),n1([cs,cl,ck,cb][v]));n++; if(f&&rnd()<.35){const X=x+(rnd()-.5)*7,Q=z+(rnd()-.5)*7,e=naCesti(X,Q,8);if(!(e&&e.rob<1)&&!obStavbi(X,Q,1.5)&&doObale(X,Q).d>3)Na.dodaj(5,X,tla(X,Q)-.1,Q,.8+rnd()*.9,n1(ck))} }
