@@ -43,17 +43,15 @@ const sl=(S,v)=>S.sluz?.[v]||{}, KARIERA = [
 /* Cilj: t besedilo, n količina, f(S) napredek, c kam vodi navigacija */
 const stPoslov=S=>Object.keys(S.posli).length;
 const POGLAVJA = [
-  { ime:'Babičino kolo', nagrada:{denar:30,xp:60}, uvod:[
-      ['toncka','Končno si doma! Bled te je pogrešal. In jaz tudi.'],
-      ['toncka','Štirideset let sem ob jezeru prodajala sladoled. Zdaj je parcela prazna, na promenadi pa se nekaj plete.'],
-      ['toncka','Vzemi moje staro kolo in 50 evrov. Več nimam. V BurgerBledu na Cesti svobode iščejo nekoga za dostave. Vprašaj za Luno.']],
+  { ime:'Babičino kolo', nagrada:{denar:30,xp:60,vozilo:'skiro'}, uvod:[
+      ['toncka','Končno si doma! Štirideset let sem tu prodajala sladoled, zdaj pa je parcela prazna. Skupaj jo bova spet odprla.'],
+      ['toncka','Vzemi moje staro kolo in 50 evrov. Luna v BurgerBledu te že čaka s prvo dostavo.']],
     cilji:[
-      {t:'Sprejmi prvo naročilo na telefonu',n:1,f:S=>S.sprejel||S.dostav?1:0,c:'telefon'},
-      {t:'Dostavi burgerja v kamp Zaka',n:1,f:S=>S.dostav,c:'narocilo'},
+      {t:'Dostavi burgerja v Festivalno dvorano',n:1,f:S=>S.dostav,c:'narocilo'},
       {t:'Kupi babičino parcelo za sladoled',n:1,f:S=>S.posli.sladoled?1:0,c:'posel:sladoled'},
       {t:'Poberi prvi zaslužek iz blagajne',n:1,f:S=>S.pobral?1:0,c:'posel:sladoled'},
       {t:'Pojej nekaj v enem od lokalov',n:1,f:S=>S.jedel?1:0,c:'lokal'}],
-    konec:[['toncka','Stojnica spet diši po vaniliji! Veš, dedek je po Bledu skril svoje razglednice. Rekel je, da bodo nekoč pomembne.'],['toncka','Če katero najdeš, mi jo pokaži. Na karti so označene z ovojnico.']] },
+    konec:[['toncka','Stojnica spet diši po vaniliji! Zaslužiš si nekaj hitrejšega od mojega kolesa, e-skiro je tvoj. In veš, dedek je po Bledu skril svoje razglednice. Rekel je, da bodo nekoč pomembne.'],['toncka','Če katero najdeš, mi jo pokaži. Na karti so označene z ovojnico.']] },
   { ime:'Novo ime na obali', nagrada:{denar:120,xp:100}, uvod:[
       ['gros','Simpatična stojnica. Viktor Gros, Gros Resorts. Zapomni si to ime, kmalu bo na vsaki klopi tukaj.'],
       ['gros','Občini sem ponudil, da odkupim celotno promenado. Ograja, vstopnina, red. Ti lahko prodaš zdaj ali pozneje ceneje.'],
