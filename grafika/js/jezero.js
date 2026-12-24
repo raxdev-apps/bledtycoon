@@ -1,0 +1,16 @@
+/* BLED TYCOON – padec v jezero: kdor z vozilom naravnost zapelje čez rob, pristane v vodi, plača in se vrne na zadnjo varno točko na cesti. */
+const Jezero=(()=>{ const T=THREE,N=70; let H=null,x=null,I=null,ob=null,kap=[],varno=null,tv=0; const M=new T.Matrix4(),el=i=>document.getElementById(i);
+const VODA=0;
+/* pripravljeno vnaprej, da prvi pljusk ne zatakne */
+function gradi(sc){ I=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,opacity:.8,depthWrite:false}),N);I.frustumCulled=false;I.layers.set(1);I.count=0; ob=new T.Mesh(new T.RingGeometry(.82,1,40).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xf4fbfd,transparent:true,opacity:0,depthWrite:false}));ob.layers.set(1);ob.frustumCulled=false;ob.scale.setScalar(.001); sc.add(I,ob); }
+const kazen=S=>Math.min(100,Math.max(0,Math.floor(S.denar*.2)));
+/* zadnja točka na cesti, dovolj stran od vode */
+function zapomni(dt,P,cesta){ if((tv-=dt)>0||!cesta||P.d<4.5)return; tv=.7; varno={x:P.x,z:P.z,h:P.h}; }
+function padi(P){ if(x)return; x={t:0,vy:2.6,v:Math.min(P.v,15)*.85,cof:0,kon:false}; H.zvok('plus'); H.roka(); }
+function pljusk(P){ x.cof=x.t; Zvoki.cof?.(); navigator.vibrate&&H.S().vib!==false&&navigator.vibrate([30,30,60]); for(let i=0;i<N;i++){const a=i*2.4,s=1+Math.random()*3.2;kap.push({x:P.x+Math.cos(a)*.4,y:VODA+.05,z:P.z+Math.sin(a)*.4,vx:Math.cos(a)*s,vz:Math.sin(a)*s,vy:3.4+Math.random()*4.6,r:.025+Math.random()*Math.random()*.11})} ob.position.set(P.x,VODA+.06,P.z); }
+function korak(dt){ const P=H.P; x.t+=dt; P.x+=Math.sin(P.h)*x.v*dt;P.z+=Math.cos(P.h)*x.v*dt;P.v=x.v;
+  if(!x.cof){ x.vy-=9.5*dt;P.y+=x.vy*dt;P.nk=Math.max(-.7,Math.min(.35,x.vy*.13)); if(P.y<VODA-.35)pljusk(P); }
+  else { const u=x.t-x.cof; x.v*=Math.max(0,1-dt*4.2); P.nk*=Math.max(0,1-dt*4); P.nag=Math.sin(u*3)*.16; P.y+=(VODA-1.12+Math.sin(u*4.2)*.07-P.y)*Math.min(1,dt*3.6); const c=el('cof'); if(u>1.15&&!x.kon){x.kon=true;c.hidden=false;void c.offsetWidth;c.style.opacity=1} if(u>1.75)vrni(); } }
+function vrni(){ const P=H.P,S=H.S(),k=kazen(S); x=null; const c=varno&&Svet.naCesti(varno.x,varno.z,10,0,0,false)?varno:null; if(c)Object.assign(P,{x:c.x,z:c.z,h:c.h});else{const n=Svet.naCesti(P.x,P.z,90,0,0,false);if(n){const v=n.q.c.v[Math.max(0,Math.min(n.q.c.v.length-1,n.q.i))];P.x=v.x;P.z=v.z;P.h=Math.atan2(n.q.tx,n.q.tz)}} P.v=P.nag=P.nk=0;P.y=Svet.tla(P.x,P.z)+.1; S.denar-=k; S.stat.cof=(S.stat.cof||0)+1; H.poskoduj(45); H.vrnjen(); H.obv(k?`Čof! Reševanje in sušenje: −${H.eur(k)}`:'Čof! Tokrat te je pletnar potegnil ven zastonj.'); if(S.stat.cof===1)H.obv('Zdaj si v klubu mokrih kolesarjev.','plus'); H.shrani(); const e=el('cof');e.style.opacity=0;setTimeout(()=>{e.hidden=true},450); }
+function posodobi(dt){ if(!I)return; if(!kap.length&&!I.count&&ob.material.opacity<=0)return; let n=0; for(let i=kap.length;i--;){const k=kap[i];k.vy-=9.5*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;if(k.y<VODA-.1){kap.splice(i,1);continue}M.makeScale(k.r,k.r*1.35,k.r).setPosition(k.x,k.y,k.z);I.setMatrixAt(n++,M)} I.count=n;I.instanceMatrix.needsUpdate=true; if(x?.cof){const u=Math.min(1,(x.t-x.cof)/1.5);ob.scale.setScalar(.6+u*6);ob.material.opacity=.75*(1-u)}else ob.material.opacity=0; }
+return {povezi(h){H=h},gradi,padi,korak,posodobi,zapomni,kazen,get pada(){return !!x}}; })();

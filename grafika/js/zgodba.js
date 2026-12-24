@@ -38,7 +38,7 @@ const sl=(S,v)=>S.sluz?.[v]||{}, KARIERA = [
       ['ana','S Tončko, Luno, Marjeto in Borom smo se pogovarjali. O tebi, seveda.'],
       ['luna','Vse si poskusil. Zdaj izberi, v čem boš res dober. Bled potrebuje mojstre, ne le pridnih rok.']],
     cilji:[{t:'V treh službah postani vsaj pomočnik',n:3,f:S=>Sluzbe.VSE.filter(v=>Sluzbe.stopnja(v)>0).length},{t:'V eni službi dvakrat napreduj',n:2,f:S=>Math.max(...Sluzbe.VSE.map(v=>Sluzbe.stopnja(v)))},{t:'Eno veščino razvij do 5',n:5,f:S=>Math.max(...['kond','spret','prij','znan'].map(k=>Razvoj.nivo(k)))}],
-    konec:[['ana','Od danes imaš mojstrsko majico. V garderobi te čaka, nosi jo s ponosom.'],['toncka','Vidiš meglo nad Stolom? Takšna je bila tudi tisto leto, ko je jezero zamrznilo do otoka. Ko pride prvi sneg, ti povem vse.']] }
+    konec:[['ana','Od danes imaš mojstrsko majico. V garderobi te čaka, nosi jo s ponosom.'],['toncka','Vidiš meglo nad Stolom? Takšna je bila tudi tisto leto, ko je jezero zamrznilo do otoka. Nekoč ti povem vse.']] }
 ];
 /* Cilj: t besedilo, n količina, f(S) napredek, c kam vodi navigacija */
 const stPoslov=S=>Object.keys(S.posli).length;
