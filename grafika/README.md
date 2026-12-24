@@ -1,6 +1,6 @@
 # Bled Tycoon
 
-3D igra v brskalniku na resničnem zemljevidu Bleda, by RAXDEV. Testna različica 5.1.
+3D igra v brskalniku na resničnem zemljevidu Bleda, by RAXDEV. Testna različica 5.2.
 
 Igraj: https://raxdev-apps.github.io/bledtycoon/
 

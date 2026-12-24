@@ -10,7 +10,10 @@ const DS=15.5/.85*60, NS=8.5/1.7*60, CK=DS+NS, faza=()=>(Date.now()/1000)%CK, da
 const ura=()=>{const f=faza();return f<DS?5+f/60*.85:(20.5+(f-DS)/60*1.7)%24};
 /* vreme se menja vsake štiri minute, po stalnem zaporedju */
 const VT=240, h=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}, kos=k=>{const v=h(k);return v<.58?'jasno':v<.82?'oblačno':'dež'};
-const vreme=()=>{ const s=Date.now()/1000,k=Math.floor(s/VT),z=kos(k); let n=k+1; while(kos(n)===z&&n<k+40)n++; return {zdaj:z,nasl:kos(n),cakaj:n*VT-s}; };
+/* zimski koledar: prvi sneg začne padati ob isti uri za vse, 45 minut sneži in pokrajina se počasi pobeli; konec februarja se stopi */
+const PRVI={2026:'2026-12-24T18:00:00+01:00'}, zacetek=l=>Date.parse(PRVI[l]||l+'-12-05T18:00:00+01:00'), PADA=45*60e3, D={sezona:'',od:0};
+function zima(t=Date.now()){ if(D.sezona==='prvi'){const u=(t-D.od)/90e3;return {zima:true,sneg:Math.min(1,.03+u),pada:u<1,l:'preizkus'}} const l=new Date(t+36e5).getUTCFullYear(); for(const y of[l,l-1]){ const a=zacetek(y),b=Date.parse(y+1+'-03-01T00:00:00+01:00'); if(t>=a&&t<b)return {zima:true,sneg:Math.max(0,Math.min(1,.03+(t-a)/PADA,(b-t)/1296e5)),pada:t-a<PADA,l:y} } const n=t<zacetek(l)?l:l+1; return {zima:false,sneg:0,pada:false,l:n,cez:zacetek(n)-t,kdaj:zacetek(n)}; }
+const vreme=()=>{ if(D.sezona!=='poletje'&&zima().pada)return {zdaj:'dež',nasl:'jasno',cakaj:600}; const s=Date.now()/1000,k=Math.floor(s/VT),z=kos(k); let n=k+1; while(kos(n)===z&&n<k+40)n++; return {zdaj:z,nasl:kos(n),cakaj:n*VT-s}; };
 /* festival: zadnji cel petek, sobota in nedelja v mesecu */
 const pon=(l,m)=>{const d=new Date(l,m+1,0,12);d.setDate(d.getDate()-d.getDay());return d}, plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 function festival(){ const d=datum(); let n=pon(d.getFullYear(),d.getMonth()); if(d>n)n=pon(d.getFullYear(),d.getMonth()+1); const z=plus(n,-2),i=Math.round((d-z)/864e5); return {zdaj:nacin==='festival'||i>=0&&i<3,dan:nacin==='festival'?1:i+1,k:nacin==='festival'?'test':kljuc(),od:z,do:n}; }
@@ -18,4 +21,4 @@ function festival(){ const d=datum(); let n=pon(d.getFullYear(),d.getMonth()); i
 const ognjemet=()=>{const s=faza()-DS-10.6;return s>=0&&s<50?s:-1};
 /* gumb za letni čas je samo v predogledu; po uporabi časi ne gredo na lestvico */
 const predogled=/\/grafika(\/|$)/.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-return {predogled,sezona:'',rocno:false,nacin,ime:IMENA[nacin]||'',soba:SOBE[nacin]||'',kljuc,datum,ura,dan,vreme,festival,ognjemet,h}; })();
+return {zima,get sezona(){return D.sezona},set sezona(v){D.sezona=v;D.od=Date.now()},predogled,rocno:false,nacin,ime:IMENA[nacin]||'',soba:SOBE[nacin]||'',kljuc,datum,ura,dan,vreme,festival,ognjemet,h}; })();
