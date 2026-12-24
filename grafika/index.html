@@ -2,13 +2,13 @@
 <html lang="sl"><head><meta name="robots" content="noindex"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Bled Tycoon</title>
-<script>document.write('<script src="'+'js/jezik.js?v=5.3.1'+'"><\/script>')</script><script>if(Jezik.j!=='sl')document.write('<script src="'+(Jezik.j==='de'?'js/jezik-de.js?v=5.3.1':'js/jezik-en.js?v=5.3.1')+'"><\/script>')</script><script>Jezik.zacni()</script>
+<script>document.write('<script src="'+'js/jezik.js?v=5.4'+'"><\/script>')</script><script>if(Jezik.j!=='sl')document.write('<script src="'+(Jezik.j==='de'?'js/jezik-de.js?v=5.4':'js/jezik-en.js?v=5.4')+'"><\/script>')</script><script>Jezik.zacni()</script>
 <meta name="description" content="Dostavljaj po pravem Bledu, kupuj posle ob jezeru in reši promenado. Brezplačna 3D igra v brskalniku.">
 <!-- med testiranjem igra ni v iskalnikih; ob uradni objavi odstrani naslednjo vrstico -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f5a55"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="slike/ikona-192.png"><link rel="apple-touch-icon" href="slike/ikona-192.png">
 <meta property="og:title" content="Bled Tycoon"><meta property="og:description" content="Dostavljaj po pravem Bledu, kupuj posle ob jezeru in reši promenado. Brezplačna 3D igra v brskalniku."><meta property="og:type" content="website"><meta property="og:url" content="https://raxdev-apps.github.io/bledtycoon/"><meta property="og:image" content="https://raxdev-apps.github.io/bledtycoon/slike/naslovna.jpg">
-<link rel="preload" as="image" href="slike/naslovna-pokoncna.webp?v=5.3.1" media="(orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="slike/naslovna-lezeca.webp?v=5.3.1" media="(orientation:landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="slike/naslovna-pokoncna.webp?v=5.4" media="(orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="slike/naslovna-lezeca.webp?v=5.4" media="(orientation:landscape)" fetchpriority="high">
 <style>@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(pisave/lilita-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(pisave/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(pisave/lilita-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(pisave/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{color-scheme:light;--ink:#12302f;--j:#0f5a55;--jt:#0b4541;--krema:#ffc93c;--rd:#cf3d26;--si:#566b69;--cr:#dfe8e6;--po:#eef4f2;--st:max(10px,env(safe-area-inset-top));--sb:max(12px,env(safe-area-inset-bottom));--sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right));--se:0 2px 0 #0b3f3f40,0 8px 22px #0b3f3f2e}
@@ -25,7 +25,7 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="c"></canvas>
-<style>#ozadje{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s;background:url(slike/naslovna-lezeca.webp?v=5.3.1) center/cover,url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYAA4APxF0sFCsJqSisAgBgCIJaACdMoAC+zXRqv6zO6WoAAD+kJCYi6liakixk8isZRkRvHYTwJAjEeQo0+/PRL7Y1pkgFRddR11Y1B6Q2sgAAAA=) center/cover}@media(orientation:portrait){#ozadje{background:url(slike/naslovna-pokoncna.webp?v=5.3.1) center/cover,url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASoYADQAPxF6tVOsJ7CkKBgMAhAiCUAY1gFI3WKAZK3XfW0GQ8mjYETPgpMj0AD+63JSO3ZYM2NNHexxA42y+tA7B9cqRgghSQu4ibXI8dAm8Y4OYLNqI3vdOOTy3dVrmB2Ewivt/WqngkBg7I79WYxw0ddfo29lxtkOEqqFxNzcF69k0AAAAA==) center/cover}}
+<style>#ozadje{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s;background:url(slike/naslovna-lezeca.webp?v=5.4) center/cover,url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYAA4APxF0sFCsJqSisAgBgCIJaACdMoAC+zXRqv6zO6WoAAD+kJCYi6liakixk8isZRkRvHYTwJAjEeQo0+/PRL7Y1pkgFRddR11Y1B6Q2sgAAAA=) center/cover}@media(orientation:portrait){#ozadje{background:url(slike/naslovna-pokoncna.webp?v=5.4) center/cover,url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASoYADQAPxF6tVOsJ7CkKBgMAhAiCUAY1gFI3WKAZK3XfW0GQ8mjYETPgpMj0AD+63JSO3ZYM2NNHexxA42y+tA7B9cqRgghSQu4ibXI8dAm8Y4OYLNqI3vdOOTy3dVrmB2Ewivt/WqngkBg7I79WYxw0ddfo29lxtkOEqqFxNzcF69k0AAAAA==) center/cover}}
 #nal{position:fixed;left:50%;bottom:calc(var(--sb) + 28px);transform:translateX(-50%);width:min(340px,calc(100vw - 48px));z-index:41;background:#fff;border-radius:16px;padding:12px 16px 14px;box-shadow:var(--se);display:grid;gap:8px;text-align:center}</style>
 <div id="ozadje"></div>
 <style>
@@ -53,10 +53,11 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
 @media(max-height:480px){#uvod h1{font-size:58px;margin-bottom:8px}#uvod h1 br{display:none}#uvod p{margin-bottom:10px;font-size:15px}#uvod .vir{margin-top:8px}}
 </style>
 <div id="uvod">
-  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffc93c"/><path d="M0 44h64v20H0z" fill="#0f5a55"/><path d="M12 44c4-8 12-11 20-11s16 3 20 11z" fill="#5f9a3a"/><path d="M29 36V20l4-11 4 11v16z" fill="#fff"/><path d="M28.500 20 33 6l4.500 14zM37 36v-7l9-4 7 5v6z" fill="#cf3d26"/><path d="M39 32h12v6H39z" fill="#fff"/><path d="M8 51h20M36 55h18M20 59h16" stroke="#7fd0c0" stroke-width="2.500" stroke-linecap="round"/></svg><div><b>Bled Tycoon</b><small>by RAXDEV, testna verzija 5.3.1</small></div><span data-rx-slot style="margin-left:auto"></span></div>
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffc93c"/><path d="M0 44h64v20H0z" fill="#0f5a55"/><path d="M12 44c4-8 12-11 20-11s16 3 20 11z" fill="#5f9a3a"/><path d="M29 36V20l4-11 4 11v16z" fill="#fff"/><path d="M28.500 20 33 6l4.500 14zM37 36v-7l9-4 7 5v6z" fill="#cf3d26"/><path d="M39 32h12v6H39z" fill="#fff"/><path d="M8 51h20M36 55h18M20 59h16" stroke="#7fd0c0" stroke-width="2.500" stroke-linecap="round"/></svg><div><b>Bled Tycoon</b><small>by RAXDEV, testna verzija 5.4</small></div><span data-rx-slot style="margin-left:auto"></span></div>
   <div><h1>Bled <br>Tycoon</h1><p id="povz">Babičino staro kolo, 50 € in obala, ki jo hoče kupiti nekdo drug. Zgradi svoj Bled, preden ga proda kdo tuj.</p>
   <span class="nap_" id="uvodn" style="display:block"><b id="nalb2"></b></span>
-  <div class="v"><button class="g" id="igraj">Začni igro</button><button id="test">Testiraj telefon</button><button id="ozko" hidden>Poišči zatikanje</button><button id="znova" hidden>Začni znova</button></div>
+  <div class="v"><button class="g" id="igraj">Začni igro</button></div>
+  <div class="v2"><button id="znova" hidden>Začni znova</button><button id="test">Testiraj telefon</button><button id="ozko" hidden>Poišči zatikanje</button></div>
   <div class="jezi" data-pusti role="group" aria-label="Jezik / Language / Sprache"></div><script>{const e=document.querySelector('.jezi');e.innerHTML=Object.entries(Jezik.VSI).map(([k,v])=>`<button lang="${k}" aria-label="${v}" aria-pressed="${k===Jezik.j}">${k.toUpperCase()}</button>`).join('');e.onclick=q=>{const b=q.target.closest('button');if(b)Jezik.izberi(b.lang)}}</script>
   <p class="vir">Zemljevid: © avtorji <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, relief: ARSO (LiDAR). Osebe v zgodbi so izmišljene.</p></div>
 </div>
@@ -105,8 +106,9 @@ h1,h2,h3,.z{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;margin:0
   <div id="plosk" hidden></div><button id="dirp" hidden></button><button id="odst" hidden>Odstopi</button>
   <div id="sanh" hidden><b id="sant"></b><span id="sanv"></span><span class="crta"><b id="sanb" style="width:0"></b></span><button id="sank" hidden>Končaj</button></div>
   <div id="dej" class="kos" hidden></div>
-  <div id="nizk" hidden></div><div id="vesl" hidden><i></i></div><div class="kos" id="nasl" hidden></div><div id="toast" role="status"></div><span id="rxs" data-rx-slot></span>
+  <div id="nizk" hidden></div><div id="vesl" hidden><i></i></div><div class="kos" id="nasl" hidden></div><div id="toast" role="status"></div><div id="ods" hidden></div>
 </div>
+<span id="rxs" data-rx-slot></span>
 
 <style>
 .okno{position:fixed;inset:0;z-index:10;display:grid;place-items:end center;background:#0b3f3f8c}
@@ -250,6 +252,20 @@ button.g{background:linear-gradient(#ffd876,#fdb62f);color:#3a2208;box-shadow:in
 @media(max-width:860px){#hud:has(#nasc.da:not([hidden])) #cilj{top:calc(var(--st) + 156px)}#hud:has(#nasc.da:not([hidden])) #nizk{top:calc(var(--st) + 238px)}#hud:has(#nasc.da:not([hidden])) #aktivna{top:calc(var(--st) + 280px)}#hud:has(#nasc.da:not([hidden])) #toast{top:calc(var(--st) + 242px)}}
 @media(max-height:480px){#cilj{top:var(--st)!important;left:calc(var(--sl) + 200px)}#nizk{top:calc(var(--st) + 146px)!important}#aktivna{top:calc(var(--st) + 190px)!important}#toast{top:calc(var(--st) + 80px)!important}#dok{top:var(--st)}.okno>div{height:calc(100% - 12px)}.okno header{padding:6px 10px 4px 18px}.okno header h2{font-size:21px;display:inline}.okno header small{display:inline;margin-left:10px}.okno header button{width:40px;min-height:40px}#pod{padding:20px 14px 2px}#pod button{min-height:36px;padding:4px 14px}#tabi{padding:4px 6px 4px}#tabi button{min-height:40px;display:flex;justify-content:center;align-items:center;gap:7px}#tabi button .ik{width:21px;height:21px}}
 </style>
+<style>/* vmesnik 5.4 – manj hkrati, ena stvar naenkrat */
+#jaz,#dok button,#sez,#avt,#dirp{transition:opacity .25s}
+#hud:has(#akc:not([hidden])) #dok button:not([data-d=nar]),.voznja #dok button:not([data-d=nar]),.voznja #sez{opacity:0!important;pointer-events:none}.voznja #jaz{width:auto;padding:7px 14px 7px 8px;grid-template-columns:40px auto;opacity:.94}.voznja #jaz .n{width:40px;height:40px;grid-row:1}.voznja #poc,.voznja #pasovi,.voznja #nasc{display:none!important}
+#hud:has(#akc:not([hidden])) :is(#avt,#sez,#nasl,#namig),#hud:has(#namig:not([hidden])) #nasl{display:none!important}#hud:has(#akc:not([hidden])) #kepa{bottom:calc(var(--sb) + 88px)}
+.voznja #nasl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px}.voznja #nasl>div:first-child{min-width:0;margin:0;grid-template-columns:minmax(0,1fr) auto}.voznja #nasl>div:first-child>*{min-width:0}.voznja #nasl>div:first-child i{display:none}.voznja #nasl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.voznja #nasl .gm{margin:0;flex-wrap:nowrap;display:flex;gap:6px}.voznja #nasl .gm button{min-height:44px;padding:6px 12px;flex:none}.voznja #nasl [data-na=vse]{display:none}.voznja #nasl[hidden]{display:none}
+#toast div{font-size:15px;padding:7px 15px;max-width:min(330px,calc(100vw - 90px));box-shadow:0 4px 12px #1c0e0550}#toast .plus{font-size:18px}
+#ods{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:400 112px/1 'Lilita One',sans-serif;color:#ffd24a;text-shadow:0 5px 0 #7a4312,0 12px 30px #0008;animation:ods .8s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;white-space:nowrap}#ods[hidden]{display:none}@keyframes ods{0%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+#rxs,body #rxs{position:fixed;z-index:11;right:76px;top:calc(max(44px,100vh - 720px) + 14px);opacity:0;pointer-events:none}.vecm #rxs{opacity:1;pointer-events:auto}@media(min-width:720px){body #rxs{right:calc((100vw - 680px)/2 + 76px);top:calc((100vh - min(720px,100vh - 44px))/2 + 12px)}}@media(max-height:480px){body #rxs{top:10px}}
+.zdj{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;margin-bottom:12px;border-radius:20px;background:linear-gradient(120deg,#0f6b5a,#0a4c40);color:#fff;box-shadow:0 5px 16px #0a4c4050}.zdj small{grid-column:1;color:#a9e6d3;font-weight:700;font-size:14px}.zdj b{grid-column:1;font:400 21px/1.2 'Lilita One',sans-serif}.zdj span{grid-column:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.zdj span:empty{display:none}.zdj i{font-style:normal;font-size:13.5px;font-weight:700;background:#ffffff24;border-radius:8px;padding:2px 8px}.zdj button{grid-column:2;grid-row:1/4;min-height:52px;color:#3a2208}
+.ploc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.ploc button,#mali .ploc button:not(.g){margin:0;min-height:104px;padding:12px 10px 10px;border-radius:20px;display:grid;justify-items:center;align-content:center;gap:5px;text-align:center;background:var(--list);color:var(--ink);box-shadow:0 1px 0 #43261526,0 4px 12px #4326151c}.ploc .ik{width:46px;height:46px;padding:10px;border-radius:50%;background:var(--b);color:#3a2212}.ploc .sv .ik{color:#fff}.ploc b{font-size:15.5px;line-height:1.2}.ploc small{font-size:13.5px;color:var(--si);font-variant-numeric:tabular-nums}
+#uvod .v .g{font:400 26px/1 'Lilita One',sans-serif;min-height:66px;padding:14px 46px;border-radius:20px}.v2{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:8px}.v2 button{background:none;color:#fff;min-height:40px;padding:4px 0;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff70}
+.okno button,#mali button,#akc button,#nasl button,#dok button,#uvod button,#dej button{transition:transform .08s}:is(.okno,#mali,#akc,#nasl,#dok,#uvod,#dej) button:active:not(:disabled){transform:scale(.96)}
+.okno header{touch-action:none}.okno header::before{content:"";position:absolute;left:50%;top:6px;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:#ffe3b070}
+</style>
 <script>/* test se lahko izbere že med nalaganjem in se začne sam, ko je igra pripravljena */ for(const i of['test','ozko'])document.getElementById(i).onclick=e=>{window.__cakaTest=i;e.target.textContent='Nalagam …'}; if(/\/grafika(\/|$)/.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.getElementById('ozko').hidden=false;</script>
 <script>
 /* Najprej slika in gumb, nato igra: datoteke se prenašajo takoj, izvajati se začnejo po prvem izrisu strani. */
@@ -267,40 +283,40 @@ button.g{background:linear-gradient(#ffd876,#fdb62f);color:#3a2208;box-shadow:in
 { window.RXI=()=>{if(window.RXCloud)RXCloud.init({app:'bledtycoon',compact:true,size:42,slot:'[data-rx-slot]',theme:'light',every:60,keys:['bledtycoon.v1'],
     isEmpty:s=>{try{const d=JSON.parse(s['bledtycoon.v1']);return !d.dostav&&!d.xp}catch{return true}},
     describe:s=>{try{const d=JSON.parse(s['bledtycoon.v1']);return 'Nivo '+d.nivo+' · '+Math.round(d.denar).toLocaleString('sl-SI')+' €'}catch{return ''}}})};
-  const D=['/assets/rx-cloud/rx-cloud.js','js/rx.js?v=5.3.1','lib/three.min.js',
-  'js/skupno.js?v=5.3.1',
-  'js/ikone.js?v=5.3.1',
-  'js/zgodba.js?v=5.3.1',
-  'js/karta.js?v=5.3.1',
-  'js/karta-osm.js?v=5.3.1',
-  'js/relief.js?v=5.3.1',
-  'js/naloge.js?v=5.3.1',
-  'js/materiali.js?v=5.3.1',
-  'js/svetloba.js?v=5.3.1',
-  'js/narava.js?v=5.3.1',
-  'js/procelja.js?v=5.3.1',
-  'js/detajli.js?v=5.3.1',
-  'js/vozila.js?v=5.3.1',
-  'js/promet.js?v=5.3.1',
-  'js/praznik.js?v=5.3.1',
-  'js/motor.js?v=5.3.1',
-  'js/dom.js?v=5.3.1',
-  'js/ljudje.js?v=5.3.1',
-  'js/zivo.js?v=5.3.1',
-  'js/znaki.js?v=5.3.1',
-  'js/voznja.js?v=5.3.1',
+  const D=['/assets/rx-cloud/rx-cloud.js','js/rx.js?v=5.4','lib/three.min.js',
+  'js/skupno.js?v=5.4',
+  'js/ikone.js?v=5.4',
+  'js/zgodba.js?v=5.4',
+  'js/karta.js?v=5.4',
+  'js/karta-osm.js?v=5.4',
+  'js/relief.js?v=5.4',
+  'js/naloge.js?v=5.4',
+  'js/materiali.js?v=5.4',
+  'js/svetloba.js?v=5.4',
+  'js/narava.js?v=5.4',
+  'js/procelja.js?v=5.4',
+  'js/detajli.js?v=5.4',
+  'js/vozila.js?v=5.4',
+  'js/promet.js?v=5.4',
+  'js/praznik.js?v=5.4',
+  'js/motor.js?v=5.4',
+  'js/dom.js?v=5.4',
+  'js/ljudje.js?v=5.4',
+  'js/zivo.js?v=5.4',
+  'js/znaki.js?v=5.4',
+  'js/voznja.js?v=5.4',
 
-  'js/posebne.js?v=5.3.1','js/razvoj.js?v=5.3.1','js/sluzbe.js?v=5.3.1','js/sluzbe2.js',
-  'js/svet.js?v=5.3.1',
-  'js/lik.js?v=5.3.1',
-  'js/radio.js?v=5.3.1',
-  'js/zvoki.js?v=5.3.1',
-  'js/preizkus.js?v=5.3.1',
-  'js/lestvica.js?v=5.3.1',
-  'js/vzivo.js?v=5.3.1',
-  'js/skupaj.js?v=5.3.1','js/dejt.js?v=5.3.1','js/izziv.js?v=5.3.1','js/dirka.js?v=5.3.1','js/sneg.js?v=5.3.1',
-  'js/sanke.js?v=5.3.1','js/zima.js?v=5.3.1','js/festival.js?v=5.3.1','js/casino.js?v=5.3.1',
-  'js/igra.js?v=5.3.1'];
+  'js/posebne.js?v=5.4','js/razvoj.js?v=5.4','js/sluzbe.js?v=5.4','js/sluzbe2.js',
+  'js/svet.js?v=5.4',
+  'js/lik.js?v=5.4',
+  'js/radio.js?v=5.4',
+  'js/zvoki.js?v=5.4',
+  'js/preizkus.js?v=5.4',
+  'js/lestvica.js?v=5.4',
+  'js/vzivo.js?v=5.4',
+  'js/skupaj.js?v=5.4','js/dejt.js?v=5.4','js/izziv.js?v=5.4','js/dirka.js?v=5.4','js/sneg.js?v=5.4',
+  'js/sanke.js?v=5.4','js/zima.js?v=5.4','js/festival.js?v=5.4','js/casino.js?v=5.4',
+  'js/igra.js?v=5.4'];
   const $=i=>document.getElementById(i),b=$('igraj'); try{if(localStorage.getItem('bledtycoon.v1'))b.textContent='Nadaljuj'}catch{}
   b.onclick=()=>{window.HOCE=true;$('uvod').hidden=true;$('nal').hidden=false};
   let n=0; const ni=()=>{ $('nal').hidden=true;$('uvodn').style.display='none';$('uvod').hidden=false;b.textContent='Poskusi znova';b.onclick=()=>location.reload();$('povz').textContent='Povezava je prekinjena. Preveri internet in poskusi znova.' };
