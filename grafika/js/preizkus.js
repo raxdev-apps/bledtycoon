@@ -1,5 +1,5 @@
 /* BLED TYCOON – preizkus telefona: igra se sama pelje po petih odsekih, izmeri sličice in pripravi poročilo. Podatki nikamor ne gredo sami. */
-const Preizkus=(()=>{ const VER='5.4', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
+const Preizkus=(()=>{ const VER='5.5', $=i=>document.getElementById(i), zac=performance.now(); let nalozeno=0;
 const ODS=[ // od, do = [širina, dolžina]; ura in vreme
   {ime:'Promenada, dan',od:[46.3677,14.10735],do:[46.3676,14.0920],ura:11,v:'jasno'},
   {ime:'Mesto in promet',od:[46.37103,14.10666],do:[46.36961,14.1170],ura:15,v:'jasno'},

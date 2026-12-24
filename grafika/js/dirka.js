@@ -41,4 +41,4 @@ function meni(){ const T=naslednja(),z=podatki(T),S=H.S().dir||{},p=S.pok; retur
 function klik(b){ if(b.dataset.di===undefined)return false; H.zapri(); b.dataset.di==='odpri'?odpri():prijava(); return true; }
 function odpri(){ H.mali({ik:'zastava',b:'#8fd3c4',nas:'Skupinska dirka',be:'',gumb:''}); el('maliv').querySelector('p').remove(); el('maliv').insertAdjacentHTML('beforeend',meni()+'<button data-ok="1">Zapri</button>'); }
 const plosca=()=>{const z=podatki(naslednja());return `<button data-di="odpri" style="--b:#8fd3c4">${ikona(H.VOZ[z.voz].ik)}<b>${z.vel?'Velika dirka':'Dirka'}</b><small>${prij?'Prijavljen, ':''}ob ${z.ura}</small></button>`};
-const D={plosca,zamik:0,povezi(h){H=h;el('dirp').onclick=prijava},vest,posodobi,stanje,cilj,odstop,klik,meni,podatki,naslednja,domacini,get tece(){return !!x},get prijavljen(){return !!prij},get x(){return x}}; return D; })();
+const D={odpri,plosca,zamik:0,povezi(h){H=h;el('dirp').onclick=prijava},vest,posodobi,stanje,cilj,odstop,klik,meni,podatki,naslednja,domacini,get tece(){return !!x},get prijavljen(){return !!prij},get x(){return x}}; return D; })();
