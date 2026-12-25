@@ -54,6 +54,16 @@ const POSLI = [ // nivo = kdaj se odklene
   { id:'terasa', kraj:'streha',   ime:'Grajska terasa',        ik:'grad',     nivo:18, t:[46.37020,14.10030], cena:600000, prodaja:240, vsak:13, blagajna:5000, barva:0x7a2f3b },
   { id:'hotel', kraj:'streha',    ime:'Hotel ob jezeru',       ik:'hotel',    nivo:23, t:[46.36560,14.10790], cena:1600000, prodaja:475, vsak:15, blagajna:9500, barva:0x233f63 }
 ];
+/* Kraji za obnovo: c = cena prve stopnje, m = minute prve stopnje, mod = velika stvar na četrti stopnji (js/obnova.js). */
+const OBNOVE=[
+  {id:'promenada',ime:'Promenada',ik:'luc',b:'#c8791f',nivo:2,c:60,m:1,znak:'Glasbeni paviljon',mod:'paviljon',t:[46.36640,14.10740]},
+  {id:'park',ime:'Zdraviliški park',ik:'list',b:'#4f8a3a',nivo:3,c:200,m:1.5,znak:'Vodnjak',mod:'vodnjak',t:[46.36960,14.10640]},
+  {id:'mlinoo',ime:'Obala v Mlinem',ik:'coln',b:'#2f7fb8',nivo:5,c:700,m:2,znak:'Čolnarna',mod:'colnarna',t:[46.35985,14.09890]},
+  {id:'veslo',ime:'Veslaška promenada',ik:'val',b:'#1f8a80',nivo:7,c:2200,m:2.5,znak:'Razgledna ploščad',mod:'razgled',t:[46.36890,14.09900]},
+  {id:'zakao',ime:'Obala v Zaki',ik:'sotor',b:'#7a8f2a',nivo:9,c:7000,m:3,znak:'Otroško igrišče',mod:'igrala',t:[46.36250,14.08220]},
+  {id:'postajao',ime:'Postaja Bled Jezero',ik:'vlak',b:'#8e4a2a',nivo:11,c:20000,m:4,znak:'Postajna ura',mod:'ura',t:[46.36829,14.08229]},
+  {id:'juzna',ime:'Južna obala',ik:'sonce',b:'#8a5fc0',nivo:14,c:60000,m:5,znak:'Cvetoča pergola',mod:'uta',t:[46.36010,14.09300]},
+  {id:'grajska',ime:'Grajska pot',ik:'grad',b:'#7a2f3b',nivo:18,c:180000,m:5,znak:'Razgledni stolp',mod:'stolp',t:[46.37060,14.10130]} ];
 /* Mesta ob obali, kjer pozimi stoji zastava za drsanje. */
 const DRSAJ=[['Grajsko kopališče',[46.3690,14.1025]],['Mlino',[46.3601,14.0989]],['Zaka',[46.3623,14.0823]]];
 /* Hoteli: tri pakete po 17 % kupiš posebej, pri 51 % je hotel tvoj. Id je hkrati cilj dostave; c = cena paketa, d = dobiček na minuto pri 100 %. */

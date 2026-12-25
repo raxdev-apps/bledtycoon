@@ -110,6 +110,10 @@ for(const l of LOKALI){ Object.assign(l,pristanek(l.t)); const q=xz(l.t); let m=
 for(const l of POSLI){ const q=xz(l.t); let naj=null; for(let r=0;r<110&&!naj;r+=2.5)for(let k=0;k<Math.max(1,r*1.6);k++){ const a=k/Math.max(1,r*1.6)*6.283,x=q.x+Math.cos(a)*r,z=q.z+Math.sin(a)*r,c=naCesti(x,z,20,0,0,false); if(!c||c.rob<2.7||c.rob>6||c.q.c.cl===9)continue; if(doObale(x,z).d<3.2||obStavbi(x,z,4.2)||!prosto(x,z,7))continue; naj={px:x,pz:z,rot:Math.atan2(c.q.x-x,c.q.z-z),x:c.q.x,z:c.q.z}; break; } Object.assign(l,naj,{g:vozlisce(naj.x,naj.z),y:tla(naj.px,naj.pz)}); zaseda.push({x:l.px,z:l.pz,r:5}); }
 for(const [,t] of DRSAJ){const o=obObali(t,2.4);zaseda.push({x:o.x,z:o.z,r:4.5})}
 for(const l of RAZGLEDNICE)Object.assign(l,pristanek(l.t));
+/* obnova: najprej prostor za veliko stvar, nato manjša mesta tik ob poti; gozd in park se jim umakneta */
+for(const l of OBNOVE){ Object.assign(l,pristanek(l.t)); l.m8=[]; l.vel=null; const cil=(x,z,c)=>({x,z,y:tla(x,z),h:Math.atan2(c.q.x-x,c.q.z-z)});
+  for(let r=7;r<150&&!l.vel;r+=2)for(let k=0;k<r*1.2;k++){ const a=k/(r*1.2)*6.283,x=l.x+Math.cos(a)*r,z=l.z+Math.sin(a)*r,c=naCesti(x,z,20,0,0,false); if(!c||c.rob<4.3||c.rob>13||CILJI.some(q=>q.id==='grand'&&Math.hypot(q.x-x,q.z-z)<75)||doObale(x,z).d<5||obStavbi(x,z,4.6)||!prosto(x,z,4.6))continue; const y=tla(x,z); if([[3,0],[-3,0],[0,3],[0,-3]].some(([i,j])=>Math.abs(tla(x+i,z+j)-y)>.55))continue; l.vel=cil(x,z,c); zaseda.push({x,z,r:4.4}); break; }
+  for(let r=3;r<75&&l.m8.length<11;r+=1.2)for(let k=0;k<r*2&&l.m8.length<11;k++){ const a=k/(r*2)*6.283,x=l.x+Math.cos(a)*r,z=l.z+Math.sin(a)*r,c=naCesti(x,z,8,0,0,false); if(!c||c.rob<.8||c.rob>2||doObale(x,z).d<1.7||obStavbi(x,z,1.4)||!prosto(x,z,1.3)||l.m8.some(q=>Math.hypot(q.x-x,q.z-z)<3.6))continue; l.m8.push(cil(x,z,c)); zaseda.push({x,z,r:1.2}); } }
 const krog=KROG.map(t=>({...pristanek(t)}));
 
 /* ---------- zlagalnik mrež z barvami ---------- */
