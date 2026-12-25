@@ -167,6 +167,9 @@ const DAN_BONUS = [ // nedelja = 0
   {ime:'Nedeljski izlet',opis:'napitnine +50 %',nap:1.5},{ime:'Zagon tedna',opis:'izkušnje +50 %',xp:1.5},{ime:'Lačni torek',opis:'plačilo dostav +25 %',dost:1.25},
   {ime:'Sejemska sreda',opis:'posli +20 %',posli:1.2},{ime:'Športni četrtek',opis:'energija traja dlje',en:.6},{ime:'Petek ob jezeru',opis:'plačilo dostav +25 %',dost:1.25},{ime:'Vikend gneča',opis:'posli +30 %',posli:1.3}];
 const VIDEZ = {
+  oseba:[['Moški 1',0],['Moški 2',1],['Moški 3',2],['Moški 4',3],['Ženska 1',4],['Ženska 2',5],['Ženska 3',6],['Ženska 4',7]],
+  fr:[['Kratka',10],['Zelo kratka',11],['Dolga',13],['Paž',14],['Čop',15],['Brez las',0]],
+  dolge:[['Dolge',1],['Kratke',0]],
   majica:[['Sončna','#ffc93c'],['Jezerska','#1f8a80'],['Rdeča','#cf3d26'],['Bela','#f4f1e8'],['Nočna','#27303c'],['Sivka','#8b6fb5'],['Dres prvaka','#101418',{niz:14}],['Mojstrska','#0f5a55',{kar:6}]],
   glava:[['Čelada','celada:#cf3d26'],['Bela čelada','celada:#f3f3ee'],['Kapa','kapa:#1f8a80'],['Brez','brez'],['Zlata čelada','celada:#e2ac2c',{niz:3}],['Modra čelada','celada:#1f7fd0'],['Pletnarski klobuk','klobuk:#d9b36c',{niz:7}],['Krona tajkuna','krona',{pogl:6}],['Festivalski klobuk','klobuk:#cf3d26',{fest:3}],['Zimska kapa','kapa:#c8202a',{zim:1}],['Zakladniški klobuk','klobuk:#8a4fb0',{dar:1}]],
   koza:[['1','#f0c9a8'],['2','#e0ac86'],['3','#c08457'],['4','#8d5a3a'],['5','#5e3b28']],
