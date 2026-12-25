@@ -40,10 +40,13 @@ const sl=(S,v)=>S.sluz?.[v]||{}, KARIERA = [
     cilji:[{t:'V treh službah postani vsaj pomočnik',n:3,f:S=>Sluzbe.VSE.filter(v=>Sluzbe.stopnja(v)>0).length},{t:'V eni službi dvakrat napreduj',n:2,f:S=>Math.max(...Sluzbe.VSE.map(v=>Sluzbe.stopnja(v)))},{t:'Eno veščino razvij do 5',n:5,f:S=>Math.max(...['kond','spret','prij','znan'].map(k=>Razvoj.nivo(k)))}],
     konec:[['ana','Od danes imaš mojstrsko majico. V garderobi te čaka, nosi jo s ponosom.'],['toncka','Vidiš meglo nad Stolom? Takšna je bila tudi tisto leto, ko je jezero zamrznilo do otoka. Nekoč ti povem vse.']] }
 ];
+/* Prizori: v uvod in konec poglavja lahko poleg vrstic ['oseba','besedilo'] stoji odločitev {iz,n,v,m} ali funkcija S => vrstice.
+   iz = ključ v S.izb, n = kratko ime, v = vprašanje, m = možnosti {k,t gumb,u kaj prinese,srce,den,o odgovor}. Kraj in ura prizora: pr */
+const izb=k=>Prizor.izb(k), KROG_BOR={get t(){return izb('bor')==='ljudje'?'Naredi 2 uslugi domačinom':'Prevozi krog okoli jezera'},get n(){return izb('bor')==='ljudje'?2:1},f:S=>izb('bor')==='ljudje'?Math.max(0,Object.values(S.lj||{}).reduce((a,l)=>a+(l.n||0),0)-(S.izb.borN||0)):S.krogi,get c(){return izb('bor')==='ljudje'?'ljudje':'krog'}};
 /* Cilj: t besedilo, n količina, f(S) napredek, c kam vodi navigacija */
 const stPoslov=S=>Object.keys(S.posli).length;
 const POGLAVJA = [
-  { ime:'Babičino kolo', nagrada:{denar:30,xp:60,vozilo:'skiro'}, uvod:[
+  { ime:'Babičino kolo', nagrada:{denar:30,xp:60,vozilo:'skiro'}, pr:{uvod:['stojnica',9.6],konec:['stojnica',18.2]}, uvod:[
       ['toncka','Končno si doma! Štirideset let sem tu prodajala sladoled, zdaj pa je parcela prazna. Skupaj jo bova spet odprla.'],
       ['toncka','Vzemi moje staro kolo in 50 evrov. Luna v BurgerBledu te že čaka s prvo dostavo.']],
     cilji:[
@@ -51,27 +54,48 @@ const POGLAVJA = [
       {t:'Kupi babičino parcelo za sladoled',n:1,f:S=>S.posli.sladoled?1:0,c:'posel:sladoled'},
       {t:'Poberi prvi zaslužek iz blagajne',n:1,f:S=>S.pobral?1:0,c:'posel:sladoled'},
       {t:'Pojej nekaj v enem od lokalov',n:1,f:S=>S.jedel?1:0,c:'lokal'}],
-    konec:[['toncka','Stojnica spet diši po vaniliji! Zaslužiš si nekaj hitrejšega od mojega kolesa, e-skiro je tvoj. In veš, dedek je po Bledu skril svoje razglednice. Rekel je, da bodo nekoč pomembne.'],['toncka','Če katero najdeš, mi jo pokaži. Na karti so označene z ovojnico.']] },
-  { ime:'Novo ime na obali', nagrada:{denar:120,xp:100}, uvod:[
+    konec:[['toncka','Stojnica spet diši po vaniliji! Manjka ji samo še ime. Izberi ga ti.'],
+      {iz:'ime',n:'Ime stojnice',v:'Kako se bo imenovala stojnica?',m:[
+        {k:'toncka',t:'Pri Tončki',u:'Tončka: +1 srce',srce:['toncka',1],o:[['toncka','Po meni? Joj, zdaj pa še jokam v sladoled. Hvala ti.']]},
+        {k:'dedek',t:'Dedkova vanilija',u:'+80 €',den:80,o:[['toncka','Dedek bi si popravil klobuk in se delal, da mu je vseeno. Vzemi, to je bilo v njegovi blagajni.']]},
+        {k:'sladki',t:'Sladki Bled',u:'Stojnica služi 10 % več',o:[['toncka','To si bodo zapomnili še v Avstraliji. Trgovsko žilico imaš.']]}]},
+      ['toncka','Zaslužiš si nekaj hitrejšega od mojega kolesa, e-skiro je tvoj. In veš, dedek je po Bledu skril svoje razglednice. Rekel je, da bodo nekoč pomembne.'],['toncka','Če katero najdeš, mi jo pokaži. Na karti so označene z ovojnico.']] },
+  { ime:'Novo ime na obali', nagrada:{denar:120,xp:100}, pr:{uvod:['promenada',10.6],konec:['promenada',18.4]}, uvod:[
       ['gros','Simpatična stojnica. Viktor Gros, Gros Resorts. Zapomni si to ime, kmalu bo na vsaki klopi tukaj.'],
-      ['gros','Občini sem ponudil, da odkupim celotno promenado. Ograja, vstopnina, red. Ti lahko prodaš zdaj ali pozneje ceneje.'],
+      ['gros','Občini sem ponudil, da odkupim celotno promenado. Ograja, vstopnina, red.'],
+      ['gros','Tebi pa ponujam tole: 200 evrov takoj, jaz dobim desetino tvoje stojnice. Odloči se zdaj.'],
+      {iz:'gros',n:'Grosova ponudba',v:'Kaj odgovoriš Grosu?',m:[
+        {k:'da',t:'Vzamem denar',u:'+200 €, stojnica služi 10 % manj',den:200,o:[['gros','Pametno. Vsak ima svojo ceno, tvoja je bila celo ugodna.'],['luna','Upam, da veš, kaj delaš. Desetina se hitro spremeni v polovico.']]},
+        {k:'ne',t:'Stojnica ni naprodaj',u:'Luna: +1 srce',srce:['luna',1],o:[['gros','Škoda. Naslednjič bo ponudba nižja.'],['luna','Si videl njegov obraz? Danes imaš pri meni limonado zastonj.']]}]},
       ['luna','Ne poslušaj ga. Dokler imamo domačini posle ob vodi, promenade ne more zapreti. Potrebujemo te.']],
     cilji:[
       {t:'Opravi 5 dostav',n:5,f:S=>S.dostav,c:'narocilo'},
       {t:'Najdi 2 dedkovi razglednici',n:2,f:S=>S.kartice.length,c:'kartica'},
       {t:'Doseži nivo 3',n:3,f:S=>S.nivo},
       {t:'Kupi drugi posel ob jezeru',n:2,f:stPoslov,c:'posel'}],
-    konec:[['luna','Dva posla! Ljudje so začeli govoriti o tebi. Gros tudi, in to manj prijazno.']] },
-  { ime:'Hitrejši od govoric', nagrada:{denar:400,xp:160}, uvod:[
+    konec:[['luna','Dva posla! Ljudje so začeli govoriti o tebi. Gros tudi, in to manj prijazno.'],
+      {iz:'slavje',n:'Prvi uspeh',v:'Kako boš to proslavil?',m:[
+        {k:'vsi',t:'Burger za vse prijatelje',u:'−40 €, Luna in Tončka: +1 srce',den:-40,srce:['luna',1,'toncka',1],o:[['luna','Deset burgerjev, prosim! Tončka je pojedla dva. Tega ne pove nikomur.']]},
+        {k:'sam',t:'Denar gre v naslednji posel',u:'+60 izkušenj',xp:60,o:[['luna','Trezna glava. Ampak enkrat mi boš dolžan večerjo.']]}]}] },
+  { ime:'Hitrejši od govoric', nagrada:{denar:400,xp:160}, pr:{uvod:['mlino',8.4],konec:['mlino',19.2]}, uvod:[
       ['bor','Živjo, jaz sem Bor. Moja družina vozi pletne že več rodov. Gros hoče moj privez.'],
-      ['bor','Vsi mu verjamejo, da domačini nismo dovolj hitri in urejeni. Dokaži mu nasprotno. S starim kolesom bo težko.']],
+      ['bor','Vsi mu verjamejo, da domačini nismo dovolj hitri in urejeni. Kako jim pokaževa, da ni res?'],
+      {iz:'bor',n:'Kako pomagaš Boru',v:'Kako pomagaš Boru?',m:[
+        {k:'hitro',t:'S hitrostjo',u:'Cilj: krog okoli jezera',o:[['bor','Enkrat okoli jezera, da te vidi cela obala. S starim kolesom bo težko, poišči kaj hitrejšega.']]},
+        {k:'ljudje',t:'Z dobrimi deli',u:'Cilj: 2 uslugi domačinom',srce:['bor',1],o:[['bor','Prav. Ustavi se pri ljudeh in vprašaj, kaj potrebujejo. Novica o tem gre okoli jezera hitreje kot ti.']]}]}],
     cilji:[
       {t:'Kupi e-skiro ali električno kolo',n:1,f:S=>S.vozila.skiro||S.vozila.ekolo?1:0,c:'trgovina'},
-      {t:'Prevozi krog okoli jezera',n:1,f:S=>S.krogi,c:'krog'},
+      KROG_BOR,
       {t:'Zaposli prvega delavca',n:1,f:S=>Object.values(S.posli).filter(p=>p.delavec).length,c:'posel'},
       {t:'Opravi 12 dostav',n:12,f:S=>S.dostav,c:'narocilo'}],
-    konec:[['bor','Cel krog! Zdaj te pozna cela obala. Tončka pravi, da so na razglednicah čudne številke. Pokaži mi jih, ko jih bo več.']] },
-  { ime:'Številke na razglednicah', nagrada:{denar:2500,xp:260}, uvod:[
+    konec:[S=>[['bor',izb('bor')==='ljudje'?'Cela obala govori, kako si pomagal. Privez ostane moj, hvala ti.':'Cel krog! Zdaj te pozna cela obala. Privez ostane moj, hvala ti.']],
+      ['gros','Lep prizor. Imam predlog. Postani upravitelj moje promenade. Tristo evrov predujma, takoj.'],
+      {iz:'sluzba',n:'Služba pri Grosu',v:'Sprejmeš Grosovo ponudbo?',m:[
+        {k:'ne',t:'Ne, delam za Bled',u:'Bor: +1 srce',srce:['bor',1],o:[['bor','Tako se govori! Moj ded bi ti zdaj stisnil roko.'],['gros','Kakor želiš. Jaz imam čas.']]},
+        {k:'dvojna',t:'Sprejmem in ga opazujem',u:'+300 €, Bor: −1 srce',den:300,srce:['bor',-1],o:[['gros','Odlično. V ponedeljek dobiš ključe.'],['bor','Če ga res samo opazuješ, dobro. Če ne, pa vsaj povej.']]}]},
+      ['bor','Še nekaj. Tončka pravi, da so na razglednicah čudne številke. Pokaži mi jih, ko jih bo več.']] },
+  { ime:'Številke na razglednicah', nagrada:{denar:2500,xp:260}, pr:{uvod:['obala',9.2],konec:['obala',18.6]}, uvod:[
+      S=>izb('sluzba')==='dvojna'?[['bor','In, kaj si izvedel pri Grosu? Da se boji starih papirjev? Potem poslušaj Tončko.']]:[],
       ['toncka','Poglej, na hrbtni strani vsake razglednice je številka. To so parcele! Dedek je nekaj zapisoval.'],
       ['bor','Če je to, kar mislim, je nekje pogodba iz leta, ko so domačini skupaj kupili obalo. Poišči jih še več. Ena je menda visoko na Osojnici.']],
     cilji:[
@@ -79,8 +103,8 @@ const POGLAVJA = [
       {t:'Povzpni se na Malo Osojnico',n:1,f:S=>S.kartice.includes('osojnica')?1:0,c:'kartica:osojnica'},
       {t:'Imej 4 posle',n:4,f:stPoslov,c:'posel'},
       {t:'En posel nadgradi na stopnjo 5',n:5,f:S=>Math.max(0,...Object.values(S.posli).map(p=>p.st)),c:'posel'}],
-    konec:[['toncka','Podpisi! Celo moj je tu. Promenada je last nas vseh, a pogodba velja le, če domačini vodimo večino obale.'],['gros','Lepa zgodbica. Imam odvetnike in čas. Ti imaš stojnico s sladoledom.']] },
-  { ime:'Bled ni naprodaj', nagrada:{denar:15000,xp:500}, uvod:[
+    konec:[['toncka','Podpisi! Celo moj je tu. Promenada je last nas vseh, a pogodba velja le, če domačini vodimo večino obale.'],S=>izb('gros')==='da'?[['toncka','In Grosova desetina v tvoji stojnici? Po tej pogodbi ne velja. Stojnica je spet samo tvoja.']]:[],['gros','Lepa zgodbica. Imam odvetnike in čas. Ti imaš stojnico s sladoledom.']] },
+  { ime:'Bled ni naprodaj', nagrada:{denar:15000,xp:500}, pr:{uvod:['zaka',10.2],konec:['promenada',17.6]}, uvod:[
       ['luna','Gros kupuje vse, kar je naprodaj. Kar kupiš ti, ne more on. Tako preprosto je.'],
       ['bor','Glamping v Zaki, vlakec, sankališče. Zveni noro, ampak zdaj zmoreš.']],
     cilji:[
@@ -88,8 +112,8 @@ const POGLAVJA = [
       {t:'Opravi 50 dostav',n:50,f:S=>S.dostav,c:'narocilo'},
       {t:'Najdi 12 razglednic',n:12,f:S=>S.kartice.length,c:'kartica'},
       {t:'Osvoji srebro na krogu',n:2,f:S=>S.medalja||0,c:'krog'}],
-    konec:[['gros','Dovolj. Prodajam, kar imam v Bledu. Zahtevam samo, da mi ni treba več jesti kremne rezine zraven tvojih plakatov.'],['toncka','Dedek bi bil ponosen. Manjka le še zadnji korak.']] },
-  { ime:'Blejski tajkun', nagrada:{denar:250000,xp:1500}, uvod:[
+    konec:[['gros','Dovolj. Prodajam, kar imam v Bledu. Zahtevam samo, da mi ni treba več jesti kremne rezine zraven tvojih plakatov.'],S=>izb('sluzba')==='dvojna'?[['gros','In predujem obdrži. Najdražji upravitelj, kar sem jih imel.']]:[],['toncka','Dedek bi bil ponosen. Manjka le še zadnji korak.']] },
+  { ime:'Blejski tajkun', nagrada:{denar:250000,xp:1500}, pr:{uvod:['obala',9],konec:['stojnica',18.6]}, uvod:[
       ['toncka','Hotel ob jezeru, grajska terasa in vse razglednice. Potem bo Bled za vedno v domačih rokah.'],
       ['bor','Jaz pa stavim, da kroga pod zlatim časom ne zmoreš. Zavrti me na jezik, če imam prav.']],
     cilji:[
@@ -97,8 +121,8 @@ const POGLAVJA = [
       {t:'Najdi vseh 16 razglednic',n:16,f:S=>S.kartice.length,c:'kartica'},
       {t:'Osvoji zlato na krogu',n:3,f:S=>S.medalja||0,c:'krog'},
       {t:'Doseži nivo 25',n:25,f:S=>S.nivo}],
-    konec:[['toncka','Bled je ostal Bled. In vse se je začelo s starim kolesom.'],['bor','Zlato, res. Od danes te na moji pletni vozim zastonj.'],['luna','In kaj zdaj, tajkun? Gros ima v treh hotelih še vedno prijatelje.']] },
-  { ime:'Hoteli v domačih rokah', nagrada:{denar:3000000,xp:3000}, uvod:[
+    konec:[['toncka','Bled je ostal Bled. In vse se je začelo s starim kolesom.'],S=>izb('ime')==='toncka'?[['toncka','In s stojnico, ki nosi moje ime. Vsako jutro grem mimo in se delam, da je naključje.']]:[],['bor','Zlato, res. Od danes te na moji pletni vozim zastonj.'],['luna','In kaj zdaj, tajkun? Gros ima v treh hotelih še vedno prijatelje.']] },
+  { ime:'Hoteli v domačih rokah', nagrada:{denar:3000000,xp:3000}, pr:{uvod:['promenada',10],konec:['promenada',19]}, uvod:[
       ['gros','Posle ob vodi si dobil. Hoteli pa so druga liga. Tam o vsem odločajo delničarji.'],
       ['luna','Delničarji poslušajo goste. Prinesi gostom dobro večerjo in govorili bodo o tebi, ne o njem.']],
     cilji:[
