@@ -174,6 +174,7 @@ const VIDEZ = {
   glava:[['Čelada','celada:#cf3d26'],['Bela čelada','celada:#f3f3ee'],['Kapa','kapa:#1f8a80'],['Brez','brez'],['Zlata čelada','celada:#e2ac2c',{niz:3}],['Modra čelada','celada:#1f7fd0'],['Pletnarski klobuk','klobuk:#d9b36c',{niz:7}],['Krona tajkuna','krona',{pogl:6}],['Festivalski klobuk','klobuk:#cf3d26',{fest:3}],['Zimska kapa','kapa:#c8202a',{zim:1}],['Zakladniški klobuk','klobuk:#8a4fb0',{dar:1}]],
   koza:[['1','#f0c9a8'],['2','#e0ac86'],['3','#c08457'],['4','#8d5a3a'],['5','#5e3b28']],
   lasje:[['Rjavi','#4a3222'],['Črni','#1d1a1a'],['Svetli','#d2a75a'],['Rdeči','#a4472a'],['Sivi','#b9bec2']],
+  avto:[['Jezerski','#1f8a80'],['Rdeč','#a51c1c'],['Bel','#e9eaea'],['Črn','#1b1e22'],['Moder','#1d3b69'],['Siv','#7f868c'],['Oranžen','#c77f2a']],
   kolo:[['Rdeče','#b8432c'],['Zeleno','#1f6f5c'],['Modro','#2a5f96'],['Belo','#ecebe4'],['Zlato kolo','#e2ac2c',{niz:21}]]
 };
 const POMOC = [

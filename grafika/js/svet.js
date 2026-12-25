@@ -37,9 +37,9 @@ const mG=new Mreza(40); graf.forEach((q,i)=>{q.id=i;if(q.ok)mG.dodaj(q.x,q.z,q)}
 const vozlisce=(x,z)=>{ for(const r of[40,120,500]){ let m=1e9,b=null; mG.okoli(x,z,r,q=>{const d=(q.x-x)**2+(q.z-z)**2;if(d<m){m=d;b=q}}); if(b&&m<r*r)return b; } return graf.find(q=>q.ok); };
 // najbližja cesta; smer (sx,sz) pomaga izbrati pravo v križišču
 const naCesti=(x,z,r=26,sx=0,sz=0,tir=true)=>{ let m=1e9,b=null; mCe.okoli(x,z,r,q=>{ if(!tir&&q.c.cl===10)return; const dx=x-q.x,dz=z-q.z,al=dx*q.tx+dz*q.tz; let d=dx*dx+dz*dz; if(Math.abs(al)<2.4)d-=al*al; let e=Math.sqrt(d)-(sx||sz?0:q.c.w/2); if(sx||sz)e+=(1-Math.abs(q.tx*sx+q.tz*sz))*7; if(e<m){m=e;b={q,d:Math.sqrt(d),rob:Math.sqrt(d)-q.c.w/2}} }); return b; };
-function pot(a,b){ // Dijkstra z dvojiško kopico; vrne točke in dolžino
+let zAvtom=false; function pot(a,b){ // Dijkstra z dvojiško kopico; vrne točke in dolžino
   const D=new Float64Array(graf.length).fill(1e9),P=new Int32Array(graf.length).fill(-1),h=[[0,a.id]]; D[a.id]=0; const gor=i=>{while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},dol=()=>{let i=0;for(;;){let k=i*2+1;if(k>=h.length)break;if(k+1<h.length&&h[k+1][0]<h[k][0])k++;if(h[i][0]<=h[k][0])break;[h[k],h[i]]=[h[i],h[k]];i=k}};
-  while(h.length){ const [d,u]=h[0],z=h.pop(); if(h.length){h[0]=z;dol()} if(d>D[u])continue; if(u===b.id)break; for(const [w,c] of graf[u].s){ const n=d+c; if(n<D[w]){D[w]=n;P[w]=u;h.push([n,w]);gor(h.length-1)} } }
+  while(h.length){ const [d,u]=h[0],z=h.pop(); if(h.length){h[0]=z;dol()} if(d>D[u])continue; if(u===b.id)break; for(const [w,c,,cl] of graf[u].s){ const n=d+(zAvtom&&cl>4?c*(cl===9?60:7):c); if(n<D[w]){D[w]=n;P[w]=u;h.push([n,w]);gor(h.length-1)} } }
   const v=[]; for(let u=b.id;u>=0;u=P[u])v.push(graf[u]); v.reverse(); let L=0; const t=[]; v.forEach((q,i)=>{ if(i){const p=v[i-1],l=Math.hypot(q.x-p.x,q.z-p.z),n=Math.ceil(l/5);L+=l;for(let k=1;k<=n;k++)t.push({x:mix(p.x,q.x,k/n),z:mix(p.z,q.z,k/n)})}else t.push({x:q.x,z:q.z}) }); let vzpon=0,pr=null; for(const q of t){const y=vzorec(vis,q.x,q.z);if(pr===null)pr=y;else if(y>pr+.6){vzpon+=y-pr;pr=y}else if(y<pr)pr=y} return {v:t,L,gor:vzpon}; }
 
 /* ---------- višinsko polje ---------- */
@@ -446,10 +446,10 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
   const karta=document.createElement('canvas'); { const w=karta.width=Math.round(m1.x-m0.x),h=karta.height=Math.round(m1.z-m0.z),g=karta.getContext('2d'); g.drawImage(platno,(m0.x-X0)*kt,(m0.z-Z0)*kt,w*kt,h*kt,0,0,w,h); g.fillStyle='#ffffff40';g.fillRect(0,0,w,h); g.translate(-m0.x,-m0.z); g.lineJoin=g.lineCap='round';
     const pot2=p=>{g.beginPath();p.forEach((q,i)=>g[i?'lineTo':'moveTo'](q.x,q.z))}; pot2(obala);g.closePath();g.fillStyle='#3aa39b';g.fill(); pot2(otokC.p);g.closePath();g.fillStyle='#7aa24c';g.fill(); g.fillStyle='#a8998a'; for(const b of stavbe){pot2(b.p);g.closePath();g.fill()} for(const r of [...ceste].sort((a,b)=>b.cl-a.cl)){pot2(r.v);g.strokeStyle=r.cl===10?'#6a6156':r.cl>=7?'#ffffffa8':'#fff';g.lineWidth=r.cl===10?2:r.cl<2?9:r.cl<4?6:r.cl<7?4:2.2;g.stroke()} }
 
-  let prom=null; const promet={posodobi(...a){prom?.posodobi(...a)}}; Naloge.dodaj(5,async()=>{prom=Promet.zgradi(Naloge.oder,opc,await Vozila.flota());Naloge.poGradnji?.()});
+  let prom=null; const promet={posodobi(...a){prom?.posodobi(...a)}}; Naloge.dodaj(5,async()=>{const fl=await Vozila.flota();prom=Promet.zgradi(Naloge.oder,opc,fl);Avto.pripravljen(fl);Naloge.poGradnji?.()});
   ziv.push((dt,t,ig)=>Zivo.posodobi(dt,t,ig,lj));
   return { pletnaGeo,get sled(){return sled},svetila,pz,Sv,Na,sij,promet,kuza,luc,voda,vm,odsev,ziv,stojnica,mat,matL,karta,m0 };
 }
 const MOTIV={otok:{x:otokC.x,z:otokC.z,ime:'otok'},grad:{x:GRAD.x,z:GRAD.z,ime:'grad'},martin:(()=>{const b=stavbe.find(b=>b.pos==='254642728');return {x:b.o.x,z:b.o.z,ime:'cerkev sv. Martina'}})()};
-return { sanke,sedeznica,MOTIV,SIR,xz,ss,mix,obala,N,YC,S,m0,m1,doObale,naCesti,ceste,graf,pot,vozlisce,tla,stavbe,obStavbi,otokC,GRAD,zgradi,Zlog,obObali,krog,K:{x:0,z:0,dx:0,dz:1} };
+return { sanke,sedeznica,MOTIV,SIR,xz,ss,mix,obala,N,YC,S,m0,m1,doObale,naCesti,ceste,graf,pot,potAvto(a,b){zAvtom=true;try{return pot(a,b)}finally{zAvtom=false}},vozlisce,tla,stavbe,obStavbi,otokC,GRAD,zgradi,Zlog,obObali,krog,K:{x:0,z:0,dx:0,dz:1} };
 })();
