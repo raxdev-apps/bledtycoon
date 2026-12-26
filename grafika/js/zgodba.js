@@ -57,7 +57,7 @@ const POGLAVJA = [
     konec:[['toncka','Stojnica spet diši po vaniliji! Manjka ji samo še ime. Izberi ga ti.'],
       {iz:'ime',n:'Ime stojnice',v:'Kako se bo imenovala stojnica?',m:[
         {k:'toncka',t:'Pri Tončki',u:'Tončka: +1 srce',srce:['toncka',1],o:[['toncka','Po meni? Joj, zdaj pa še jokam v sladoled. Hvala ti.']]},
-        {k:'dedek',t:'Dedkova vanilija',u:'+80 €',den:80,o:[['toncka','Dedek bi si popravil klobuk in se delal, da mu je vseeno. Vzemi, to je bilo v njegovi blagajni.']]},
+        {k:'dedek',t:'Dedkova vanilija',u:'+80 ',den:80,o:[['toncka','Dedek bi si popravil klobuk in se delal, da mu je vseeno. Vzemi, to je bilo v njegovi blagajni.']]},
         {k:'sladki',t:'Sladki Bled',u:'Stojnica služi 10 % več',o:[['toncka','To si bodo zapomnili še v Avstraliji. Trgovsko žilico imaš.']]}]},
       ['toncka','Zaslužiš si nekaj hitrejšega od mojega kolesa, e-skiro je tvoj. In veš, dedek je po Bledu skril svoje razglednice. Rekel je, da bodo nekoč pomembne.'],['toncka','Če katero najdeš, mi jo pokaži. Na karti so označene z ovojnico.']] },
   { ime:'Novo ime na obali', nagrada:{denar:120,xp:100}, pr:{uvod:['promenada',10.6],konec:['promenada',18.4]}, uvod:[
@@ -65,7 +65,7 @@ const POGLAVJA = [
       ['gros','Občini sem ponudil, da odkupim celotno promenado. Ograja, vstopnina, red.'],
       ['gros','Tebi pa ponujam tole: 200 evrov takoj, jaz dobim desetino tvoje stojnice. Odloči se zdaj.'],
       {iz:'gros',n:'Grosova ponudba',v:'Kaj odgovoriš Grosu?',m:[
-        {k:'da',t:'Vzamem denar',u:'+200 €, stojnica služi 10 % manj',den:200,o:[['gros','Pametno. Vsak ima svojo ceno, tvoja je bila celo ugodna.'],['luna','Upam, da veš, kaj delaš. Desetina se hitro spremeni v polovico.']]},
+        {k:'da',t:'Vzamem denar',u:'+200 , stojnica služi 10 % manj',den:200,o:[['gros','Pametno. Vsak ima svojo ceno, tvoja je bila celo ugodna.'],['luna','Upam, da veš, kaj delaš. Desetina se hitro spremeni v polovico.']]},
         {k:'ne',t:'Stojnica ni naprodaj',u:'Luna: +1 srce',srce:['luna',1],o:[['gros','Škoda. Naslednjič bo ponudba nižja.'],['luna','Si videl njegov obraz? Danes imaš pri meni limonado zastonj.']]}]},
       ['luna','Ne poslušaj ga. Dokler imamo domačini posle ob vodi, promenade ne more zapreti. Potrebujemo te.']],
     cilji:[
@@ -75,7 +75,7 @@ const POGLAVJA = [
       {t:'Kupi drugi posel ob jezeru',n:2,f:stPoslov,c:'posel'}],
     konec:[['luna','Dva posla! Ljudje so začeli govoriti o tebi. Gros tudi, in to manj prijazno.'],
       {iz:'slavje',n:'Prvi uspeh',v:'Kako boš to proslavil?',m:[
-        {k:'vsi',t:'Burger za vse prijatelje',u:'−40 €, Luna in Tončka: +1 srce',den:-40,srce:['luna',1,'toncka',1],o:[['luna','Deset burgerjev, prosim! Tončka je pojedla dva. Tega ne pove nikomur.']]},
+        {k:'vsi',t:'Burger za vse prijatelje',u:'−40 , Luna in Tončka: +1 srce',den:-40,srce:['luna',1,'toncka',1],o:[['luna','Deset burgerjev, prosim! Tončka je pojedla dva. Tega ne pove nikomur.']]},
         {k:'sam',t:'Denar gre v naslednji posel',u:'+60 izkušenj',xp:60,o:[['luna','Trezna glava. Ampak enkrat mi boš dolžan večerjo.']]}]}] },
   { ime:'Hitrejši od govoric', nagrada:{denar:400,xp:160}, pr:{uvod:['mlino',8.4],konec:['mlino',19.2]}, uvod:[
       ['bor','Živjo, jaz sem Bor. Moja družina vozi pletne že več rodov. Gros hoče moj privez.'],
@@ -92,7 +92,7 @@ const POGLAVJA = [
       ['gros','Lep prizor. Imam predlog. Postani upravitelj moje promenade. Tristo evrov predujma, takoj.'],
       {iz:'sluzba',n:'Služba pri Grosu',v:'Sprejmeš Grosovo ponudbo?',m:[
         {k:'ne',t:'Ne, delam za Bled',u:'Bor: +1 srce',srce:['bor',1],o:[['bor','Tako se govori! Moj ded bi ti zdaj stisnil roko.'],['gros','Kakor želiš. Jaz imam čas.']]},
-        {k:'dvojna',t:'Sprejmem in ga opazujem',u:'+300 €, Bor: −1 srce',den:300,srce:['bor',-1],o:[['gros','Odlično. V ponedeljek dobiš ključe.'],['bor','Če ga res samo opazuješ, dobro. Če ne, pa vsaj povej.']]}]},
+        {k:'dvojna',t:'Sprejmem in ga opazujem',u:'+300 , Bor: −1 srce',den:300,srce:['bor',-1],o:[['gros','Odlično. V ponedeljek dobiš ključe.'],['bor','Če ga res samo opazuješ, dobro. Če ne, pa vsaj povej.']]}]},
       ['bor','Še nekaj. Tončka pravi, da so na razglednicah čudne številke. Pokaži mi jih, ko jih bo več.']] },
   { ime:'Številke na razglednicah', nagrada:{denar:2500,xp:260}, pr:{uvod:['obala',9.2],konec:['obala',18.6]}, uvod:[
       S=>izb('sluzba')==='dvojna'?[['bor','In, kaj si izvedel pri Grosu? Da se boji starih papirjev? Potem poslušaj Tončko.']]:[],
@@ -153,7 +153,7 @@ const RAZGLEDNICE = [
 /* Dnevne naloge: vrednosti se merijo od začetka dneva */
 const DNEVNE = [
   {id:'dostav',ik:'paket',t:n=>`Opravi ${n} dostave`,n:4,f:S=>S.dostav},
-  {id:'nap',ik:'zvezda',t:n=>`Zasluži ${n} € napitnin`,n:20,f:S=>S.stat.nap},
+  {id:'nap',ik:'zvezda',t:n=>`Zasluži ${n}  napitnin`,n:20,f:S=>S.stat.nap},
   {id:'pes',ik:'pes',t:n=>`Prehodi ${n} m peš`,n:600,f:S=>S.stat.pes},
   {id:'voz',ik:'kolo',t:n=>`Prevozi ${n/1000} km`,n:6000,f:S=>S.stat.voz},
   {id:'blag',ik:'denar',t:n=>`Blagajno poberi ${n}-krat`,n:4,f:S=>S.stat.blag},
@@ -182,13 +182,14 @@ const POMOC = [
   ['cilj','Kaj naj sploh počnem?','Vse je pod enim gumbom: Meni. Čisto na vrhu piše »Naredi zdaj« in to je tvoj kompas. Nove ploščice se odpirajo sproti, ko postajaš na Bledu vse bolj slaven.'],
   ['paket','Dostave','Izberi naročilo, prevzemi hrano in sledi rumeni črti. Hitrejši ko si, debelejša je napitnina. Zamudiš? Burger je mlačen, plačilo pa polovično. Kovanci ob poti so tvoji, vsaka točna dostava zapored pa doda 10 %, največ 100 %.'],
   ['kamera','Posebne naloge','Od 2. nivoja naprej. Ekspres je za hitre noge, krhka pošiljka za mirne živce, fotografija za umetnike. Pri izgubljenem kužku pa ni nobene puščice, samo tvoja ušesa in njegov lajež.'],
-  ['motor','Vozila','Tapni merilnik hitrosti in zamenjaj vozilo: noge, kolo, e-skiro, e-kolo, od 8. nivoja motor, od 12. pa avto. Baterija se polni ob lokalih, noge pa s kremno rezino. Vozimo po desni, tudi če ti pripada pol Bleda.'],
+  ['motor','Vozila','Tapni merilnik hitrosti in zamenjaj vozilo: noge, kolo, e-skiro, e-kolo, od 8. nivoja motor, od 12. pa avto. Baterija se polni ob lokalih, noge pa s kremno rezino. Se ti mudi? Motor in avto lahko z diamanti odkleneš takoj. Vozimo po desni, tudi če ti pripada pol Bleda.'],
   ['avto','Taksi','Ko imaš avto, ti ob cesti začnejo mahati gostje. Pelji mirno in dobiš 20 % več. Če zaviraš kot v risanki, bo gost izstopil bolj bled od jezera.'],
-  ['val','Čof!','Da, zapelješ se lahko tudi v jezero. Pletnar te potegne ven in postavi nazaj na cesto, sušenje pa stane do 100 €. V ceno je vključeno članstvo v klubu mokrih kolesarjev.'],
+  ['val','Čof!','Da, zapelješ se lahko tudi v jezero. Pletnar te potegne ven in postavi nazaj na cesto, sušenje pa stane do 100 . V ceno je vključeno članstvo v klubu mokrih kolesarjev.'],
   ['knjiga','Zgodba','Tvoja pot od prvega sladoleda do lastnika pol mesta. Vmes te čakajo filmski prizori, odločitve in gospod Gros, ki bi najraje kupil vse, kar stoji pri miru. Odločitve držijo do konca, prizore pa si lahko znova pogledaš v meniju pod Zgodba.'],
   ['srceI','Ljudje','Tončka, Ana, Luna, Marjeta in Bor stojijo vsak na svojem koncu Bleda in vedo vse o vseh. Vsak te enkrat na dan prosi za uslugo. Več src pomeni boljše plačilo v njihovi službi, pet src pa spominek za tvoj dom.'],
   ['pladenj','Službe','Natakar, kuhar, pletnar, čuvaj jezera ali turistični vodnik. Izmene so kratke in nihče te ne vpraša po življenjepisu. Več ko delaš, višja sta naziv in plačilo. Če isto službo hkrati opravlja še kdo iz tvoje seje, vsak dobi 25 % več.'],
   ['trgovina','Posli','Pripelji se do parcele, jo kupi in turisti začnejo polniti blagajno. Pobiraš jo sam ali pa zaposliš delavca, ki obdrži 20 % in se nikoli ne pritožuje čez vreme. Zaslužek teče tudi, ko spiš: od 8 do 14 ur, s četrtino moči.'],
+  ['denar','Blejski kovanci','Na Bledu se plačuje z blejskimi kovanci. V Trgovini je menjalnica: 1 RX je 10 kovancev, danes, jutri in ob polni luni. V kovance zamenjaš, kolikor hočeš, nazaj v RX pa 20 na dan, da banka ne ostane bosa.'],
   ['hotel','Hoteli','Štirje hoteli, vsak s tremi paketi delnic. Pred vsakim paketom gostom hotela dvakrat nekaj dostavi. Pri 51 % si šef: hotel lahko prenavljaš in pomembno kimaš v avli.'],
   ['kladivo','Obnova','Osem krajev čaka na malo ljubezni in kar nekaj denarja. Dela tečejo po pravi uri, tudi ko je igra zaprta, vsaka dostava pa ekipo malo požene. Lepši Bled pomeni več gostov v vseh tvojih poslih.'],
   ['koledar','Danes in ta teden','Vsak dan te čakajo tri nove naloge in bonus dneva. Zraven teče še tedenski cilj s tremi nagradami, enak za vse igralce. Nov pride v ponedeljek, da ima ponedeljek vsaj eno dobro stran. Če kak dan manjkaš, te niz lepo počaka.'],
@@ -204,7 +205,7 @@ const POMOC = [
   ['oseba','Videz','Postava, pričeska, hlače, majica, pokrivalo, barva kolesa in avta. Nekaj kosov si moraš zaslužiti, ostali so tvoji takoj. Preoblačiš se lahko, kolikor hočeš. Tončka bo tako ali tako imela pripombo.'],
   ['sonce','Vreme','Sonce polni stojnice, dež pa kavarne in hotele. V dežju so dostave plačane 30 % bolje, ker si edini, ki je šel ven. Napoved je v meniju pod Danes.'],
   ['luc','Festival','Zadnji konec tedna v mesecu, od petka do nedelje. Prižgi dvanajst svetilk ob obali, okoli 21. ure po uri v igri pa poglej v nebo. Posli takrat zaslužijo 50 % več, dostave 20 % več.'],
-  ['krona','Casino','Vhod je na Cesti svobode, pod zlatim znakom. Avtomati, ruleta, žive mize in bar, vse samo z denarjem iz igre: ni ga mogoče kupiti ali izplačati. Dolgoročno vedno zmaga hiša, zato je dnevna izguba omejena na četrtino denarja. Od 20. nivoja lahko hiša postaneš ti.'],
+  ['krona','Casino','Vhod je na Cesti svobode, pod zlatim znakom. Avtomati, ruleta, žive mize in bar, vse samo z blejskimi kovanci. V pravi denar se nikoli ne spremenijo. Dolgoročno vedno zmaga hiša, zato je dnevna izguba omejena na četrtino denarja. Od 20. nivoja lahko hiša postaneš ti.'],
   ['lik','Igra v živo','Vijolične pike na karti so pravi igralci, do 100 naenkrat. Ustavi se ob nekom in izberi Skupaj: dirka, casino ali dejt s pletno, kremšnito ali tandemom. Klepeta ni, kremšnita pove dovolj. Prijatelja povabiš s povezavo v meniju pod Prijatelji.'],
   ['karta','Karta','Tapni malo karto in dobiš veliko. Potegni, približaj, tapni kraj in izberi »Nastavi cilj«. Če se vseeno izgubiš, je v nastavitvah gumb »Vrni me na cesto«. Nihče te ne bo sodil.']
 ];

@@ -35,7 +35,7 @@ const IK={
  lik:'M12 11a4 4 0 1 0-.01 0M4 21c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500', kljucavnica:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4', kljukica:'M4 12.500l5 5L20 6', plus:'M12 4v16M4 12h16', minus:'M4 12h16', sredisce:'M12 19a7 7 0 1 0-.01 0M12 2v4M12 18v4M2 12h4M18 12h4M12 13h.01', cilj:'M12 22s7-7.500 7-13a7 7 0 0 0-14 0c0 5.500 7 13 7 13zM12 11.500a2.500 2.500 0 1 0-.01 0',
  levo:'M10 20V11h-6M8 6l-5 5 5 5M10 11h6a4 4 0 0 0 4-4V4', zavojL:'M17 21v-8a3 3 0 0 0-3-3H5M10 5l-5 5 5 5', zavojD:'M7 21v-8a3 3 0 0 1 3-3h9M14 5l5 5-5 5', naravnost:'M12 21V4M6 10l6-6 6 6', obrni:'M7 21V9a5 5 0 0 1 10 0v5M13 11l4 4 4-4', skatla:'M4 10h16v11H4zM3 6h18v4H3zM12 6v15M12 6c-5 0-5-4-2.500-4S12 6 12 6zM12 6c5 0 5-4 2.500-4S12 6 12 6z', noga:'M6 3h5v11a5 5 0 0 1-5 3zM5 21h7M15 6h4M15 10h4M15 14h4', oseba:'M12 9a3 3 0 1 0-.01 0M6 20v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3', roke:'M4 13l4-4 4 3 4-3 4 4M4 13v5h16v-5', zvok:'M4 9h4l5-4v14l-5-4H4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11'
 };
-const ikona=(k,r='')=>`<svg class="ik ${r}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]||IK.cilj}"/></svg>`;
+const ikona=(k,r='')=>k==='bk'?`<img class="ik ${r}" src="slike/kovanec.webp" alt="">`:`<svg class="ik ${r}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]||IK.cilj}"/></svg>`;
 /* Portret lika za dialoge */
 function portret(l){ const h=l.lasje,k=l.koza,s=l.slog; return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="${l.ozadje}"/><path d="M0 96c20-14 34 4 60-4s40-10 60 2v26H0z" fill="#0f5a55" opacity=".22"/>
  ${s==='cop'?`<path d="M82 34c22-4 26 22 14 40-2-14-8-20-16-22z" fill="${h}"/>`:''}${s==='figa'?`<circle cx="60" cy="17" r="12" fill="${h}"/>`:''}
