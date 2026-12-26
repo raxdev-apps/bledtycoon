@@ -79,7 +79,7 @@ const obb=p=>{ let b=null; p.forEach((a,i)=>{ const q=p[(i+1)%p.length],l=Math.h
 const otokC=(()=>{const p=tocke(OSM.otok);let x=0,z=0;for(const q of p){x+=q.x;z+=q.z}return {x:x/p.length,z:z/p.length,p}})();
 const otokE=(x,z)=>{ // 0 v sredini, 1 na obali otoka
   const a=Math.atan2(z-otokC.z,x-otokC.x),r=Math.hypot(x-otokC.x,z-otokC.z); let R=30; const p=otokC.p; for(let i=0;i<p.length;i++){const q=p[i],s=p[(i+1)%p.length],ax=q.x-otokC.x,az=q.z-otokC.z,bx=s.x-q.x,bz=s.z-q.z,dx=Math.cos(a),dz=Math.sin(a),D=dx*bz-dz*bx;if(Math.abs(D)<1e-6)continue;const t=(ax*bz-az*bx)/D,u=(ax*dz-az*dx)/D;if(t>0&&u>=0&&u<=1)R=t} return r/R; };
-const otokT=(x,z)=>mix(Math.max(.9,izmera(x,z)),.35,ss(.86,.99,otokE(x,z)));
+const STOPN=[]; const otokT=(x,z)=>mix(Math.max(.9,izmera(x,z)),.35,ss(.86,.99,otokE(x,z)));
 const posebni=new Map(Object.entries(OSM.poseb).map(([k,i])=>[i,k]));
 const mSt=new Mreza(32);
 const naPoti=(p,A)=>{ if(A>70)return false; let r=false; const c=p.reduce((s,q)=>({x:s.x+q.x/p.length,z:s.z+q.z/p.length}),{x:0,z:0}); mCe.okoli(c.x,c.z,8,q=>{if(q.c.cl<9&&vMnog(p,q.x,q.z))r=true}); return r; };
@@ -259,7 +259,7 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
       cebula(O,a*.55,0,V-.1,0); }
     dodajMesh(O.geo(),Svetloba.zrno(new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.DoubleSide}),'zid'));
     // 99 stopnic po pravi legi, z zidcema ob strani
-    const sp=xz([46.36161,14.09014]),zg=xz([46.36186,14.09010]),L=Math.hypot(zg.x-sp.x,zg.z-sp.z),ry=Math.atan2(sp.x-zg.x,sp.z-zg.z),NS=opc.fino?50:34; let yp=.25; for(let k=0;k<NS;k++){const f=(k+.5)/NS,x=mix(sp.x,zg.x,f),z=mix(sp.z,zg.z,f);let y=yp;for(const s of[-2.4,0,2.4])for(const u of[-.6,.6])y=Math.max(y,otokT(x+Math.cos(ry)*s-Math.sin(ry)*u,z-Math.sin(ry)*s-Math.cos(ry)*u)+.08);yp=y;Z.na(x,y,z,ry);Z.box(4.4,1.6,L/NS+.04,0,-1.5,0,k%2?0xd9d3c4:0xcdc6b6);for(const s of[-2.4,2.4])Z.box(.42,2.2,L/NS+.04,s,-1.55,0,0xb9b2a2)}
+    const sp=xz([46.36161,14.09014]),zg=xz([46.36186,14.09010]),L=Math.hypot(zg.x-sp.x,zg.z-sp.z),ry=Math.atan2(sp.x-zg.x,sp.z-zg.z),NS=opc.fino?50:34; let yp=.25; for(let k=0;k<NS;k++){const f=(k+.5)/NS,x=mix(sp.x,zg.x,f),z=mix(sp.z,zg.z,f);let y=yp;for(const s of[-2.4,0,2.4])for(const u of[-.6,.6])y=Math.max(y,otokT(x+Math.cos(ry)*s-Math.sin(ry)*u,z-Math.sin(ry)*s-Math.cos(ry)*u)+.08);yp=y;STOPN.push({x,y:y+.1,z});Z.na(x,y,z,ry);Z.box(4.4,1.6,L/NS+.04,0,-1.5,0,k%2?0xd9d3c4:0xcdc6b6);for(const s of[-2.4,2.4])Z.box(.42,2.2,L/NS+.04,s,-1.55,0,0xb9b2a2)}
     /* obala otoka: skale, kamnit zid ob stopnicah, pristana za pletne, svetilke in cvetje */
     { const K=new Zlog(),W=new Zlog(),M=()=>new T.Matrix4(),dx=Math.sin(ry),dz=Math.cos(ry),px=dz,pz=-dx,rob=(a,e=1)=>{const c=Math.cos(a),q=Math.sin(a),R=1/otokE(otokC.x+c,otokC.z+q);return [otokC.x+c*R*e,otokC.z+q*R*e]}, sk=[0,1,2].map(v=>{const g=new T.IcosahedronGeometry(1,opc.fino?2:1).toNonIndexed(),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=.78+.44*vn(x*1.7+v*9+5,z*1.7+y*2.3+7);P.setXYZ(i,x*k,y*k*.72,z*k)}g.computeVertexNormals();return g}), as=Math.atan2(sp.z-otokC.z,sp.x-otokC.x), odS=a=>Math.abs(Math.atan2(Math.sin(a-as),Math.cos(a-as)));
       for(let i=0;i<150;i++){ const a=i/150*6.283+hsh(i,2)*.05; if(odS(a)<.34)continue; const e=.965+hsh(i,5)*.075,[x,z]=rob(a,e),v=hsh(i,8),r=(v>.86?1.25:.34)+hsh(i,11)*.55; K.dodaj(sk[i%3],[0x8f8c80,0xa39e90,0x77766c,0x9a917c][i%4],M().makeRotationFromEuler(new T.Euler(hsh(i,3)*.5,hsh(i,4)*6.28,hsh(i,6)*.5)).scale(new T.Vector3(r*1.25,r,r)).setPosition(x,-.12+hsh(i,7)*.2,z)); }
@@ -451,5 +451,5 @@ async function zgradi(scene, opc){ // gradi po korakih, da stran med tem ostane 
   return { pletnaGeo,get labod(){return labodGeo},get sled(){return sled},svetila,pz,Sv,Na,sij,promet,kuza,luc,voda,vm,odsev,ziv,stojnica,mat,matL,karta,m0 };
 }
 const MOTIV={otok:{x:otokC.x,z:otokC.z,ime:'otok'},grad:{x:GRAD.x,z:GRAD.z,ime:'grad'},martin:(()=>{const b=stavbe.find(b=>b.pos==='254642728');return {x:b.o.x,z:b.o.z,ime:'cerkev sv. Martina'}})()};
-return { sanke,sedeznica,MOTIV,SIR,xz,ss,mix,obala,N,YC,S,m0,m1,doObale,naCesti,ceste,graf,pot,potAvto(a,b){zAvtom=true;try{return pot(a,b)}finally{zAvtom=false}},vozlisce,tla,stavbe,obStavbi,otokC,GRAD,zgradi,Zlog,obObali,krog,K:{x:0,z:0,dx:0,dz:1} };
+return { sanke,sedeznica,MOTIV,SIR,xz,ss,mix,obala,N,YC,S,m0,m1,doObale,naCesti,ceste,graf,pot,potAvto(a,b){zAvtom=true;try{return pot(a,b)}finally{zAvtom=false}},vozlisce,tla,stavbe,obStavbi,otokC,otokT,stopnice:STOPN,GRAD,zgradi,Zlog,obObali,krog,K:{x:0,z:0,dx:0,dz:1} };
 })();

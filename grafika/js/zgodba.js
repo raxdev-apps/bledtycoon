@@ -67,8 +67,10 @@ const POGLAVJA = [
       {iz:'gros',n:'Grosova ponudba',v:'Kaj odgovoriš Grosu?',m:[
         {k:'da',t:'Vzamem denar',u:'+200 , stojnica služi 10 % manj',den:200,o:[['gros','Pametno. Vsak ima svojo ceno, tvoja je bila celo ugodna.'],['luna','Upam, da veš, kaj delaš. Desetina se hitro spremeni v polovico.']]},
         {k:'ne',t:'Stojnica ni naprodaj',u:'Luna: +1 srce',srce:['luna',1],o:[['gros','Škoda. Naslednjič bo ponudba nižja.'],['luna','Si videl njegov obraz? Danes imaš pri meni limonado zastonj.']]}]},
-      ['luna','Ne poslušaj ga. Dokler imamo domačini posle ob vodi, promenade ne more zapreti. Potrebujemo te.']],
+      ['luna','Ne poslušaj ga. Dokler imamo domačini posle ob vodi, promenade ne more zapreti. Potrebujemo te.'],
+      ['luna','Najprej pa v Mlino k Boru, naj te zapelje na otok. Zvonik se že tri noči blešči in nihče si ne upa pogledat.']],
     cilji:[
+      {t:'Pozvoni na otoku',n:1,f:S=>S.otok?1:0,c:'otok'},
       {t:'Opravi 5 dostav',n:5,f:S=>S.dostav,c:'narocilo'},
       {t:'Najdi 2 dedkovi razglednici',n:2,f:S=>S.kartice.length,c:'kartica'},
       {t:'Doseži nivo 3',n:3,f:S=>S.nivo},
@@ -78,7 +80,7 @@ const POGLAVJA = [
         {k:'vsi',t:'Burger za vse prijatelje',u:'−40 , Luna in Tončka: +1 srce',den:-40,srce:['luna',1,'toncka',1],o:[['luna','Deset burgerjev, prosim! Tončka je pojedla dva. Tega ne pove nikomur.']]},
         {k:'sam',t:'Denar gre v naslednji posel',u:'+60 izkušenj',xp:60,o:[['luna','Trezna glava. Ampak enkrat mi boš dolžan večerjo.']]}]}] },
   { ime:'Hitrejši od govoric', nagrada:{denar:400,xp:160}, pr:{uvod:['mlino',8.4],konec:['mlino',19.2]}, uvod:[
-      ['bor','Živjo, jaz sem Bor. Moja družina vozi pletne že več rodov. Gros hoče moj privez.'],
+      S=>S.otok?[['bor','Moj najbolj zvoneči potnik! Zdaj pa zares. Moja družina vozi pletne že več rodov, Gros pa hoče moj privez.']]:[['bor','Živjo, jaz sem Bor. Moja družina vozi pletne že več rodov. Gros hoče moj privez.']],
       ['bor','Vsi mu verjamejo, da domačini nismo dovolj hitri in urejeni. Kako jim pokaževa, da ni res?'],
       {iz:'bor',n:'Kako pomagaš Boru',v:'Kako pomagaš Boru?',m:[
         {k:'hitro',t:'S hitrostjo',u:'Cilj: krog okoli jezera',o:[['bor','Enkrat okoli jezera, da te vidi cela obala. S starim kolesom bo težko, poišči kaj hitrejšega.']]},
@@ -186,6 +188,7 @@ const POMOC = [
   ['avto','Taksi','Ko imaš avto, ti ob cesti začnejo mahati gostje. Pelji mirno in dobiš 20 % več. Če zaviraš kot v risanki, bo gost izstopil bolj bled od jezera.'],
   ['val','Čof!','Da, zapelješ se lahko tudi v jezero. Pletnar te potegne ven in postavi nazaj na cesto, sušenje pa stane do 100 . V ceno je vključeno članstvo v klubu mokrih kolesarjev.'],
   ['knjiga','Zgodba','Tvoja pot od prvega sladoleda do lastnika pol mesta. Vmes te čakajo filmski prizori, odločitve in gospod Gros, ki bi najraje kupil vse, kar stoji pri miru. Odločitve držijo do konca, prizore pa si lahko znova pogledaš v meniju pod Zgodba.'],
+  ['coln','Otok','V Mlinem se ustavi pri Boru in stopi na pletno. Čaka te 99 stopnic, tapkaj in bodo hitreje mimo. Na vrhu pozvoni in si nekaj zaželi. Potem hitro poglej gor, kajti ta zvonik ne vrača samo želja.'],
   ['srceI','Ljudje','Tončka, Ana, Luna, Marjeta in Bor stojijo vsak na svojem koncu Bleda in vedo vse o vseh. Vsak te enkrat na dan prosi za uslugo. Več src pomeni boljše plačilo v njihovi službi, pet src pa spominek za tvoj dom.'],
   ['pladenj','Službe','Natakar, kuhar, pletnar, čuvaj jezera ali turistični vodnik. Izmene so kratke in nihče te ne vpraša po življenjepisu. Več ko delaš, višja sta naziv in plačilo. Če isto službo hkrati opravlja še kdo iz tvoje seje, vsak dobi 25 % več.'],
   ['trgovina','Posli','Pripelji se do parcele, jo kupi in turisti začnejo polniti blagajno. Pobiraš jo sam ali pa zaposliš delavca, ki obdrži 20 % in se nikoli ne pritožuje čez vreme. Zaslužek teče tudi, ko spiš: od 8 do 14 ur, s četrtino moči.'],
@@ -195,7 +198,7 @@ const POMOC = [
   ['koledar','Danes in ta teden','Vsak dan te čakajo tri nove naloge in bonus dneva. Zraven teče še tedenski cilj s tremi nagradami, enak za vse igralce. Nov pride v ponedeljek, da ima ponedeljek vsaj eno dobro stran. Če kak dan manjkaš, te niz lepo počaka.'],
   ['taca','Dogodki ob poti','Zelena ikona na mali karti pomeni, da te nekdo potrebuje. Lahko je turist, ki išče morje, lahko pa labod, ki je zaprl cesto. Ustavi se in pomagaj. Včasih dobiš zraven še najdbo za zbirko.'],
   ['pismo','Zbirke','Šestnajst dedkovih razglednic, dvanajst drobnih najdb, vsi okusi Bleda in osem pokalov. Vsaka polna zbirka prinese nagrado in za vedno 5 % višje napitnine. Ja, za enega od pokalov moraš res v jezero.'],
-  ['diamant','Diamantki','Osem se jih skriva po Bledu, deveti se vsak ponedeljek preseli drugam. Prijavi se z Googlom in najdeni se zapišejo na tvoj RX račun, ki velja v vseh igrah RAXDEV. Na račun gresta največ dva na dan in sedem na teden, ostali potrpežljivo počakajo v vrsti.'],
+  ['diamant','Diamantki','Prvi te čaka na otoku, sedem se jih skriva po Bledu, deveti se vsak ponedeljek preseli drugam. Prijavi se z Googlom in najdeni se zapišejo na tvoj RX račun, ki velja v vseh igrah RAXDEV. Na račun gresta največ dva na dan in sedem na teden, ostali potrpežljivo počakajo v vrsti.'],
   ['darilo','Darila','Vsak dan se po Bledu skrije dvanajst novih daril. Pobereš jih kar med vožnjo. Kdor najde vsa, dobi zakladniški klobuk in pravico do zmagoslavnega pogleda.'],
   ['zastava','Dirke in izziv dneva','V izzivu dneva imajo vsi isto progo in isto vozilo, šteje samo čas. Skupinska dirka se začne vsakih deset minut, ob 20. uri je velika. Okoli jezera pa lahko kadarkoli loviš svojega duha. Ta se nikoli ne utrudi.'],
   ['gora','Sankanje na Straži','Od 2. nivoja. S sedežnico gor, s sankami dol. Zavora je tvoja prijateljica, ovinki pa bolj znanci. Ob dežju je zaprto, lastnik sankališča se vozi zastonj.'],
