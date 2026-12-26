@@ -177,7 +177,7 @@ const VIDEZ = {
   koza:[['1','#f0c9a8'],['2','#e0ac86'],['3','#c08457'],['4','#8d5a3a'],['5','#5e3b28']],
   lasje:[['Rjavi','#4a3222'],['Črni','#1d1a1a'],['Svetli','#d2a75a'],['Rdeči','#a4472a'],['Sivi','#b9bec2']],
   avto:[['Jezerski','#1f8a80'],['Rdeč','#a51c1c'],['Bel','#e9eaea'],['Črn','#1b1e22'],['Moder','#1d3b69'],['Siv','#7f868c'],['Oranžen','#c77f2a']],
-  kolo:[['Rdeče','#b8432c'],['Zeleno','#1f6f5c'],['Modro','#2a5f96'],['Belo','#ecebe4'],['Zlato kolo','#e2ac2c',{niz:21}]]
+  kolo:[['Rdeče','#b8432c'],['Zeleno','#1f6f5c'],['Modro','#2a5f96'],['Belo','#ecebe4'],['Zlato kolo','#e2ac2c',{niz:21,zl:'kolo'}]]
 };
 const POMOC = [
   ['kolo','Prvi zavrtljaji','Levi krog te pelje, desni gumb je šprint. Na računalniku vzameš WASD ali puščice in Shift. Pogled obrneš s prstom ali miško. Ko se naveličaš krmariti, vklopi Samodejno in se delaj, da občuduješ grad.'],
@@ -199,6 +199,7 @@ const POMOC = [
   ['taca','Dogodki ob poti','Zelena ikona na mali karti pomeni, da te nekdo potrebuje. Lahko je turist, ki išče morje, lahko pa labod, ki je zaprl cesto. Ustavi se in pomagaj. Včasih dobiš zraven še najdbo za zbirko.'],
   ['pismo','Zbirke','Šestnajst dedkovih razglednic, dvanajst drobnih najdb, vsi okusi Bleda in osem pokalov. Vsaka polna zbirka prinese nagrado in za vedno 5 % višje napitnine. Ja, za enega od pokalov moraš res v jezero.'],
   ['diamant','Diamantki','Prvi te čaka na otoku, sedem se jih skriva po Bledu, deveti se vsak ponedeljek preseli drugam. Prijavi se z Googlom in najdeni se zapišejo na tvoj RX račun, ki velja v vseh igrah RAXDEV. Na račun gresta največ dva na dan in sedem na teden, ostali potrpežljivo počakajo v vrsti.'],
+  ['krona','Zlate reči','Diamanti niso samo za gledanje. V Trgovini te čakajo zlato kolo z 10 % višjimi napitninami, zlata pletna, za katero gostje plačajo 25 % več, in vila ob jezeru za vse, ki jim babičina soba ne zadošča več. Kar kupiš z diamanti, je tvoje za vedno. Sijaj je vključen v ceno.'],
   ['darilo','Darila','Vsak dan se po Bledu skrije dvanajst novih daril. Pobereš jih kar med vožnjo. Kdor najde vsa, dobi zakladniški klobuk in pravico do zmagoslavnega pogleda.'],
   ['zastava','Dirke in izziv dneva','V izzivu dneva imajo vsi isto progo in isto vozilo, šteje samo čas. Skupinska dirka se začne vsakih deset minut, ob 20. uri je velika. Okoli jezera pa lahko kadarkoli loviš svojega duha. Ta se nikoli ne utrudi.'],
   ['gora','Sankanje na Straži','Od 2. nivoja. S sedežnico gor, s sankami dol. Zavora je tvoja prijateljica, ovinki pa bolj znanci. Ob dežju je zaprto, lastnik sankališča se vozi zastonj.'],

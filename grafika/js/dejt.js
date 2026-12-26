@@ -1,6 +1,6 @@
 /* BLED TYCOON – dejt: vožnja s pletno na otok, kremšnita za dva, tandem in skupna slika.
    Prizor teče na vsakem telefonu posebej; med igralcema potujejo samo števila (koliko grižljajev, zvonjenje, poza, ritem poganjanja). */
-const Dejt=(()=>{ const T=THREE, el=i=>document.getElementById(i), meje=(a,x,y)=>Math.max(x,Math.min(y,a)), gl=u=>u*u*(3-2*u); let H=null,x=null,mreze={};
+const Dejt=(()=>{ const T=THREE, el=i=>document.getElementById(i), meje=(a,x,y)=>Math.max(x,Math.min(y,a)), gl=u=>u*u*(3-2*u); let H=null,x=null;
 const esc=s=>Vzivo.esc(s), M4=(a,b,c,rx=0,ry=0,rz=0)=>new T.Matrix4().makeRotationFromEuler(new T.Euler(rx,ry,rz)).setPosition(a,b,c);
 const mesh=z=>{const m=new T.Mesh(z.geo(),H.mat());m.castShadow=true;m.layers.set(1);return m};
 const clovek=(videz,poza)=>{const l=Lik(H.mat(),{videz,oprema:{},vozila:{},natakar:2});l.userData.giblji(poza,0,.02,false);return l};
@@ -30,7 +30,7 @@ function zacni(v,o,stran){ if(x||Otok.aktivno)return; const P=H.P,S=H.S(),dr=Vzi
   if(v==='pletna')zacniPletna(); else zacniObala(); H.zvok('sms'); }
 /* ---------- pletna ---------- */
 function zacniPletna(){ const m=Sluzbe.DOD.pletnar.mesto(),C=Svet.otokC,e=Svet.xz([46.36153,14.09016]),cx=e.x-2-C.x,cz=e.z+10-C.z,l=Math.hypot(cx,cz)||1,B={x:C.x+cx/l*(l+30),z:C.z+cz/l*(l+30)},A={x:m.lx+(B.x-m.lx)*.42,z:m.lz+(B.z-m.lz)*.42};
-  x.A=A;x.B=B;x.h0=Math.atan2(B.x-A.x,B.z-A.z);const dx=C.x-B.x,dz=C.z-B.z;x.h1=Math.atan2(-dz,dx); const c=new T.Mesh(mreze.pletna??=H.sv().pletnaGeo(3),H.mat());c.castShadow=true;c.layers.set(1);x.g.add(c); const s=H.sv().sled,w=new T.Mesh(s[0],s[1]);w.layers.set(1);w.renderOrder=6;x.g.add(w);x.w=w;
+  x.A=A;x.B=B;x.h0=Math.atan2(B.x-A.x,B.z-A.z);const dx=C.x-B.x,dz=C.z-B.z;x.h1=Math.atan2(-dz,dx); const c=Zlato.coln(H.sv(),H.mat(),3,Zlato.pletna(H.S()));x.g.add(c); const s=H.sv().sled,w=new T.Mesh(s[0],s[1]);w.layers.set(1);w.renderOrder=6;x.g.add(w);x.w=w;
   const a=x.stran?x.on:x.jaz,b=x.stran?x.jaz:x.on; a.position.set(.80,.045,.68);b.position.set(.80,.045,1.28);a.rotation.y=-Math.PI/2+.16;b.rotation.y=-Math.PI/2-.16;x.g.add(a,b); x.cilj=.6; }
 /* ---------- miza ali fotografija ob jezeru: otok je v ozadju ---------- */
 const MESTO=[46.36045,14.09560];
@@ -87,7 +87,7 @@ let slikaB=null; function slikaj(){ if(!x)return; const v=H.ostro(),W=1080,Hh=13
   H.mali({ik:'kamera',nas:'Vajina slika',be:'',gumb:''}); el('maliv').innerHTML=`<img class="spom" alt="Skupna slika: ${esc(nap)}" src="${u}">${de?'<button class="g" data-dj="deli">Deli sliko</button>':''}<button ${de?'':'class="g" '}data-dj="shrani">Shrani sliko</button><button data-ok="1">Nazaj</button>`; if(x.v==='slika'&&!x.kon)nagrada(30); }
 function klik(b){ const a=b.dataset.dj; if(a===undefined)return false; if(a==='deli')navigator.share({files:[slikaB],title:'Bled Tycoon'}).catch(()=>{}); else if(a==='shrani'){const l=document.createElement('a');l.href=URL.createObjectURL(slikaB);l.download=slikaB.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000);H.obv('Slika je shranjena')} else dejanje(a); return true; }
 /* ---------- konec ---------- */
-function konec(tiho){ if(Otok.aktivno)Otok.konec(true); if(!x)return; const o=x,S=H.S(),P=H.P; if(!tiho&&!o.sam)javi(o.kon||o.v==='tandem'?4:5); x=null; document.body.classList.remove('dejt','prizor','sopot','vozi'); el('dej').hidden=true; kljuc=''; o.g.removeFromParent(); o.g.traverse(q=>{if(q.isMesh&&!q.userData.telo&&q.geometry!==mreze.pletna&&q.geometry!==H.sv().sled[0])q.geometry.dispose()});
+function konec(tiho){ if(Otok.aktivno)Otok.konec(true); if(!x)return; const o=x,S=H.S(),P=H.P; if(!tiho&&!o.sam)javi(o.kon||o.v==='tandem'?4:5); x=null; document.body.classList.remove('dejt','prizor','sopot','vozi'); el('dej').hidden=true; kljuc=''; o.g.removeFromParent(); o.g.traverse(q=>{if(q.isMesh&&!q.userData.telo&&!q.userData.skupen&&q.geometry!==H.sv().sled[0])q.geometry.dispose()});
   if(o.v==='tandem'){ Object.assign(S,{voz:o.voz.voz,en:Math.max(S.en,o.voz.en),bat:o.voz.bat}); P.v=0; const km=o.pot/KARTA.merilo/1000; if(o.pot>70){x=o;const p=!Skupaj.dan().dj?.tandem;nagrada(p?Math.min(70,Math.round(20+km*25)):10);x=null;H.kmalu(()=>H.mali({ik:'kolo',b:'#ffc93c',nas:'Lepa vožnja!',be:`Ti in ${esc(o.ime)} sta skupaj prevozila <b>${km.toFixed(1).replace('.',',')} km</b>.`,gumb:'Naprej'}))} if(o.stran){P.x+=Math.cos(P.h)*1.2;P.z-=Math.sin(P.h)*1.2} }
   else { Object.assign(P,{x:o.nazaj.x,z:o.nazaj.z,h:o.nazaj.h,v:0,nk:0,nag:0}); P.y=Svet.tla(P.x,P.z);H.K.y=P.h;H.K.p=.2 } H.vrni(); H.osvezi(); }
 return {IME,povezi(h){H=h;Otok.povezi(h);el('dej').onclick=e=>{const b=e.target.closest('button');if(b)klik(b)}},zacni,vest,posodobi,postavi,kamera,klik,konec,zaDruge,get aktivno(){return !!x||Otok.aktivno},get prizor(){return Otok.aktivno||!!x&&x.v!=='tandem'},get miruje(){return Otok.aktivno||!!x&&!(x.v==='tandem'&&!x.stran)},get sopot(){return x?.v==='tandem'&&!!x.stran},get tandem(){return x?.v==='tandem'},get ritem(){return x?.v==='tandem'?x.rit:0},get nazaj(){return Otok.nazaj||x&&x.v!=='tandem'?x.nazaj:null},get ura(){return x?URA[x.v]:Otok.ura},skrij:id=>x?.id===id,get x(){return x}}; })();

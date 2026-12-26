@@ -1,12 +1,12 @@
 /* BLED TYCOON – otok: z Borovo pletno na otok, 99 stopnic, zvonček želja in prvi diamantek.
    Diamantek ima na strežniku oznako 'mlino' (prej se je skrival v Mlinem), zato baza ostane, kot je. Igra vidi izlet prek Dejt (kamera, ura, vrnitev). */
-const Otok=(()=>{ const T=THREE, el=i=>document.getElementById(i), meje=(a,x,y)=>Math.max(x,Math.min(y,a)), gl=u=>u*u*(3-2*u), mix=(a,b,u)=>a+(b-a)*u, KL='mlino', PLOV=20; let H=null,x=null,geo=null;
+const Otok=(()=>{ const T=THREE, el=i=>document.getElementById(i), meje=(a,x,y)=>Math.max(x,Math.min(y,a)), gl=u=>u*u*(3-2*u), mix=(a,b,u)=>a+(b-a)*u, KL='mlino', PLOV=20; let H=null,x=null;
 const BOR=[[0,'Bor','Na sredo sedi. Pletna ima rada ravnotežje, jaz pa suhe čevlje.'],[6,'Bor','Zvonik na otoku ima muhe. Kdor pozvoni, si nekaj zaželi, včasih pa kaj pade dol.'],[13,'Bor','Gor je 99 stopnic. Kdor jih našteje 100, je štel mene.']];
 const nov=()=>!Diamanti.ima(KL), danes=()=>{const d=Skupaj.dan();return d.dj??={}};
 /* ---------- začetek ---------- */
 function zacni(){ if(x||Dejt.aktivno||Prizor.aktiven)return; const P=H.P,S=H.S(),m=Sluzbe.DOD.pletnar.mesto(),C=Svet.otokC,sp=Svet.stopnice[0],l=Math.hypot(sp.x-C.x,sp.z-C.z),B={x:sp.x+(sp.x-C.x)/l*9,z:sp.z+(sp.z-C.z)/l*9},A={x:mix(m.lx,B.x,.55),z:mix(m.lz,B.z,.55)};
   x={f:'voz',t:0,A,B,h:Math.atan2(B.x-A.x,B.z-A.z),nazaj:{x:P.x,z:P.z,h:P.h},p0:H.K.p,g:new T.Group(),st:0,v:0,di:nov()}; x.vr=[Svetloba.dez,Svetloba.obl]; P.v=0; H.K.p=.12;H.K.r=1;x.y0=H.K.y;
-  const c=new T.Mesh(geo??=H.sv().pletnaGeo(3),H.mat());c.castShadow=true;c.layers.set(1);x.c=new T.Group();x.c.add(c); const s=H.sv().sled;x.w=new T.Mesh(s[0],s[1]);x.w.layers.set(1);x.w.renderOrder=6;x.c.add(x.w); x.g.add(x.c);
+  const c=Zlato.coln(H.sv(),H.mat(),3,Zlato.pletna(S));x.c=new T.Group();x.c.add(c); const s=H.sv().sled;x.w=new T.Mesh(s[0],s[1]);x.w.layers.set(1);x.w.renderOrder=6;x.c.add(x.w); x.g.add(x.c);
   x.jaz=Lik(H.mat(),{videz:{...S.videz},oprema:{},vozila:{},natakar:2,brezvoz:1}); x.jaz.position.set(.80,.045,.98);x.jaz.rotation.y=-Math.PI/2;x.c.add(x.jaz); H.scena.add(x.g);
   document.body.classList.add('dejt','prizor'); el('dej').hidden=false; x.klj=''; H.zvok('sms'); plosca(); }
 /* temen prehod med kadri */
@@ -43,6 +43,6 @@ function kamera(kam){ const po=innerWidth<innerHeight,K=H.K,dy=K.y-x.y0,f=po?60:
   else { const k=x.k,z=TOC().zv,gor=x.f==='cerkev'?1:x.f==='pada'?1-gl(meje((x.t-.5)/1.1,0,1)):0,u=x.kg=x.kg===undefined?1:x.kg+(gor-x.kg)*.2,h=k.h+Math.PI-.34+dy+Math.sin(x.t*.2)*.04,r=mix(po?4.6:4,po?8.5:7.5,u)*K.r,y=Svet.otokT(k.x,k.z); A.set(k.x+Math.sin(h)*r,y+mix(1.6,1.1,u),k.z+Math.cos(h)*r); B.set(mix(k.x+Math.sin(k.h)*.7,z.x,u*.6),y+mix(po?.75:1,po?7:6,u),mix(k.z+Math.cos(k.h)*.7,z.z,u*.6)) }
   A.y=Math.max(A.y,x.f==='voz'?.6:Svet.otokT(A.x,A.z)+.5); kam.position.copy(A);kam.lookAt(B); }
 /* ---------- konec ---------- */
-function konec(tiho){ if(!x)return; const o=x,S=H.S(),P=H.P; x=null; [Svetloba.dez,Svetloba.obl]=o.vr; el('film').className='luc'; document.body.classList.remove('dejt','prizor'); el('dej').hidden=true; el('dej').innerHTML=''; o.g.removeFromParent(); o.g.traverse(q=>{if(q.isMesh&&!q.userData.telo&&!q.userData.skupen&&q.geometry!==geo&&q.geometry!==H.sv().sled[0])q.geometry.dispose()}); Object.assign(P,{x:o.nazaj.x,z:o.nazaj.z,h:o.nazaj.h,v:0,nk:0,nag:0,y:Svet.tla(o.nazaj.x,o.nazaj.z)}); H.K.y=P.h;H.K.p=.2;H.vrni();H.osvezi(); if(tiho)return;
+function konec(tiho){ if(!x)return; const o=x,S=H.S(),P=H.P; x=null; [Svetloba.dez,Svetloba.obl]=o.vr; el('film').className='luc'; document.body.classList.remove('dejt','prizor'); el('dej').hidden=true; el('dej').innerHTML=''; o.g.removeFromParent(); o.g.traverse(q=>{if(q.isMesh&&!q.userData.telo&&!q.userData.skupen&&q.geometry!==H.sv().sled[0])q.geometry.dispose()}); Object.assign(P,{x:o.nazaj.x,z:o.nazaj.z,h:o.nazaj.h,v:0,nk:0,nag:0,y:Svet.tla(o.nazaj.x,o.nazaj.z)}); H.K.y=P.h;H.K.p=.2;H.vrni();H.osvezi(); if(tiho)return;
   S.otok=(S.otok||0)+1; const d=danes(),p=!d.otok;d.otok=1; H.xp(S.otok===1?80:p?30:5); H.shrani(); if(o.pob)Diamanti.najdi({k:KL}); }
 return {povezi(h){H=h;el('dej').addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(b)dejanje(b.dataset.ot)})},zacni,posodobi,kamera,konec,nov,get aktivno(){return !!x},get nazaj(){return x?x.nazaj:null},get ura(){return x?16.4:undefined},get x(){return x}}; })();
