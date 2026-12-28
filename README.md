@@ -2,7 +2,7 @@
 
 3D igra v brskalniku na resničnem zemljevidu Bleda, by RAXDEV. Testna različica 2.4.
 
-Igraj: https://raxdev-apps.github.io/bledtycoon/
+Igraj: https://raxdevlab.com/bledtycoon/
 
 Statična stran brez strežnika in brez prevajanja. Igra je v `index.html` in `js/`.
 
